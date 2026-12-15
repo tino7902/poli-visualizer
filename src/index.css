@@ -15,6 +15,18 @@
   --color-lime: #c6ff3d;
   --color-pre: #5cc8ff;
   --color-post: #ff8a3d;
+
+  --animate-flash: flash 0.7s ease-out;
+  @keyframes flash {
+    0% {
+      box-shadow: 0 0 0 0 var(--color-lime);
+      transform: scale(1.06);
+    }
+    100% {
+      box-shadow: 0 0 0 10px transparent;
+      transform: scale(1);
+    }
+  }
 }
 
 html {
