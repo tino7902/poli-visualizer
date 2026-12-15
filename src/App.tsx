@@ -4,19 +4,31 @@ import Grid from './components/Grid'
 import PlanPicker from './components/PlanPicker'
 import Result from './components/Result'
 import SubjectDetail from './components/SubjectDetail'
+import ThemeToggle from './components/ThemeToggle'
 import ViewToggle, { type View } from './components/ViewToggle'
 import { useProgress } from './useProgress'
+import { useTheme } from './useTheme'
 
 // React Flow pesa: se descarga solo al abrir la vista grafo.
 const GraphView = lazy(() => import('./components/GraphView'))
 
 export default function App() {
   const p = useProgress()
+  const t = useTheme()
   const [showResult, setShowResult] = useState(false)
   const [view, setView] = useState<View>('grid')
   const [selected, setSelected] = useState<string | null>(null)
 
-  if (!p.plan) return <PlanPicker onPick={p.setPlan} savedCount={p.savedCount} />
+  if (!p.plan) {
+    return (
+      <>
+        <div className="fixed top-4 right-4 z-20">
+          <ThemeToggle theme={t.theme} onToggle={t.toggle} />
+        </div>
+        <PlanPicker onPick={p.setPlan} savedCount={p.savedCount} />
+      </>
+    )
+  }
 
   const plan = p.plan
   const changePlan = () => {
@@ -31,10 +43,10 @@ export default function App() {
           <button
             type="button"
             onClick={changePlan}
-            className="flex items-center gap-2 rounded-lg px-1 py-1 hover:bg-white/5"
+            className="flex items-center gap-2 rounded-lg px-1 py-1 hover:bg-paper/5"
             title="Cambiar de plan"
           >
-            <span className="grid size-8 place-items-center rounded-lg bg-lime font-display text-lg font-extrabold text-ink">
+            <span className="grid size-8 place-items-center rounded-lg bg-accent font-display text-lg font-extrabold text-ink">
               %
             </span>
             <span className="text-left leading-tight">
@@ -44,12 +56,13 @@ export default function App() {
           </button>
           <div className="flex items-center gap-1 sm:gap-3">
             <ViewToggle view={view} onChange={setView} />
+            <ThemeToggle theme={t.theme} onToggle={t.toggle} />
             <button
               type="button"
               onClick={() => {
                 if (window.confirm('¿Desmarcar todo en este plan?')) p.reset()
               }}
-              className="hidden rounded-lg px-3 py-2 font-mono text-xs text-mute hover:bg-white/5 hover:text-paper sm:block"
+              className="hidden rounded-lg px-3 py-2 font-mono text-xs text-mute hover:bg-paper/5 hover:text-paper sm:block"
             >
               reiniciar
             </button>
@@ -90,7 +103,13 @@ export default function App() {
                 <div className="grid h-[60dvh] place-items-center font-mono text-sm text-mute">cargando grafo…</div>
               }
             >
-              <GraphView plan={plan} approved={p.approved} selected={selected} onSelect={setSelected} />
+              <GraphView
+                plan={plan}
+                approved={p.approved}
+                selected={selected}
+                onSelect={setSelected}
+                palette={t.palette}
+              />
             </Suspense>
             {selected && (
               <SubjectDetail
@@ -108,7 +127,13 @@ export default function App() {
       <BottomBar count={p.approved.size} onReveal={() => setShowResult(true)} />
 
       {showResult && (
-        <Result plan={plan} approved={p.approved} graduation={p.graduation} onClose={() => setShowResult(false)} />
+        <Result
+          plan={plan}
+          approved={p.approved}
+          graduation={p.graduation}
+          palette={t.palette}
+          onClose={() => setShowResult(false)}
+        />
       )}
     </div>
   )

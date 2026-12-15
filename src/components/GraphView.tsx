@@ -13,6 +13,7 @@ import {
 import '@xyflow/react/style.css'
 import { memo, useEffect, useMemo } from 'react'
 import type { Plan, Subject } from '../data/types'
+import type { Palette } from '../theme'
 import { ancestors, descendants, enabled as computeEnabled, prereqsOf, subjectById, unlocks } from '../lib/progress'
 import { ANNUAL_LABEL, GROUP_COLORS, ORDINALS } from './theme'
 
@@ -23,13 +24,6 @@ const NODE_H = 68
 const MOBILE = '(max-width: 767px)'
 
 const positionOf = (s: Subject) => ({ x: (s.semester - 1) * COL_W, y: s.row * ROW_H - 40 })
-
-const C = {
-  lime: '#c6ff3d',
-  pre: '#5cc8ff',
-  post: '#ff8a3d',
-  line: '#58607a',
-}
 
 /** Rol de una materia respecto de la seleccionada. */
 type Role = 'selected' | 'pre' | 'pre-far' | 'post' | 'post-far' | 'dim' | 'none'
@@ -51,9 +45,9 @@ const SubjectNodeView = memo(function SubjectNodeView({ data }: NodeProps<Subjec
   const { subject, status, role, showCode } = data
   const base =
     status === 'approved'
-      ? 'bg-lime text-ink border-lime'
+      ? 'bg-accent text-ink border-accent'
       : status === 'enabled'
-        ? 'bg-panel text-paper border-lime/70 border-dashed'
+        ? 'bg-panel text-paper border-accent/70 border-dashed'
         : 'bg-panel text-paper/80 border-line'
   return (
     <div
@@ -88,9 +82,10 @@ type Props = {
   approved: ReadonlySet<string>
   selected: string | null
   onSelect: (id: string | null) => void
+  palette: Palette
 }
 
-export default function GraphView({ plan, approved, selected, onSelect }: Props) {
+export default function GraphView({ plan, approved, selected, onSelect, palette }: Props) {
   const enabledSet = useMemo(() => computeEnabled(plan, approved), [plan, approved])
 
   const relation = useMemo(() => {
@@ -146,19 +141,19 @@ export default function GraphView({ plan, approved, selected, onSelect }: Props)
       ]
       for (const { p, uncertain } of all) {
         // Una arista es "del lado de los prerrequisitos" si llega a la seleccionada o a uno de sus ancestros.
-        let color = C.line
+        let color = palette.mute
         let width = 1.5
-        let opacity = relation ? 0.12 : 0.85
+        let opacity = relation ? 0.15 : 0.6
         if (relation && selected) {
           const towardSelected =
             (s.id === selected || relation.preFar.has(s.id)) && (relation.preFar.has(p) || p === selected)
           const fromSelected = (p === selected || relation.postFar.has(p)) && relation.postFar.has(s.id)
           if (towardSelected) {
-            color = C.pre
+            color = palette.pre
             width = s.id === selected ? 3 : 2
             opacity = s.id === selected ? 1 : 0.6
           } else if (fromSelected) {
-            color = C.post
+            color = palette.post
             width = p === selected ? 3 : 2
             opacity = p === selected ? 1 : 0.6
           }
@@ -170,14 +165,14 @@ export default function GraphView({ plan, approved, selected, onSelect }: Props)
           type: 'smoothstep',
           selectable: false,
           focusable: false,
-          zIndex: color === C.line ? 0 : 1,
+          zIndex: color === palette.mute ? 0 : 1,
           style: { stroke: color, strokeWidth: width, opacity, strokeDasharray: uncertain ? '6 5' : undefined },
           markerEnd: { type: MarkerType.ArrowClosed, color, width: 14, height: 14 },
         })
       }
     }
     return list
-  }, [plan, relation, selected])
+  }, [plan, relation, selected, palette])
 
   // En pantallas angostas, arrancar mostrando solo los primeros semestres (si no, los nodos quedan diminutos).
   const fitOptions = useMemo(() => {
@@ -202,7 +197,7 @@ export default function GraphView({ plan, approved, selected, onSelect }: Props)
         maxZoom={1.6}
         proOptions={{ hideAttribution: true }}
       >
-        <Background color="#262b38" gap={32} />
+        <Background color={palette.line} gap={32} />
         <Controls showInteractive={false} position="top-right" />
         <FocusOnSelect plan={plan} selected={selected} />
       </ReactFlow>
@@ -230,10 +225,10 @@ function Legend() {
   return (
     <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap gap-x-4 gap-y-1 rounded-lg bg-ink/85 px-3 py-2 font-mono text-[11px] text-mute backdrop-blur">
       <span className="flex items-center gap-1.5">
-        <i className="size-2.5 rounded-sm bg-lime" /> aprobada
+        <i className="size-2.5 rounded-sm bg-accent" /> aprobada
       </span>
       <span className="flex items-center gap-1.5">
-        <i className="size-2.5 rounded-sm border border-dashed border-lime" /> habilitada
+        <i className="size-2.5 rounded-sm border border-dashed border-accent" /> habilitada
       </span>
       <span className="flex items-center gap-1.5">
         <i className="size-2.5 rounded-sm bg-pre" /> prerrequisitos

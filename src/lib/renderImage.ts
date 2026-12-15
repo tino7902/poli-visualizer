@@ -1,5 +1,6 @@
 import { SITE_URL } from '../config'
 import type { Plan } from '../data/types'
+import { isLight, withAlpha, type Palette } from '../theme'
 import { subjectsOfSemester, type Stats } from './progress'
 
 export type Format = 'story' | 'post'
@@ -16,16 +17,10 @@ export type ImageInput = {
   stats: Stats
   title: string
   phrase: string
+  /** Colores del modo activo (claro u oscuro). */
+  palette: Palette
 }
 
-const C = {
-  ink: '#0c0e13',
-  panel: '#151821',
-  line: '#262b38',
-  mute: '#8a91a5',
-  paper: '#eef0f5',
-  lime: '#c6ff3d',
-}
 const DISPLAY = '"Bricolage Grotesque Variable", system-ui, sans-serif'
 const MONO = '"JetBrains Mono Variable", ui-monospace, monospace'
 
@@ -61,7 +56,8 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 /** Dibuja la imagen para IG y devuelve el canvas. */
 export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement> {
   await loadFonts()
-  const { format, plan, approved, stats, title, phrase } = input
+  const { format, plan, approved, stats, title, phrase, palette: C } = input
+  const light = isLight(C.ink)
   const { w: W, h: H } = FORMAT_SIZE[format]
   const story = format === 'story'
   const k = story ? 1 : 0.8 // escala tipográfica
@@ -95,8 +91,8 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
   }
   ctx.globalAlpha = 1
   const vignette = ctx.createRadialGradient(W / 2, H * 0.35, W * 0.2, W / 2, H * 0.5, H * 0.75)
-  vignette.addColorStop(0, 'rgba(12,14,19,0)')
-  vignette.addColorStop(1, 'rgba(12,14,19,0.95)')
+  vignette.addColorStop(0, withAlpha(C.ink, 0))
+  vignette.addColorStop(1, withAlpha(C.ink, 0.95))
   ctx.fillStyle = vignette
   ctx.fillRect(0, 0, W, H)
 
@@ -138,7 +134,7 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
       const y = gridY + r * (cellH + gap)
       roundRect(ctx, x, y, cellW, cellH, 6)
       if (approved.has(s.id)) {
-        ctx.fillStyle = C.lime
+        ctx.fillStyle = C.accent
         ctx.fill()
       } else {
         ctx.fillStyle = C.panel
@@ -162,7 +158,7 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
 
   // Pie.
   ctx.font = urlFont
-  ctx.fillStyle = C.lime
+  ctx.fillStyle = C.accent
   ctx.fillText(SITE_URL, pad, footerY)
   ctx.font = ctaFont
   ctx.fillStyle = C.paper
@@ -197,12 +193,12 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
 
   y += pctSize * 0.86
   const glow = ctx.createRadialGradient(W / 2, y - pctSize * 0.35, 10, W / 2, y - pctSize * 0.35, inner * 0.6)
-  glow.addColorStop(0, 'rgba(198,255,61,0.22)')
-  glow.addColorStop(1, 'rgba(198,255,61,0)')
+  glow.addColorStop(0, withAlpha(C.accent2, light ? 0.35 : 0.22))
+  glow.addColorStop(1, withAlpha(C.accent2, 0))
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, W, H)
   ctx.font = `800 ${pctSize}px ${DISPLAY}`
-  ctx.fillStyle = C.lime
+  ctx.fillStyle = C.accent
   ctx.fillText(pctText, pad - pctSize * 0.04, y)
 
   y += titleSize * 0.95

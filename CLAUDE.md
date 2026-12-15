@@ -30,6 +30,7 @@ npm run build                               # tsc -b + vite build (lo mismo que 
 - `src/data/`: los planes (`plan2008.ts`, `plan2026.ts`), tipados en `types.ts`, y el banco de frases. Cada materia lista sus `prereqs` por id; el grafo y el auto-marcado salen de ahí.
 - `src/lib/progress.ts`: lógica pura (aprobar con prerrequisitos transitivos, desaprobar con correlativas, %, habilitadas, stats). Todo lo que sea regla de negocio va acá, con tests.
 - `src/lib/renderImage.ts`: dibuja la imagen de IG con Canvas 2D (story 1080×1920, post 1080×1350). `share.ts` usa Web Share con archivos y, si no está disponible, descarga.
+- `src/theme.ts`: paletas claro/oscuro con los colores de la FP (blanco, azul `#24478c`, celeste `#6ec6f2`). Es la única fuente de colores: `applyTheme` los vuelca como variables CSS que Tailwind lee (`@theme inline` en `index.css`: `ink`, `panel`, `line`, `mute`, `paper`, `accent`, `accent2`, `pre`, `post`), y el grafo y la imagen reciben la `Palette` directamente. No usar colores hex sueltos en componentes.
 - `src/components/`: UI. La grilla y el grafo comparten el mismo estado de materias aprobadas, que se persiste en `localStorage` (`src/lib/storage.ts`).
 - Terminología en código y UI: **prerrequisitos** = lo que una materia necesita; **correlativas** = lo que esa materia habilita.
 - Voz: en la web, la página le habla al usuario ("**sos** X% ingeniero"); en la imagen y el texto al compartir habla el usuario ("**soy** X% ingeniero").

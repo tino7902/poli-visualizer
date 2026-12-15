@@ -37,13 +37,13 @@ export default function Grid({
               <button
                 type="button"
                 onClick={() => onToggleSemester(n)}
-                className="mb-2 flex w-full items-baseline justify-between gap-2 rounded-lg px-1 py-1 text-left hover:bg-white/5"
+                className="mb-2 flex w-full items-baseline justify-between gap-2 rounded-lg px-1 py-1 text-left hover:bg-paper/5"
                 title={status === 'full' ? 'Desmarcar el semestre' : 'Marcar el semestre entero'}
               >
                 <span className="font-display text-base font-bold whitespace-nowrap">
                   {ORDINALS[n]} <span className="text-mute">sem</span>
                 </span>
-                <span className={`font-mono text-xs ${status === 'full' ? 'text-lime' : 'text-mute'}`}>
+                <span className={`font-mono text-xs ${status === 'full' ? 'text-accent' : 'text-mute'}`}>
                   {done}/{list.length}
                 </span>
               </button>
@@ -83,7 +83,7 @@ export default function Grid({
                 aria-checked={on}
                 onClick={() => onToggleGraduation(g.id)}
                 className={`flex items-start gap-3 rounded-xl border p-3 text-left transition ${
-                  on ? 'border-lime bg-lime/10' : 'border-line hover:border-mute'
+                  on ? 'border-accent bg-accent/10' : 'border-line hover:border-mute'
                 }`}
               >
                 <Check on={on} />
@@ -123,7 +123,7 @@ function Chip({
       onClick={onClick}
       style={{ borderLeftColor: on ? undefined : GROUP_COLORS[subject.group] }}
       className={`relative flex min-h-16 flex-col justify-between gap-1 rounded-lg border border-l-[3px] px-2.5 py-2 text-left transition select-none active:scale-[0.97] ${
-        on ? 'border-lime bg-lime text-ink' : 'border-line bg-panel/90 hover:border-mute'
+        on ? 'border-accent bg-accent text-ink' : 'border-line bg-panel/90 hover:border-mute'
       } ${flash ? 'animate-flash' : ''}`}
     >
       <span className="pr-3.5 text-[0.82rem] leading-tight font-semibold text-balance">{subject.short}</span>
@@ -131,7 +131,7 @@ function Chip({
         {showCode && <span>{subject.id}</span>}
         {subject.annual && (
           <span
-            className={`rounded px-1 ${on ? 'bg-ink/10' : 'bg-white/5'}`}
+            className={`rounded px-1 ${on ? 'bg-ink/10' : 'bg-paper/5'}`}
             title={`Anual: solo se dicta en ${ANNUAL_LABEL[subject.annual]}`}
           >
             {ANNUAL_LABEL[subject.annual]}
@@ -157,7 +157,7 @@ function Chip({
 function Check({ on }: { on: boolean }) {
   return (
     <span
-      className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border ${on ? 'border-lime bg-lime text-ink' : 'border-mute'}`}
+      className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border ${on ? 'border-accent bg-accent text-ink' : 'border-mute'}`}
       aria-hidden
     >
       {on && (

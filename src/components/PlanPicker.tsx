@@ -17,7 +17,7 @@ export default function PlanPicker({ onPick, savedCount }: Props) {
       <header className="space-y-4">
         <p className="font-mono text-xs tracking-widest text-mute uppercase">Ing. Informática · FP-UNA</p>
         <h1 className="font-display text-5xl leading-[0.95] font-extrabold tracking-tight sm:text-7xl">
-          ¿Qué <span className="text-lime">%</span> de ingeniero sos?
+          ¿Qué <span className="text-accent">%</span> de ingeniero sos?
         </h1>
         <p className="max-w-md text-lg text-mute">
           Marcá las materias que aprobaste y llevate la imagen para larpear en el dump de fin de año.
@@ -33,10 +33,10 @@ export default function PlanPicker({ onPick, savedCount }: Props) {
               key={id}
               type="button"
               onClick={() => onPick(id)}
-              className="group relative overflow-hidden rounded-2xl border border-line bg-panel/80 p-6 text-left backdrop-blur transition hover:-translate-y-0.5 hover:border-lime focus-visible:border-lime focus-visible:outline-none"
+              className="group relative overflow-hidden rounded-2xl border border-line bg-panel/80 p-6 text-left backdrop-blur transition hover:-translate-y-0.5 hover:border-accent focus-visible:border-accent focus-visible:outline-none"
             >
               <span className="font-mono text-xs text-mute">malla</span>
-              <span className="block font-display text-6xl font-extrabold tracking-tight transition group-hover:text-lime">
+              <span className="block font-display text-6xl font-extrabold tracking-tight transition group-hover:text-accent">
                 {id}
               </span>
               <span className="mt-3 block text-sm text-mute">{BLURB[id]}</span>
@@ -44,7 +44,7 @@ export default function PlanPicker({ onPick, savedCount }: Props) {
                 <span>
                   {plan.subjects.length} materias · {plan.semesters} semestres
                 </span>
-                {count > 0 && <span className="rounded-full bg-lime px-2 py-0.5 text-ink">{count} marcadas</span>}
+                {count > 0 && <span className="rounded-full bg-accent px-2 py-0.5 text-ink">{count} marcadas</span>}
               </span>
             </button>
           )
