@@ -5,6 +5,9 @@ import { subjectsOfSemester, type Stats } from './progress'
 
 export type Format = 'story' | 'post'
 
+/** Margen vertical de la story que tapa la interfaz de Instagram (arriba y abajo). */
+export const STORY_SAFE_Y = 250
+
 export const FORMAT_SIZE: Record<Format, { w: number; h: number }> = {
   story: { w: 1080, h: 1920 },
   post: { w: 1080, h: 1350 },
@@ -62,6 +65,8 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
   const story = format === 'story'
   const k = story ? 1 : 0.8 // escala tipográfica
   const pad = story ? 90 : 72
+  // En la story, IG tapa ~250 px arriba (foto, usuario) y abajo (responder): nada importante ahí.
+  const padY = story ? STORY_SAFE_Y : pad
   const inner = W - pad * 2
 
   const canvas = document.createElement('canvas')
@@ -103,8 +108,8 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
   ctx.font = `500 ${headerSize}px ${MONO}`
   ctx.fillStyle = C.mute
   ctx.textAlign = 'left'
-  HEADER.forEach((line, i) => ctx.fillText(line, pad, pad + headerSize + i * headerLineH))
-  const headerBottom = pad + headerSize + (HEADER.length - 1) * headerLineH
+  HEADER.forEach((line, i) => ctx.fillText(line, pad, padY + headerSize + i * headerLineH))
+  const headerBottom = padY + headerSize + (HEADER.length - 1) * headerLineH
 
   // Pie: URL + invitación. Si no entran en un renglón, la invitación va arriba de la URL.
   const CTA = '¿y vos qué % sos?'
@@ -118,7 +123,8 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
   const ctaLine = 48 * k
 
   // Mini-malla anclada abajo.
-  const footerY = H - pad
+  // En la story se sube un poco más para que las letras con cola no entren en la zona tapada.
+  const footerY = H - padY - (story ? 16 : 0)
   const statsY = footerY - (story ? 110 : 80) - (stacked ? ctaLine : 0)
   const cols = plan.semesters
   const maxRows = Math.max(...Array.from({ length: cols }, (_, i) => subjectsOfSemester(plan, i + 1).length))
@@ -171,19 +177,32 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
   }
 
   // Bloque central: "soy / X% / ingeniero / frase", centrado en el espacio libre.
-  const pctText = `${stats.percent}%`
-  ctx.font = `800 100px ${DISPLAY}`
-  const pctSize = Math.min(story ? 420 : 330, (inner / ctx.measureText(pctText).width) * 100)
-  const sosSize = 96 * k
-  const titleSize = Math.min(150 * k, 150 * k * (inner / Math.max(1, measure(ctx, title, 150 * k))))
-  const phraseSize = 50 * k
-  ctx.font = `500 ${phraseSize}px ${DISPLAY}`
-  const lines = wrap(ctx, `“${phrase}”`, inner)
-  const lineH = phraseSize * 1.25
-
-  const blockH = sosSize + pctSize * 0.86 + titleSize * 0.95 + 50 * k + lines.length * lineH
+  // Si no entra (frases largas, márgenes de la story), se achica todo en proporción.
   const top = headerBottom + 40 * k
-  const bottom = gridY - 70 * k
+  const bottom = gridY - 90 * k
+  const pctText = `${stats.percent}%`
+  const layout = (s: number) => {
+    ctx.font = `800 100px ${DISPLAY}`
+    const pctSize = s * Math.min(story ? 420 : 330, (inner / ctx.measureText(pctText).width) * 100)
+    const sosSize = s * 96 * k
+    const titleSize = s * Math.min(150 * k, 150 * k * (inner / Math.max(1, measure(ctx, title, 150 * k))))
+    const phraseSize = s * 50 * k
+    const gapAfterTitle = s * 50 * k
+    ctx.font = `500 ${phraseSize}px ${DISPLAY}`
+    const lines = wrap(ctx, `“${phrase}”`, inner)
+    const lineH = phraseSize * 1.25
+    const blockH = sosSize + pctSize * 0.86 + titleSize * 0.95 + gapAfterTitle + lines.length * lineH
+    return { pctSize, sosSize, titleSize, phraseSize, gapAfterTitle, lines, lineH, blockH }
+  }
+  const available = bottom - top
+  let scale = 1
+  let L = layout(scale)
+  // Al achicar, la frase puede ocupar menos renglones: unas pocas pasadas alcanzan.
+  for (let i = 0; i < 3 && L.blockH > available; i++) {
+    scale *= available / L.blockH
+    L = layout(scale)
+  }
+  const { pctSize, sosSize, titleSize, phraseSize, gapAfterTitle, lines, lineH, blockH } = L
   let y = top + Math.max(0, (bottom - top - blockH) / 2)
 
   ctx.font = `800 ${sosSize}px ${DISPLAY}`
@@ -206,7 +225,7 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
   ctx.fillStyle = C.paper
   ctx.fillText(title, pad, y)
 
-  y += 50 * k
+  y += gapAfterTitle
   ctx.font = `500 ${phraseSize}px ${DISPLAY}`
   ctx.fillStyle = C.mute
   for (const l of lines) {
