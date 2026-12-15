@@ -2,11 +2,12 @@ import { useState } from 'react'
 import BottomBar from './components/BottomBar'
 import Grid from './components/Grid'
 import PlanPicker from './components/PlanPicker'
+import Result from './components/Result'
 import { useProgress } from './useProgress'
 
 export default function App() {
   const p = useProgress()
-  const [, setShowResult] = useState(false)
+  const [showResult, setShowResult] = useState(false)
 
   if (!p.plan) return <PlanPicker onPick={p.setPlan} savedCount={p.savedCount} />
 
@@ -56,6 +57,10 @@ export default function App() {
       </main>
 
       <BottomBar count={p.approved.size} onReveal={() => setShowResult(true)} />
+
+      {showResult && (
+        <Result plan={plan} approved={p.approved} graduation={p.graduation} onClose={() => setShowResult(false)} />
+      )}
     </div>
   )
 }

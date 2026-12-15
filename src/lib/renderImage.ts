@@ -1,0 +1,217 @@
+import { SITE_URL } from '../config'
+import type { Plan } from '../data/types'
+import { subjectsOfSemester, type Stats } from './progress'
+
+export type Format = 'story' | 'post'
+
+export const FORMAT_SIZE: Record<Format, { w: number; h: number }> = {
+  story: { w: 1080, h: 1920 },
+  post: { w: 1080, h: 1350 },
+}
+
+export type ImageInput = {
+  format: Format
+  plan: Plan
+  approved: ReadonlySet<string>
+  stats: Stats
+  title: string
+  phrase: string
+}
+
+const C = {
+  ink: '#0c0e13',
+  panel: '#151821',
+  line: '#262b38',
+  mute: '#8a91a5',
+  paper: '#eef0f5',
+  lime: '#c6ff3d',
+}
+const DISPLAY = '"Bricolage Grotesque Variable", system-ui, sans-serif'
+const MONO = '"JetBrains Mono Variable", ui-monospace, monospace'
+
+async function loadFonts() {
+  if (typeof document === 'undefined' || !document.fonts) return
+  await Promise.all([
+    document.fonts.load(`800 100px ${DISPLAY}`),
+    document.fonts.load(`500 100px ${DISPLAY}`),
+    document.fonts.load(`500 100px ${MONO}`),
+  ])
+}
+
+function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  const words = text.split(/\s+/)
+  const lines: string[] = []
+  let line = ''
+  for (const w of words) {
+    const test = line ? `${line} ${w}` : w
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line)
+      line = w
+    } else line = test
+  }
+  if (line) lines.push(line)
+  return lines
+}
+
+function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  ctx.beginPath()
+  ctx.roundRect(x, y, w, h, r)
+}
+
+/** Dibuja la imagen para IG y devuelve el canvas. */
+export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement> {
+  await loadFonts()
+  const { format, plan, approved, stats, title, phrase } = input
+  const { w: W, h: H } = FORMAT_SIZE[format]
+  const story = format === 'story'
+  const k = story ? 1 : 0.8 // escala tipográfica
+  const pad = story ? 90 : 72
+  const inner = W - pad * 2
+
+  const canvas = document.createElement('canvas')
+  canvas.width = W
+  canvas.height = H
+  const ctx = canvas.getContext('2d')!
+  ctx.textBaseline = 'alphabetic'
+
+  // Fondo: tinta + cuadrícula de plano + viñeta.
+  ctx.fillStyle = C.ink
+  ctx.fillRect(0, 0, W, H)
+  ctx.strokeStyle = C.line
+  ctx.lineWidth = 2
+  ctx.globalAlpha = 0.55
+  const step = 54
+  for (let x = step; x < W; x += step) {
+    ctx.beginPath()
+    ctx.moveTo(x, 0)
+    ctx.lineTo(x, H)
+    ctx.stroke()
+  }
+  for (let y = step; y < H; y += step) {
+    ctx.beginPath()
+    ctx.moveTo(0, y)
+    ctx.lineTo(W, y)
+    ctx.stroke()
+  }
+  ctx.globalAlpha = 1
+  const vignette = ctx.createRadialGradient(W / 2, H * 0.35, W * 0.2, W / 2, H * 0.5, H * 0.75)
+  vignette.addColorStop(0, 'rgba(12,14,19,0)')
+  vignette.addColorStop(1, 'rgba(12,14,19,0.95)')
+  ctx.fillStyle = vignette
+  ctx.fillRect(0, 0, W, H)
+
+  // Encabezado.
+  ctx.font = `500 ${28 * k}px ${MONO}`
+  ctx.fillStyle = C.mute
+  ctx.textAlign = 'left'
+  ctx.fillText('ING. INFORMÁTICA · FP-UNA', pad, pad + 28 * k)
+  ctx.textAlign = 'right'
+  ctx.fillText(plan.name.toUpperCase(), W - pad, pad + 28 * k)
+  ctx.textAlign = 'left'
+
+  // Mini-malla anclada abajo.
+  const footerY = H - pad
+  const statsY = footerY - (story ? 110 : 80)
+  const cols = plan.semesters
+  const maxRows = Math.max(...Array.from({ length: cols }, (_, i) => subjectsOfSemester(plan, i + 1).length))
+  const gap = story ? 10 : 8
+  const cellW = (inner - gap * (cols - 1)) / cols
+  const cellH = story ? 30 : 22
+  const gridH = maxRows * cellH + (maxRows - 1) * gap
+  const gridY = statsY - (story ? 70 : 56) - gridH
+  for (let c = 0; c < cols; c++) {
+    const list = subjectsOfSemester(plan, c + 1)
+    list.forEach((s, r) => {
+      const x = pad + c * (cellW + gap)
+      const y = gridY + r * (cellH + gap)
+      roundRect(ctx, x, y, cellW, cellH, 6)
+      if (approved.has(s.id)) {
+        ctx.fillStyle = C.lime
+        ctx.fill()
+      } else {
+        ctx.fillStyle = C.panel
+        ctx.fill()
+        ctx.strokeStyle = C.line
+        ctx.lineWidth = 2
+        ctx.stroke()
+      }
+    })
+  }
+  ctx.font = `500 ${22 * k}px ${MONO}`
+  ctx.fillStyle = C.mute
+  ctx.fillText('MI MALLA', pad, gridY - 20)
+
+  // Stats.
+  ctx.font = `500 ${30 * k}px ${MONO}`
+  ctx.fillStyle = C.paper
+  const parts = [`${stats.approved}/${stats.total} materias`]
+  if (stats.totalCredits > 0) parts.push(`${stats.credits} créditos`)
+  ctx.fillText(parts.join(' · '), pad, statsY)
+
+  // Pie.
+  ctx.font = `600 ${30 * k}px ${MONO}`
+  ctx.fillStyle = C.lime
+  ctx.fillText(SITE_URL, pad, footerY)
+  ctx.textAlign = 'right'
+  ctx.font = `800 ${32 * k}px ${DISPLAY}`
+  ctx.fillStyle = C.paper
+  ctx.fillText('¿y vos qué % sos?', W - pad, footerY)
+  ctx.textAlign = 'left'
+
+  // Bloque central: "sos / X% / ingeniero / frase", centrado en el espacio libre.
+  const pctText = `${stats.percent}%`
+  ctx.font = `800 100px ${DISPLAY}`
+  const pctSize = Math.min(story ? 420 : 330, (inner / ctx.measureText(pctText).width) * 100)
+  const sosSize = 96 * k
+  const titleSize = Math.min(150 * k, 150 * k * (inner / Math.max(1, measure(ctx, title, 150 * k))))
+  const phraseSize = 50 * k
+  ctx.font = `500 ${phraseSize}px ${DISPLAY}`
+  const lines = wrap(ctx, `“${phrase}”`, inner)
+  const lineH = phraseSize * 1.25
+
+  const blockH = sosSize + pctSize * 0.86 + titleSize * 0.95 + 50 * k + lines.length * lineH
+  const top = pad + 60 * k
+  const bottom = gridY - 70 * k
+  let y = top + Math.max(0, (bottom - top - blockH) / 2)
+
+  ctx.font = `800 ${sosSize}px ${DISPLAY}`
+  ctx.fillStyle = C.paper
+  y += sosSize
+  ctx.fillText('sos', pad, y)
+
+  y += pctSize * 0.86
+  const glow = ctx.createRadialGradient(W / 2, y - pctSize * 0.35, 10, W / 2, y - pctSize * 0.35, inner * 0.6)
+  glow.addColorStop(0, 'rgba(198,255,61,0.22)')
+  glow.addColorStop(1, 'rgba(198,255,61,0)')
+  ctx.fillStyle = glow
+  ctx.fillRect(0, 0, W, H)
+  ctx.font = `800 ${pctSize}px ${DISPLAY}`
+  ctx.fillStyle = C.lime
+  ctx.fillText(pctText, pad - pctSize * 0.04, y)
+
+  y += titleSize * 0.95
+  ctx.font = `800 ${titleSize}px ${DISPLAY}`
+  ctx.fillStyle = C.paper
+  ctx.fillText(title, pad, y)
+
+  y += 50 * k
+  ctx.font = `500 ${phraseSize}px ${DISPLAY}`
+  ctx.fillStyle = C.mute
+  for (const l of lines) {
+    y += lineH
+    ctx.fillText(l, pad, y)
+  }
+
+  return canvas
+}
+
+function measure(ctx: CanvasRenderingContext2D, text: string, size: number) {
+  ctx.font = `800 ${size}px ${DISPLAY}`
+  return ctx.measureText(text).width
+}
+
+export function canvasToBlob(canvas: HTMLCanvasElement): Promise<Blob> {
+  return new Promise((resolve, reject) =>
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('No se pudo generar la imagen'))), 'image/png'),
+  )
+}
