@@ -61,7 +61,7 @@ Configuración inicial (se hace una sola vez):
    - Project name: `poli-visualizer` (tiene que coincidir con `name` en `wrangler.jsonc`)
    - Build command: `npm run build`
    - Deploy command: `npx wrangler deploy`
-   - Preview command: el que propone Cloudflare (`npx wrangler preview`)
+   - Preview command: el que propone Cloudflare (`npx wrangler preview`; necesita el bloque `"previews": {}` que ya está en `wrangler.jsonc`)
    - Enable preview builds: activado
 3. **Deploy**.
 
