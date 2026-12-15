@@ -27,6 +27,12 @@ describe('frases', () => {
       for (const plan of c.plans) expect(topicsOf(plan).has('tesis'), plan.id).toBe(true)
   })
 
+  it('LCIK 2009 tiene tesis: Proyecto I y II son su trabajo final', () => {
+    expect(topicsOf(plans['lcik-2009-asi']).has('tesis')).toBe(true)
+    expect(topicsOf(plans['lcik-2009-pc']).has('tesis')).toBe(true)
+    expect(all(ctx('lcik-2009-pc')).some((f) => f.includes('tesis'))).toBe(true)
+  })
+
   it('topicsOf normaliza tildes y mayúsculas', () => {
     const base = plans['lgh-2008-tur']
     const fake = { ...base, subjects: [{ ...base.subjects[0], name: 'CALCULO I' }] }

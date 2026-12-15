@@ -1,13 +1,12 @@
-import type { Career, Degree, Plan } from './types'
+import type { Career, Degree, Plan, Topic } from './types'
+
+export type { Topic }
 
 /** Palabras que se pueden usar en "soy X% ___", según la carrera. */
 export const TITLES: Record<Degree, readonly string[]> = {
   ingeniero: ['ingeniero', 'ingeniera', 'ingenieré'],
   licenciado: ['licenciado', 'licenciada', 'licenciade'],
 }
-
-/** Temas que solo tienen sentido si el plan los tiene en la malla. */
-export type Topic = 'calculo' | 'tesis'
 
 /** Se buscan en los nombres de materias y requisitos de titulación, sin tildes y en minúsculas. */
 const TOPICS: Record<Topic, RegExp> = {
@@ -21,10 +20,11 @@ const plain = (s: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
 
-/** Temas que aparecen en la malla del plan. */
+/** Temas que aparecen en la malla del plan, más los que el plan declara a mano (`plan.topics`). */
 export function topicsOf(plan: Plan): Set<Topic> {
   const names = [...plan.subjects, ...plan.graduation].map((x) => plain(x.name))
-  return new Set((Object.keys(TOPICS) as Topic[]).filter((t) => names.some((n) => TOPICS[t].test(n))))
+  const found = (Object.keys(TOPICS) as Topic[]).filter((t) => names.some((n) => TOPICS[t].test(n)))
+  return new Set([...found, ...(plan.topics ?? [])])
 }
 
 /**
