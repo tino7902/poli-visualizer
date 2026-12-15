@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { plan2008 } from '../data/plan2008'
-import { plan2026 } from '../data/plan2026'
+import { plan2008 } from '../data/careers/iin-2008'
+import { plan2026 } from '../data/careers/iin-2026'
 import {
   ancestors,
   approve,

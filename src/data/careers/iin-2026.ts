@@ -1,6 +1,6 @@
-import type { Plan, Subject } from './types'
+import type { Plan, Subject } from '../types'
 
-// Fuente: docs/malla-curricular.md (diagrama del plan 2026 + tabla de equivalencias).
+// Fuente: docs/IIN/malla-curricular.md (diagrama del plan 2026 + tabla de equivalencias).
 // La malla 2026 no publica créditos. Los prerrequisitos se leyeron de las flechas
 // del diagrama: los dudosos van en `uncertainPrereqs` y no afectan la lógica.
 
@@ -188,7 +188,9 @@ const subjects: Subject[] = [
 ]
 
 export const plan2026: Plan = {
-  id: '2026',
+  id: 'iin-2026',
+  career: 'IIN',
+  year: '2026',
   name: 'Plan 2026',
   semesters: 10,
   subjects,

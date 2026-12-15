@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { plans } from './data/plans'
-import type { PlanId } from './data/types'
+import { careerOf, plans } from './data/careers'
 import { approve, toggleSemester, unapprove } from './lib/progress'
 import { loadSaved, storeSaved, type Saved } from './lib/storage'
 
@@ -16,10 +15,11 @@ export function useProgress() {
 
   const planId = saved.plan
   const plan = planId ? plans[planId] : null
-  const approved = useMemo(() => new Set(planId ? saved.approved[planId] : []), [saved, planId])
-  const graduation = useMemo(() => new Set(planId ? saved.graduation[planId] : []), [saved, planId])
+  const career = plan ? careerOf(plan) : null
+  const approved = useMemo(() => new Set(planId ? (saved.approved[planId] ?? []) : []), [saved, planId])
+  const graduation = useMemo(() => new Set(planId ? (saved.graduation[planId] ?? []) : []), [saved, planId])
 
-  const setPlan = useCallback((id: PlanId | null) => setSaved((s) => ({ ...s, plan: id })), [])
+  const setPlan = useCallback((id: string | null) => setSaved((s) => ({ ...s, plan: id })), [])
 
   /** Aplica un cambio sobre las aprobadas y resalta las que cambiaron además de `except`. */
   const update = useCallback(
@@ -66,7 +66,7 @@ export function useProgress() {
     (id: string) => {
       if (!planId) return
       setSaved((s) => {
-        const cur = new Set(s.graduation[planId])
+        const cur = new Set(s.graduation[planId] ?? [])
         if (cur.has(id)) cur.delete(id)
         else cur.add(id)
         return { ...s, graduation: { ...s.graduation, [planId]: [...cur] } }
@@ -84,10 +84,11 @@ export function useProgress() {
     }))
   }, [planId])
 
-  const savedCount = useCallback((id: PlanId) => saved.approved[id].length, [saved])
+  const savedCount = useCallback((id: string) => saved.approved[id]?.length ?? 0, [saved])
 
   return {
     plan,
+    career,
     approved,
     graduation,
     flash,

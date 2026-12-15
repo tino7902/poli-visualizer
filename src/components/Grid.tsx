@@ -52,7 +52,7 @@ export default function Grid({
                   <Chip
                     key={s.id}
                     subject={s}
-                    showCode={plan.id === '2008'}
+                    showCode={!!plan.showCodes}
                     on={approved.has(s.id)}
                     flash={flash.has(s.id)}
                     onClick={() => onToggle(s.id)}
@@ -64,38 +64,40 @@ export default function Grid({
         })}
       </div>
 
-      <section
-        aria-label="Requisitos adicionales para obtener el título"
-        className="rounded-2xl border border-line bg-panel/70 p-4"
-      >
-        <h2 className="font-display font-bold">
-          Requisitos adicionales para obtener el título{' '}
-          <span className="font-normal text-mute">· no cuentan para el %</span>
-        </h2>
-        <div className="mt-3 grid gap-2 sm:grid-cols-3">
-          {plan.graduation.map((g) => {
-            const on = graduation.has(g.id)
-            return (
-              <button
-                key={g.id}
-                type="button"
-                role="checkbox"
-                aria-checked={on}
-                onClick={() => onToggleGraduation(g.id)}
-                className={`flex items-start gap-3 rounded-xl border p-3 text-left transition ${
-                  on ? 'border-accent bg-accent/10' : 'border-line hover:border-mute'
-                }`}
-              >
-                <Check on={on} />
-                <span>
-                  <span className="block text-sm font-semibold">{g.name}</span>
-                  <span className="block text-xs text-mute">{g.detail}</span>
-                </span>
-              </button>
-            )
-          })}
-        </div>
-      </section>
+      {plan.graduation.length > 0 && (
+        <section
+          aria-label="Requisitos adicionales para obtener el título"
+          className="rounded-2xl border border-line bg-panel/70 p-4"
+        >
+          <h2 className="font-display font-bold">
+            Requisitos adicionales para obtener el título{' '}
+            <span className="font-normal text-mute">· no cuentan para el %</span>
+          </h2>
+          <div className="mt-3 grid gap-2 sm:grid-cols-3">
+            {plan.graduation.map((g) => {
+              const on = graduation.has(g.id)
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  role="checkbox"
+                  aria-checked={on}
+                  onClick={() => onToggleGraduation(g.id)}
+                  className={`flex items-start gap-3 rounded-xl border p-3 text-left transition ${
+                    on ? 'border-accent bg-accent/10' : 'border-line hover:border-mute'
+                  }`}
+                >
+                  <Check on={on} />
+                  <span>
+                    <span className="block text-sm font-semibold">{g.name}</span>
+                    <span className="block text-xs text-mute">{g.detail}</span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </section>
+      )}
     </div>
   )
 }
@@ -126,7 +128,7 @@ function Chip({
         on ? 'border-accent bg-accent text-ink' : 'border-line bg-panel/90 hover:border-mute'
       } ${flash ? 'animate-flash' : ''}`}
     >
-      <span className="pr-4 text-[0.82rem] leading-tight font-semibold text-balance [overflow-wrap:anywhere]">
+      <span className="pr-4 text-[0.82rem] leading-tight font-semibold text-balance hyphens-auto [overflow-wrap:break-word]">
         {subject.short}
       </span>
       <span className={`flex items-center gap-1.5 font-mono text-[0.65rem] ${on ? 'text-ink/70' : 'text-mute'}`}>

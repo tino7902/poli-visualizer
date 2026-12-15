@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { pickPhrase, TITLES, type Title } from '../data/frases'
-import type { Plan } from '../data/types'
+import { hasPrereqs } from '../data/careers'
+import { pickPhrase, TITLES } from '../data/frases'
+import type { Career, Plan } from '../data/types'
 import type { Palette, ThemeName } from '../theme'
 import ThemeToggle from './ThemeToggle'
 import { stats as computeStats } from '../lib/progress'
@@ -9,6 +10,7 @@ import { canShareFiles, downloadBlob, shareImage } from '../lib/share'
 
 type Props = {
   plan: Plan
+  career: Career
   approved: ReadonlySet<string>
   graduation: ReadonlySet<string>
   palette: Palette
@@ -35,26 +37,28 @@ function useCountUp(target: number, ms = 1200) {
   return reduced ? target : value
 }
 
-export default function Result({ plan, approved, graduation, palette, theme, onToggleTheme, onClose }: Props) {
+export default function Result({ plan, career, approved, graduation, palette, theme, onToggleTheme, onClose }: Props) {
   const st = useMemo(() => computeStats(plan, approved, graduation), [plan, approved, graduation])
   const shown = useCountUp(st.percent)
-  const [title, setTitle] = useState<Title>('ingeniero')
-  const [phrase, setPhrase] = useState(() => pickPhrase(st.percent, 'ingeniero'))
+  const titles = TITLES[career.degree]
+  const ctx = useMemo(() => ({ career: career.id, degree: career.degree }), [career])
+  const [title, setTitle] = useState(titles[0])
+  const [phrase, setPhrase] = useState(() => pickPhrase(st.percent, titles[0], ctx))
   const [format, setFormat] = useState<Format>('story')
   const [preview, setPreview] = useState<{ url: string; blob: Blob } | null>(null)
   const [busy, setBusy] = useState(false)
   const shareable = useMemo(() => canShareFiles(), [])
 
   // Al cambiar el título, rehacer la frase con el nuevo título.
-  const changeTitle = (t: Title) => {
+  const changeTitle = (t: string) => {
     setTitle(t)
-    setPhrase(pickPhrase(st.percent, t))
+    setPhrase(pickPhrase(st.percent, t, ctx))
   }
 
   useEffect(() => {
     let cancelled = false
     let url = ''
-    renderImage({ format, plan, approved, stats: st, title, phrase, palette })
+    renderImage({ format, plan, career: career.short, approved, stats: st, title, phrase, palette })
       .then(canvasToBlob)
       .then((blob) => {
         if (cancelled) return
@@ -65,7 +69,7 @@ export default function Result({ plan, approved, graduation, palette, theme, onT
       cancelled = true
       if (url) URL.revokeObjectURL(url)
     }
-  }, [format, plan, approved, st, title, phrase, palette])
+  }, [format, plan, career, approved, st, title, phrase, palette])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -113,7 +117,7 @@ export default function Result({ plan, approved, graduation, palette, theme, onT
               {shown}%
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Título">
-              {TITLES.map((t) => (
+              {titles.map((t) => (
                 <button
                   key={t}
                   type="button"
@@ -134,7 +138,7 @@ export default function Result({ plan, approved, graduation, palette, theme, onT
             <p className="text-xl text-balance text-paper/90 sm:text-2xl">“{phrase}”</p>
             <button
               type="button"
-              onClick={() => setPhrase((f) => pickPhrase(st.percent, title, f))}
+              onClick={() => setPhrase((f) => pickPhrase(st.percent, title, ctx, f))}
               className="shrink-0 rounded-full border border-line px-3 py-2 text-xl transition hover:rotate-12 hover:border-accent"
               title="Otra frase"
               aria-label="Otra frase"
@@ -147,9 +151,11 @@ export default function Result({ plan, approved, graduation, palette, theme, onT
         <dl className="grid grid-cols-2 gap-3 [grid-area:stats] sm:grid-cols-3 lg:-mt-2">
           <Stat label="materias" value={`${st.approved}/${st.total}`} />
           {st.totalCredits > 0 && <Stat label="créditos" value={`${st.credits}/${st.totalCredits}`} />}
-          <Stat label="habilitadas para cursar" value={String(st.enabled)} />
+          {hasPrereqs(plan) && <Stat label="habilitadas para cursar" value={String(st.enabled)} />}
           <Stat label="semestre promedio" value={st.semesterAverage.toLocaleString('es-PY')} />
-          <Stat label="requisitos extra cumplidos" value={`${st.graduationDone}/${st.graduationTotal}`} />
+          {st.graduationTotal > 0 && (
+            <Stat label="requisitos extra cumplidos" value={`${st.graduationDone}/${st.graduationTotal}`} />
+          )}
         </dl>
 
         <div className="space-y-4 [grid-area:image] lg:sticky lg:top-8 lg:row-span-2">

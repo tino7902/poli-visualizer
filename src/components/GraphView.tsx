@@ -125,7 +125,7 @@ export default function GraphView({ plan, approved, selected, onSelect, palette 
         subject: s,
         status: approved.has(s.id) ? 'approved' : enabledSet.has(s.id) ? 'enabled' : 'locked',
         role: roleOf(s.id),
-        showCode: plan.id === '2008',
+        showCode: !!plan.showCodes,
       },
       ariaLabel: s.name,
     }))

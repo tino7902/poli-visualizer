@@ -1,10 +1,26 @@
-/** Palabra que se usa en "soy X% ___". */
-export const TITLES = ['ingeniero', 'ingeniera', 'ingenieré'] as const
-export type Title = (typeof TITLES)[number]
+import type { Degree } from './types'
 
-type Range = { min: number; max: number; phrases: string[] }
+/** Palabras que se pueden usar en "soy X% ___", según la carrera. */
+export const TITLES: Record<Degree, readonly string[]> = {
+  ingeniero: ['ingeniero', 'ingeniera', 'ingenieré'],
+  licenciado: ['licenciado', 'licenciada', 'licenciade'],
+}
 
-// `{ing}` se reemplaza por el título elegido.
+/** A quién le sirve una frase: por defecto, a todas las carreras. */
+type Phrase = string | { text: string; only?: string[]; not?: string[] }
+
+type Range = { min: number; max: number; phrases: Phrase[] }
+
+export type PhraseContext = { career: string; degree: Degree }
+
+const INFORMATICA = ['IIN', 'LCIK']
+/** Carreras sin cálculo en la malla. */
+const SIN_CALCULO = ['LGH', 'LCI', 'LCIK']
+
+const ABBR: Record<Degree, string> = { ingeniero: 'Ing.', licenciado: 'Lic.' }
+const ESTUDIO: Record<Degree, string> = { ingeniero: 'ingeniería', licenciado: 'la licenciatura' }
+
+// Se reemplazan: `{ing}` por el título elegido, `{abbr}` por "Ing."/"Lic." y `{estudio}` por "ingeniería"/"la licenciatura".
 const RANGES: Range[] = [
   {
     min: 0,
@@ -12,7 +28,7 @@ const RANGES: Range[] = [
     phrases: [
       'recién arranco pero ya tengo la merch de la carrera',
       'todo 100% empieza con un 1%. o eso me dijeron',
-      'todavía no sé qué es un puntero pero ya me siento parte',
+      { text: 'todavía no sé qué es un puntero pero ya me siento parte', only: INFORMATICA },
       'mi mayor logro académico es haber ganado una partida de truco en el CEP',
       'invirtiendo en aura antes que en créditos',
       'ya conozco el CEP mejor que mi aula',
@@ -22,7 +38,7 @@ const RANGES: Range[] = [
     min: 10,
     max: 29,
     phrases: [
-      'ya puedo decir "sigo ingeniería" en cada conversación',
+      'ya puedo decir "sigo {estudio}" en cada conversación',
       'ya sufrí lo suficiente para quejarme en el grupo',
       'mi termo tiene más horas de cursado que yo',
       'construyendo el futuro, un recuperatorio a la vez',
@@ -36,10 +52,10 @@ const RANGES: Range[] = [
     max: 59,
     phrases: [
       'mitad {ing}, mitad jugador de billar en el CEP',
-      'ya me piden que les arregle la compu y no puedo decir que no',
+      { text: 'ya me piden que les arregle la compu y no puedo decir que no', only: INFORMATICA },
       'entre paro y paro, algo avancé',
       'la luz al final del túnel existe, la vi en un final',
-      'sobreviví a cálculo. ahora nada me asusta (mentira)',
+      { text: 'sobreviví a cálculo. ahora nada me asusta (mentira)', not: SIN_CALCULO },
       'en el punto exacto donde abandonar ya no es opción',
     ],
   },
@@ -62,7 +78,7 @@ const RANGES: Range[] = [
     phrases: [
       'me falta una materia y es personal',
       'tan cerca que ya practiqué la firma',
-      'técnicamente ya puedo poner "Ing." en LinkedIn (no)',
+      'técnicamente ya puedo poner "{abbr}" en LinkedIn (no)',
       'el final boss de la carrera me espera en la mesa de examen',
       'entre el título y yo hay un final y un paro',
       'ya tengo el traje para la colación, falta la tesis',
@@ -72,7 +88,7 @@ const RANGES: Range[] = [
     min: 100,
     max: 100,
     phrases: [
-      'Ing. y no se habla más',
+      '{abbr} y no se habla más',
       'a partir de hoy, decime {ing}. es obligatorio',
       '100% {ing}, 0% ganas de volver a la facu',
       'terminé. ahora sí, a tocar pasto',
@@ -82,14 +98,28 @@ const RANGES: Range[] = [
   },
 ]
 
-export function phrasesFor(percent: number): string[] {
+const fits = (f: Phrase, career: string) =>
+  typeof f === 'string' || ((!f.only || f.only.includes(career)) && !f.not?.includes(career))
+
+/** Frases (todavía con los `{…}`) del rango del porcentaje que le sirven a la carrera. */
+export function phrasesFor(percent: number, ctx: PhraseContext): string[] {
   const p = Math.max(0, Math.min(100, Math.floor(percent)))
-  return RANGES.find((r) => p >= r.min && p <= r.max)!.phrases
+  return RANGES.find((r) => p >= r.min && p <= r.max)!
+    .phrases.filter((f) => fits(f, ctx.career))
+    .map((f) => (typeof f === 'string' ? f : f.text))
 }
 
 /** Elige una frase del rango, distinta de `avoid` si se puede. */
-export function pickPhrase(percent: number, title: Title, avoid?: string, rand: () => number = Math.random): string {
-  const list = phrasesFor(percent).map((f) => f.replaceAll('{ing}', title))
+export function pickPhrase(
+  percent: number,
+  title: string,
+  ctx: PhraseContext,
+  avoid?: string,
+  rand: () => number = Math.random,
+): string {
+  const list = phrasesFor(percent, ctx).map((f) =>
+    f.replaceAll('{ing}', title).replaceAll('{abbr}', ABBR[ctx.degree]).replaceAll('{estudio}', ESTUDIO[ctx.degree]),
+  )
   const pool = list.length > 1 && avoid ? list.filter((f) => f !== avoid) : list
   return pool[Math.floor(rand() * pool.length)]
 }

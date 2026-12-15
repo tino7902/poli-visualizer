@@ -41,7 +41,7 @@ export default function SubjectDetail({ plan, id, approved, onToggle, onSelect }
           </p>
           <h3 className="mt-1 font-display text-xl leading-tight font-bold">{s.name}</h3>
           <p className="mt-1 font-mono text-xs text-mute">
-            {plan.id === '2008' && `${s.id} · `}
+            {!!plan.showCodes && `${s.id} · `}
             {ORDINALS[s.semester]} semestre
             {s.credits !== undefined && ` · ${s.credits} créditos`}
           </p>

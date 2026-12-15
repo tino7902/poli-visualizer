@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { plans } from './plans'
+import { careers, hasPrereqs, plans } from './careers'
 import type { Plan } from './types'
 
 function byId(plan: Plan) {
@@ -43,6 +43,15 @@ describe.each(Object.values(plans))('$name', (plan) => {
     }
   })
 
+  it('pertenece a una carrera que lo lista', () => {
+    expect(careers.find((c) => c.id === plan.career)?.plans).toContain(plan)
+  })
+
+  it('no repite un requisito de graduación', () => {
+    const ids = plan.graduation.map((g) => g.id)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
   it('no repite un prerrequisito como confirmado y dudoso a la vez', () => {
     for (const s of plan.subjects) {
       const dup = (s.uncertainPrereqs ?? []).filter((p) => s.prereqs.includes(p))
@@ -52,7 +61,7 @@ describe.each(Object.values(plans))('$name', (plan) => {
 })
 
 describe('Plan 2008', () => {
-  const plan = plans['2008']
+  const plan = plans['iin-2008']
 
   it('tiene 52 materias', () => {
     expect(plan.subjects).toHaveLength(52)
@@ -76,7 +85,7 @@ describe('Plan 2008', () => {
 })
 
 describe('Plan 2026', () => {
-  const plan = plans['2026']
+  const plan = plans['iin-2026']
 
   it('tiene 54 materias (incluidos el Anteproyecto y el Trabajo de Grado)', () => {
     expect(plan.subjects).toHaveLength(54)
@@ -92,5 +101,68 @@ describe('Plan 2026', () => {
   it('tiene 4 electivas y 2 optativas', () => {
     expect(plan.subjects.filter((s) => s.kind === 'electiva')).toHaveLength(4)
     expect(plan.subjects.filter((s) => s.kind === 'optativa')).toHaveLength(2)
+  })
+})
+
+describe('carreras', () => {
+  it('son las 13 de la FP, con siglas únicas', () => {
+    expect(careers.map((c) => c.id).sort()).toEqual(
+      ['IAE', 'ICM', 'IEK', 'IEL', 'IEN', 'IIN', 'IMK', 'ISP', 'LCA', 'LCI', 'LCIK', 'LEL', 'LGH'].sort(),
+    )
+  })
+
+  it('los ids de plan son únicos entre todas las carreras', () => {
+    const ids = careers.flatMap((c) => c.plans.map((p) => p.id))
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('las licenciaturas son las L…', () => {
+    for (const c of careers) expect(c.degree, c.id).toBe(c.id.startsWith('L') ? 'licenciado' : 'ingeniero')
+  })
+
+  it('en un mismo año, o hay un solo plan o todos tienen énfasis', () => {
+    for (const c of careers) {
+      const years = new Map<string, Plan[]>()
+      for (const p of c.plans) years.set(p.year, [...(years.get(p.year) ?? []), p])
+      for (const list of years.values()) if (list.length > 1) for (const p of list) expect(p.track, p.id).toBeDefined()
+    }
+  })
+
+  it('los planes sin prerrequisitos avisan que los datos son incompletos', () => {
+    for (const p of Object.values(plans)) if (!hasPrereqs(p)) expect(p.warning, p.id).toBeTruthy()
+  })
+
+  // Cantidades de docs/<SIGLA>/malla-curricular.md. En los planes 2026 el Trabajo de Grado cuenta como materia.
+  it.each([
+    ['iel-2026', 58, 326 - 11 - 1],
+    ['iel-2008', 62, 0],
+    ['isp-2026', 55, 294 - 11 - 1],
+    ['isp-2009', 59, 0],
+    ['imk-2026', 54, 282 - 8 - 1],
+    ['imk-2008', 68, 0],
+    ['lcik-2026', 40, 214 - 8 - 1],
+    ['lcik-2009-asi', 40, 0],
+    ['lcik-2009-pc', 40, 0],
+    ['iek-2026-ci', 56, 0],
+    ['iek-2026-em', 56, 0],
+    ['iek-2026-mec', 56, 0],
+    ['iek-2026-ti', 56, 0],
+    ['iek-2009-ci', 58, 0],
+    ['iek-2009-em', 58, 0],
+    ['iek-2009-mec', 59, 0],
+    ['iek-2009-ti', 58, 0],
+    ['iae-2012', 62, 0],
+    ['icm-vigente', 48, 0],
+    ['ien-vigente', 61, 0],
+    ['lel-2008', 44, 0],
+    ['lca-vigente', 40, 0],
+    ['lci-2008', 46, 0],
+    ['lgh-2008-gas', 42, 0],
+    ['lgh-2008-hot', 42, 0],
+    ['lgh-2008-tur', 42, 0],
+  ])('%s tiene %i materias y %i créditos', (id, count, total) => {
+    const plan = plans[id]
+    expect(plan.subjects).toHaveLength(count)
+    expect(plan.subjects.reduce((n, s) => n + (s.credits ?? 0), 0)).toBe(total)
   })
 })

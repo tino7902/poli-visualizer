@@ -16,6 +16,8 @@ export const FORMAT_SIZE: Record<Format, { w: number; h: number }> = {
 export type ImageInput = {
   format: Format
   plan: Plan
+  /** Nombre corto de la carrera ("Ing. Informática"). */
+  career: string
   approved: ReadonlySet<string>
   stats: Stats
   title: string
@@ -59,7 +61,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 /** Dibuja la imagen para IG y devuelve el canvas. */
 export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement> {
   await loadFonts()
-  const { format, plan, approved, stats, title, phrase, palette: C } = input
+  const { format, plan, career, approved, stats, title, phrase, palette: C } = input
   const { w: W, h: H } = FORMAT_SIZE[format]
   const story = format === 'story'
   const k = story ? 1 : 0.8 // escala tipográfica
@@ -103,8 +105,13 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
   // Encabezado: carrera y facultad, en dos renglones.
   const headerSize = 28 * k
   const headerLineH = headerSize * 1.45
-  const HEADER = ['ING. INFORMÁTICA · FACULTAD POLITÉCNICA', 'UNIVERSIDAD NACIONAL DE ASUNCIÓN']
   ctx.font = `500 ${headerSize}px ${MONO}`
+  // Si la carrera tiene nombre largo, la facultad va en un renglón aparte.
+  const careerLine = `${career.toUpperCase()} · FACULTAD POLITÉCNICA`
+  const HEADER =
+    ctx.measureText(careerLine).width <= inner
+      ? [careerLine, 'UNIVERSIDAD NACIONAL DE ASUNCIÓN']
+      : [career.toUpperCase(), 'FACULTAD POLITÉCNICA · UNA']
   ctx.fillStyle = C.mute
   ctx.textAlign = 'left'
   HEADER.forEach((line, i) => ctx.fillText(line, pad, padY + headerSize + i * headerLineH))

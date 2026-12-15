@@ -1,17 +1,17 @@
 # ¿Qué % de ingeniero sos?
 
-Página para ver cuánto te falta de **Ingeniería en Informática (FP-UNA)**: elegís tu malla, marcás las materias que aprobaste y te dice qué porcentaje de ingeniero sos. Después te genera una imagen para la story o el post de Instagram, con una frase acorde a tu situación académica.
+Página para ver cuánto te falta de tu carrera de la **Facultad Politécnica (FP-UNA)**: elegís carrera, malla y énfasis, marcás las materias que aprobaste y te dice qué porcentaje de ingeniero (o licenciado) sos. Después te genera una imagen para la story o el post de Instagram, con una frase acorde a tu situación académica.
 
 🔗 **https://poli-visualizer.tino7902.workers.dev**
 
 ## Cómo funciona
 
-1. Elegís tu plan: **2008** o **2026**.
-2. Marcás las materias aprobadas en la grilla por semestre. Al marcar una materia se marcan solas sus prerrequisitos, y tocando el título de un semestre se marca entero.
-3. Opcional: en la **vista grafo** ves qué materias tenés habilitadas y, al seleccionar una, se resaltan sus prerrequisitos y sus correlativas.
+1. Elegís tu carrera y, si tiene más de una, la malla (p. ej. **2008** o **2026**) y el énfasis.
+2. Marcás las materias aprobadas en la grilla por semestre. Al marcar una materia se marcan solos sus prerrequisitos, y tocando el título de un semestre se marca entero.
+3. Opcional: en la **vista grafo** ves qué materias tenés habilitadas y, al seleccionar una, se resaltan sus prerrequisitos y sus correlativas. Solo está en las mallas de las que tenemos las correlatividades (ver [estado de las carreras](#estado-de-las-carreras)).
 4. Apretás el botón y aparece tu porcentaje. Desde ahí descargás o compartís la imagen en formato story (1080×1920) o post (1080×1350).
 
-El porcentaje es **materias aprobadas / total de materias** del plan. Los requisitos extra para el título (pasantía, extensión y, en el plan 2008, el trabajo final de grado) se muestran aparte y no cuentan para el %. En el plan 2026, el Trabajo de Grado (la tesis) cuenta como materia de 10.º semestre.
+El porcentaje es **materias aprobadas / total de materias** del plan. Los requisitos extra para el título (pasantía, extensión y, en algunos planes viejos, el trabajo final) se muestran aparte y no cuentan para el %. En los planes 2026, el Trabajo de Grado (la tesis) cuenta como materia del último semestre.
 
 Tiene modo claro y oscuro (botón ☀️/🌙; la primera vez sigue la preferencia del sistema), con los colores de la facultad, y la imagen se genera en el modo activo.
 
@@ -33,14 +33,54 @@ npm run build       # typecheck + build de producción en dist/
 
 Un solo archivo de tests: `npx vitest run src/lib/progress.test.ts`. Un solo test: `npx vitest run -t "nombre del test"`.
 
-## Datos de la malla
+## Estado de las carreras
 
-- Los datos que usa la página están en `src/data/` y se transcribieron de [`docs/malla-curricular.md`](docs/malla-curricular.md), que a su vez sale de los PDFs de `docs/`.
+Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el grafo y el marcado automático; sin ellos la página igual calcula el % con la lista de materias. Las mallas con algún ⚠️ o ❌ muestran un aviso de "datos incompletos" en la página.
+
+| Carrera | Malla | Énfasis / orientación | Materias | Prerrequisitos | Créditos | De dónde sale |
+|---|---|---|---|---|---|---|
+| IIN · Ing. en Informática | 2026 | — | ✅ | ⚠️ leídos de las flechas del diagrama ¹ | ⚠️ en el doc, no en la página ¹ | Malla y proyecto académico oficiales |
+| | 2008 | — | ✅ | ✅ | ✅ | Malla oficial detallada |
+| IEK · Ing. Electrónica | 2026 | Control Industrial, Electrónica Médica, Mecatrónica, Teleprocesamiento | ✅ | ⚠️ leídos de las flechas del diagrama | ❌ | Diagramas oficiales (sin proyecto académico) |
+| | 2009 | Control Industrial, Electrónica Médica, Mecatrónica, Teleprocesamiento | ✅ | ⚠️ no oficiales | ❌ | Diagrama de la Delegación IEK |
+| IEL · Ing. Eléctrica | 2026 | — | ✅ | ✅ | ✅ | Proyecto académico oficial |
+| | 2008 | — | ✅ | ✅ | ❌ | Proyecto académico 2026 (tabla comparativa) |
+| IMK · Ing. en Marketing | 2026 | — | ✅ | ✅ | ✅ | Proyecto académico oficial |
+| | 2008 | — | ✅ | ✅ | ❌ | Proyecto académico 2026 + plan 2006 |
+| ISP · Ing. en Sistemas de Producción | 2026 | — | ✅ | ✅ | ✅ | Proyecto académico oficial |
+| | 2009 | — | ✅ | ✅ | ❌ | Proyecto académico 2026 (tabla comparativa) |
+| LCIK · Lic. en Ciencias Informáticas | 2026 | — | ✅ | ✅ | ✅ | Proyecto académico oficial |
+| | 2009 | Análisis de Sistemas, Programación | ⚠️ reconstruida | ✅ | ❌ | Proyecto académico 2026 (tabla comparativa) |
+| IAE · Ing. Aeronáutica | 2012 | — | ✅ | ❌ | ❌ | Lista de materias de la web de la FP |
+| ICM · Ing. en Ciencias de los Materiales | vigente | — | ⚠️ sin electivas | ❌ | ❌ | Lista de materias de la web de la FP |
+| IEN · Ing. en Energía | vigente | — | ✅ | ❌ | ❌ | Lista de materias de la web de la FP |
+| LEL · Lic. en Electricidad | 2008 | — | ✅ | ❌ | ❌ | Lista de materias de la web de la FP |
+| LCA · Lic. en Ciencias Atmosféricas | vigente | — | ✅ | ❌ | ❌ | Lista de materias de la web de la FP |
+| LGH · Lic. en Gestión de la Hospitalidad | 2008 | Gastronomía, Hotelería, Turismo | ✅ | ❌ | ❌ | Lista de materias de la web de la FP |
+| LCI · Lic. en Ciencias de la Información | 2008 | — | ⚠️ sin optativas ni electivas | ❌ | ❌ | Lista de materias de la web de la FP |
+
+¹ Los prerrequisitos y créditos oficiales ya están en [`docs/IIN/malla-curricular.md`](docs/IIN/malla-curricular.md); falta pasarlos al código.
+
+### Documentos que necesitamos
+
+Si tenés alguno (PDF, foto, captura del SIA), abrí un issue con la plantilla **"Aportar un documento"** o mandalo por mail a santinogianninoto@gmail.com.
+
+- **Malla curricular con correlatividades** (o el plan de estudios / proyecto académico) de las carreras que solo tienen la lista de materias: **IAE, ICM, IEN, LEL, LCA, LGH y LCI**. Si alguna tiene plan 2026, también ese.
+- **IEK**: el **proyecto académico 2026** (en las otras carreras se llama `<SIGLA>_CSU.pdf`), para tener los prerrequisitos oficiales y los créditos. Y la **malla oficial del plan 2009**.
+- **ICM**: cuántas electivas hay que cursar y en qué semestres.
+- **LCI**: cuántas optativas y electivas hay que cursar (la web dice 53 materias pero lista 56).
+- **LCIK**: la malla original del **plan 2009**.
+- **Créditos por materia** de los planes viejos que no los publican: **IEL 2008, IMK 2008, ISP 2009, IEK 2009, LCIK 2009**.
+
+## Datos de las mallas
+
+- Hay una carpeta por carrera en [`docs/`](docs/) (`docs/IIN/`, `docs/IEK/`, …) con los documentos originales y un `malla-curricular.md` que los resume: materias, prerrequisitos, créditos, advertencias y qué falta.
+- Los datos que usa la página están en [`src/data/careers/`](src/data/careers/), un archivo por carrera, y salen de esos `malla-curricular.md`.
 - **Advertencias conocidas**:
-  - Plan 2008: la suma de créditos da 337, pero los umbrales oficiales (55 % = 184, 70 % = 235, 80 % = 268) implican ~335.
-  - Plan 2026: la malla no trae créditos. Varios prerrequisitos se leyeron de un diagrama de flechas y están marcados como dudosos (se ven punteados en el grafo).
+  - IIN 2008: la suma de créditos da 337, pero los umbrales oficiales (55 % = 184, 70 % = 235, 80 % = 268) implican ~335.
+  - Los prerrequisitos dudosos se ven punteados en el grafo y no afectan el marcado automático.
 
-¿Encontraste un error? Abrí un issue con la plantilla **"Error en la malla"** o mandá un PR corrigiendo `src/data/plan2008.ts` / `src/data/plan2026.ts`.
+¿Encontraste un error? Abrí un issue con la plantilla **"Error en la malla"** o mandá un PR corrigiendo el archivo de la carrera en `src/data/careers/` (y su `docs/<SIGLA>/malla-curricular.md`).
 
 ## Contribuir
 

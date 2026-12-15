@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { plans } from '../data/plans'
+import { plans } from '../data/careers'
 import { emptySaved, parseSaved } from './storage'
 
 describe('parseSaved', () => {
@@ -11,16 +11,26 @@ describe('parseSaved', () => {
 
   it('conserva lo válido y descarta ids que no existen', () => {
     const raw = JSON.stringify({
-      plan: '2008',
-      approved: { '2008': ['1.1', 'nope'], '2026': ['aed1'] },
-      graduation: { '2008': ['pasantia', 'x'], '2026': 'mal' },
+      plan: 'iek-2026-ci',
+      approved: { 'iek-2026-ci': ['derecho', 'nope'], 'iel-2008': ['algebra'], 'no-existe': ['x'] },
+      graduation: { 'iek-2026-ci': ['pasantia', 'x'], 'iel-2008': 'mal' },
     })
     const saved = parseSaved(raw, plans)
-    expect(saved.plan).toBe('2008')
-    expect(saved.approved['2008']).toEqual(['1.1'])
-    expect(saved.approved['2026']).toEqual(['aed1'])
-    expect(saved.graduation['2008']).toEqual(['pasantia'])
-    expect(saved.graduation['2026']).toEqual([])
+    expect(saved.plan).toBe('iek-2026-ci')
+    expect(saved.approved).toEqual({ 'iek-2026-ci': ['derecho'], 'iel-2008': ['algebra'] })
+    expect(saved.graduation).toEqual({ 'iek-2026-ci': ['pasantia'] })
+  })
+
+  it('migra lo guardado antes de que hubiera varias carreras ("2008" y "2026" eran de Informática)', () => {
+    const raw = JSON.stringify({
+      plan: '2008',
+      approved: { '2008': ['1.1', 'nope'], '2026': ['aed1'] },
+      graduation: { '2008': ['pasantia', 'x'], '2026': [] },
+    })
+    const saved = parseSaved(raw, plans)
+    expect(saved.plan).toBe('iin-2008')
+    expect(saved.approved).toEqual({ 'iin-2008': ['1.1'], 'iin-2026': ['aed1'] })
+    expect(saved.graduation).toEqual({ 'iin-2008': ['pasantia'] })
   })
 
   it('ignora un plan desconocido', () => {

@@ -7,6 +7,7 @@ Datos extraídos de los PDFs de esta carpeta:
 | `malla-curricular-2008-detallado.pdf` | Plan 2008: diagrama con códigos, prerrequisitos, materias anuales (*), créditos, tabla oficial de asignaturas, electivas/optativas por período, requisitos de extensión y pasantía. **Fuente principal para el plan 2008.** |
 | `malla-curricular-2008.pdf` | Escaneo de la malla oficial 2008 (versión vieja, con otra distribución de materias y "Proyecto Final de Tesis"). Solo como referencia histórica, **no se usa**. |
 | `malla-curricular-2026.pdf` | Diagrama del plan 2026 (sin créditos; dice que los prerrequisitos están "detallados en el proyecto académico"). |
+| `IIN_CSU.pdf` (web, no está en la carpeta) | Proyecto académico 2026: prerrequisitos oficiales y créditos del plan 2026. **Fuente principal para el plan 2026.** |
 | `tabla-de-equivalencias.pdf` | Resolución 26/14/10-00 (Acta 1249/29/06/2026): equivalencias 2008 → 2026. |
 
 ## Glosario
@@ -113,76 +114,92 @@ Otras electivas que aparecen en la tabla de equivalencias (período no especific
 
 ## Plan 2026
 
-El PDF no trae créditos ni códigos. Las categorías salen de los colores del diagrama.
+**Fuente principal**: proyecto académico `IIN_CSU.pdf` (CSU, 2025; descargado de `https://www.pol.una.py/wp-content/uploads/IIN_CSU.pdf`), Tabla 7 (págs. 15–20): asignaturas por semestre con **prerrequisitos oficiales y créditos**. Reemplaza la lectura anterior de las flechas del diagrama (`malla-curricular-2026.pdf`), que tenía varios `(?)`.
 
-**Categorías**: `MAT` Ciencias matemáticas y físicas · `CC` Ciencias de la computación · `TA` Tecnologías aplicadas · `COMP` Complementarias · `ORI` Orientación propia de la carrera · `ELE` Electivas y optativas · `GRAD` Requisitos de graduación.
+- PA = 18 semanas; 1 crédito (CA-PY) = 27 horas.
+- 53 asignaturas (incluye Anteproyecto de Trabajo de Grado, 2 optativas y 4 electivas).
+- Créditos: asignaturas 261 + Trabajo de Grado (incl. Anteproyecto) 18 + Pasantía 11 + Extensión 1 = **291**.
+  - Los 261 no incluyen el Anteproyecto (6), que va sumado en los 18 del TG (6 + 12).
+- Todas las asignaturas valen **5 créditos**, salvo Fundamentos de Mecánica (6) y Anteproyecto de Trabajo de Grado (6).
+- Requisitos de graduación según el proyecto académico: Trabajo de Grado, Pasantía Profesional Supervisada, Extensión Universitaria. (En la página, el Trabajo de Grado se cuenta igual como materia de 10.º: decisión del usuario.)
 
-`*` = el diagrama dice que sus prerrequisitos están detallados en el proyecto académico (no en la malla).
+**Categorías** (colores del diagrama): `MAT` Ciencias matemáticas y físicas · `CC` Ciencias de la computación · `TA` Tecnologías aplicadas · `COMP` Complementarias · `ORI` Orientación propia de la carrera · `ELE` Electivas y optativas · `GRAD` Requisitos de graduación.
 
 ### Asignaturas
 
-Los prerrequisitos están leídos de las flechas del diagrama, que es muy enredado. Los marcados **(?)** son dudosos; los que no se pudieron seguir quedan como "ver proyecto académico".
+| Sem | Asignatura | Cat. | Prerrequisitos (oficiales) | Créd. |
+|---|---|---|---|---|
+| 1 | Lógica y Matemática Discreta | MAT | — | 5 |
+| 1 | Geometría Analítica y Vectores | MAT | — | 5 |
+| 1 | Algoritmos y Estructura de Datos 1 | CC | — | 5 |
+| 1 | Lenguajes de Programación 1 | CC | — | 5 |
+| 1 | Organización y Arquitectura de Computadoras | CC | — | 5 |
+| 1 | Comunicación Oral y Escrita | COMP | — | 5 |
+| 2 | Álgebra Lineal | MAT | — | 5 |
+| 2 | Cálculo de una Variable | MAT | — | 5 |
+| 2 | Algoritmos y Estructura de Datos 2 | CC | AED 1, LP 1 | 5 |
+| 2 | Lenguajes de Programación 2 | CC | AED 1, LP 1 | 5 |
+| 2 | Inglés Profesional | COMP | — | 5 |
+| 2 | Optativa 1 | ELE | — | 5 |
+| 3 | Cálculo de Varias Variables | MAT | Geometría Analítica y Vectores, Cálculo de una Variable | 5 |
+| 3 | Fundamentos de Mecánica | MAT | — | 6 |
+| 3 | Algoritmos y Estructura de Datos 3 | CC | Lógica y Matemática Discreta, AED 2 | 5 |
+| 3 | Lenguajes de Programación 3 | CC | AED 2, LP 2 | 5 |
+| 3 | Sistemas Operativos | TA | LP 2, Organización y Arquitectura de Computadoras | 5 |
+| 3 | Optativa 2 | ELE | — | 5 |
+| 4 | Ecuaciones Diferenciales | MAT | Cálculo de Varias Variables | 5 |
+| 4 | Física para Informática | MAT | Cálculo de Varias Variables, Fundamentos de Mecánica | 5 |
+| 4 | Ingeniería de Software 1 | CC | LP 3 | 5 |
+| 4 | Redes de Computadoras | TA | Sistemas Operativos | 5 |
+| 4 | Programación de Aplicaciones 1 | TA | LP 2 | 5 |
+| 4 | Bases de Datos 1 | TA | AED 2 | 5 |
+| 5 | Estadística y Probabilidad | MAT | Cálculo de una Variable | 5 |
+| 5 | Programación de Aplicaciones 2 | TA | Programación de Aplicaciones 1 | 5 |
+| 5 | Bases de Datos 2 | TA | Bases de Datos 1 | 5 |
+| 5 | Seguridad Informática | TA | Redes de Computadoras | 5 |
+| 5 | Algoritmos Numéricos | ORI | Álgebra Lineal, Ecuaciones Diferenciales, AED 3 | 5 |
+| 5 | Dirección y Organización Empresarial | COMP | — | 5 |
+| 6 | Modelos Estadísticos | ORI | Estadística y Probabilidad | 5 |
+| 6 | Estructura de Lenguajes de Programación | CC | LP 3 | 5 |
+| 6 | Programación de Aplicaciones 3 | TA | Programación de Aplicaciones 2, Bases de Datos 2 | 5 |
+| 6 | Bases de Datos Avanzadas | TA | Bases de Datos 2 | 5 |
+| 6 | Economía y Finanzas | COMP | — | 5 |
+| 7 | Diseño de Compiladores | CC | Estructura de Lenguajes de Programación | 5 |
+| 7 | Ingeniería de Software 2 | TA | Ingeniería de Software 1 | 5 |
+| 7 | Fundamentos de IA | ORI | Estadística y Probabilidad, Bases de Datos 2 | 5 |
+| 7 | Infraestructuras Avanzadas | ORI | Seguridad Informática | 5 |
+| 7 | Optimización e Investigación de Operaciones 1 | ORI | Álgebra Lineal, Cálculo de Varias Variables, AED 3 | 5 |
+| 7 | Electiva 1 | ELE | Ingeniería de Software 1, Bases de Datos 2, Programación de Aplicaciones 2, Seguridad Informática | 5 |
+| 8 | Aprendizaje de Máquina | ORI | Modelos Estadísticos, Fundamentos de IA | 5 |
+| 8 | Minería de Datos | ORI | Bases de Datos Avanzadas, Fundamentos de IA | 5 |
+| 8 | Optimización e Investigación de Operaciones 2 | ORI | Estadística y Probabilidad, AED 3 | 5 |
+| 8 | Proyecto Integrador de Desarrollo | ORI | Ingeniería de Software 2, Infraestructuras Avanzadas, Estructura de Lenguajes de Programación | 5 |
+| 8 | Electiva 2 | ELE | Ingeniería de Software 1, Bases de Datos 2, Programación de Aplicaciones 2, Seguridad Informática, Algoritmos Numéricos | 5 |
+| 8 | Electiva 3 | ELE | ídem Electiva 2 | 5 |
+| 9 | Programación Paralela | ORI | Redes de Computadoras, Estructura de Lenguajes de Programación | 5 |
+| 9 | Ciencia de Datos | ORI | Modelos Estadísticos, Minería de Datos | 5 |
+| 9 | Estrategias de Planificación y Búsqueda | ORI | Fundamentos de IA | 5 |
+| 9 | Emprendimientos en TI | COMP | — | 5 |
+| 9 | Electiva 4 | ELE | ídem Electiva 2 | 5 |
+| 9 | Anteproyecto de Trabajo de Grado | GRAD | haber aprobado 206 créditos | 6 |
 
-| Sem | Asignatura | Cat. | Prerrequisitos (según flechas) |
+### Requisitos de graduación
+
+| Sem | Requisito | Prerrequisito | Créd. |
 |---|---|---|---|
-| 1 | Geometría Analítica y Vectores | MAT | — |
-| 1 | Lógica y Matemática Discreta | MAT | — |
-| 1 | Algoritmos y Estructura de Datos 1 | CC | — |
-| 1 | Lenguajes de Programación 1 | CC | — |
-| 1 | Organización y Arquitectura de Computadoras | CC | — |
-| 1 | Comunicación Oral y Escrita | COMP | — |
-| 2 | Álgebra Lineal | MAT | — |
-| 2 | Cálculo de una Variable | MAT | — |
-| 2 | Algoritmos y Estructura de Datos 2 | CC | AED 1, LP 1 |
-| 2 | Lenguajes de Programación 2 | CC | AED 1, LP 1 |
-| 2 | Inglés Profesional | COMP | — |
-| 2 | Optativa 1 | ELE | — |
-| 3 | Cálculo de Varias Variables | MAT | Geometría Analítica y Vectores, Cálculo de una Variable |
-| 3 | Fundamentos de Mecánica | MAT | — |
-| 3 | Algoritmos y Estructura de Datos 3 | CC | Lógica y Matemática Discreta, AED 2 |
-| 3 | Lenguajes de Programación 3 | CC | AED 2, LP 2 |
-| 3 | Sistemas Operativos | TA | LP 2, Organización y Arquitectura de Computadoras |
-| 3 | Optativa 2 | ELE | — |
-| 4 | Ecuaciones Diferenciales | MAT | Cálculo de Varias Variables |
-| 4 | Física para Informática | MAT | Cálculo de Varias Variables, Fundamentos de Mecánica |
-| 4 | Bases de Datos 1 | TA | AED 2 |
-| 4 | Programación de Aplicaciones 1 | TA | LP 2 |
-| 4 | Ingeniería de Software 1 | CC | LP 3 |
-| 4 | Redes de Computadoras | TA | Sistemas Operativos |
-| 5 | Estadística y Probabilidad | MAT | Cálculo de una Variable |
-| 5 | Algoritmos Numéricos | ORI | Álgebra Lineal, Ecuaciones Diferenciales, AED 3 |
-| 5 | Bases de Datos 2 | TA | Bases de Datos 1 |
-| 5 | Programación de Aplicaciones 2 | TA | Programación de Aplicaciones 1 |
-| 5 | Dirección y Organización Empresarial | COMP | — |
-| 5 | Seguridad Informática | TA | Redes de Computadoras |
-| 6 | Modelos Estadísticos | ORI | Estadística y Probabilidad |
-| 6 | Bases de Datos Avanzadas | TA | Bases de Datos 2 (?) |
-| 6 | Programación de Aplicaciones 3 | TA | Programación de Aplicaciones 2, Bases de Datos 2 (?) |
-| 6 | Estructura de Lenguajes de Programación | CC | LP 3 (?) |
-| 6 | Economía y Finanzas | COMP | — |
-| 7 | Optimización e Investigación de Operaciones 1 | ORI | Álgebra Lineal (?), Cálculo de Varias Variables (?) |
-| 7 | Fundamentos de IA | ORI | Estadística y Probabilidad (?), otros (ver proyecto académico) |
-| 7 | Electiva 1 * | ELE | ver proyecto académico |
-| 7 | Diseño de Compiladores | CC | Estructura de Lenguajes de Programación |
-| 7 | Ingeniería de Software 2 | TA | Ingeniería de Software 1 (?) |
-| 7 | Infraestructuras Avanzadas | ORI | Seguridad Informática |
-| 8 | Optimización e Investigación de Operaciones 2 | ORI | Estadística y Probabilidad (?), otros (ver proyecto académico) |
-| 8 | Aprendizaje de Máquina | ORI | Modelos Estadísticos, Fundamentos de IA |
-| 8 | Minería de Datos | ORI | Bases de Datos Avanzadas, Fundamentos de IA |
-| 8 | Electiva 2 * | ELE | ver proyecto académico |
-| 8 | Electiva 3 * | ELE | ver proyecto académico |
-| 8 | Proyecto Integrador de Desarrollo | ORI | Infraestructuras Avanzadas, Ingeniería de Software 2 (?) |
-| 9 | Ciencia de Datos | ORI | Modelos Estadísticos, Minería de Datos |
-| 9 | Estrategias de Planificación y Búsqueda | ORI | Fundamentos de IA |
-| 9 | Electiva 4 * | ELE | ver proyecto académico |
-| 9 | Emprendimientos en TI | COMP | — |
-| 9 | Programación Paralela | ORI | ver proyecto académico |
-| 9 | Anteproyecto de Trabajo de Grado * | GRAD | ver proyecto académico |
-| 10 | Trabajo de Grado | GRAD | Anteproyecto de Trabajo de Grado |
-| 10 | Extensión Universitaria | GRAD | — |
-| 10 | Pasantía Profesional Supervisada * | GRAD | ver proyecto académico |
+| 10 | Trabajo de Grado | Anteproyecto de Trabajo de Grado (+ todas las asignaturas y requisitos aprobados para defender) | 12 |
+| 10 | Pasantía Profesional Supervisada | Programación de Aplicaciones 1, Redes de Computadoras, Ingeniería de Software 1, Bases de Datos 1 | 11 |
+| 10 | Extensión Universitaria | según Reglamento de Extensión Universitaria de la UNA | 1 |
 
-Total: 56 elementos = 46 asignaturas obligatorias + 2 optativas + 4 electivas + 4 requisitos de graduación.
+### Diferencias con lo que estaba leído de las flechas (y con `src/data/plan2026.ts`)
+
+- Fundamentos de IA: Estadística y Probabilidad **+ Bases de Datos 2** (no "otros").
+- Optimización e IO 1: Álgebra Lineal, Cálculo de Varias Variables **+ AED 3** (ya no dudosos).
+- Optimización e IO 2: Estadística y Probabilidad **+ AED 3**.
+- Proyecto Integrador de Desarrollo: Infraestructuras Avanzadas **+ Ingeniería de Software 2 + Estructura de Lenguajes de Programación**.
+- Programación Paralela: Redes de Computadoras, Estructura de Lenguajes de Programación.
+- Electivas 1–4, Anteproyecto (206 créditos) y Pasantía: ahora tienen prerrequisitos concretos (ver tablas).
+- Confirmados (eran `(?)`): Bases de Datos Avanzadas ← BD 2; Programación de Aplicaciones 3 ← PA 2, BD 2; Estructura de Lenguajes ← LP 3; Ingeniería de Software 2 ← IS 1.
 
 ### Requisitos de titulación (plan 2026)
 
