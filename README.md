@@ -2,7 +2,7 @@
 
 Página para ver cuánto te falta de **Ingeniería en Informática (FP-UNA)**: elegís tu malla, marcás las materias que aprobaste y te dice qué porcentaje de ingeniero sos. Después te genera una imagen para la story o el post de Instagram, con una frase acorde a tu situación académica.
 
-🔗 **https://poli-visualizer.pages.dev**
+🔗 **https://poli-visualizer.tino7902.workers.dev**
 
 ## Cómo funciona
 
