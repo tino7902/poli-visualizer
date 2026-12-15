@@ -49,7 +49,7 @@ export default function SubjectDetail({ plan, id, approved, onToggle, onSelect }
         <button
           type="button"
           onClick={() => onSelect(null)}
-          className="-mt-1 -mr-1 rounded-lg px-2 py-1 text-mute hover:bg-white/5 hover:text-paper"
+          className="-mt-1 -mr-1 rounded-lg px-2 py-1 text-mute hover:bg-paper/5 hover:text-paper"
           aria-label="Cerrar"
         >
           ✕
@@ -58,12 +58,12 @@ export default function SubjectDetail({ plan, id, approved, onToggle, onSelect }
 
       <div className="mt-3 flex flex-wrap gap-2 text-xs">
         <span
-          className={`rounded-full px-2 py-0.5 ${on ? 'bg-lime text-ink' : can ? 'border border-dashed border-lime text-lime' : 'bg-white/5 text-mute'}`}
+          className={`rounded-full px-2 py-0.5 ${on ? 'bg-accent text-ink' : can ? 'border border-dashed border-accent text-accent' : 'bg-paper/5 text-mute'}`}
         >
           {status}
         </span>
         {s.annual && (
-          <span className="rounded-full bg-white/5 px-2 py-0.5 text-mute">Anual: solo {ANNUAL_LABEL[s.annual]}</span>
+          <span className="rounded-full bg-paper/5 px-2 py-0.5 text-mute">Anual: solo {ANNUAL_LABEL[s.annual]}</span>
         )}
       </div>
 
@@ -71,7 +71,7 @@ export default function SubjectDetail({ plan, id, approved, onToggle, onSelect }
         type="button"
         onClick={() => onToggle(id)}
         className={`mt-4 w-full rounded-full px-4 py-2.5 font-display font-extrabold transition active:scale-95 ${
-          on ? 'border border-line text-paper hover:border-paper' : 'bg-lime text-ink'
+          on ? 'border border-line text-paper hover:border-paper' : 'bg-accent text-ink'
         }`}
       >
         {on ? 'Desmarcar' : 'Marcar como aprobada'}
@@ -130,7 +130,7 @@ function Item({
       <button
         type="button"
         onClick={() => onSelect(id)}
-        className="flex w-full items-center gap-2 rounded px-1 text-left hover:bg-white/5"
+        className="flex w-full items-center gap-2 rounded px-1 text-left hover:bg-paper/5"
       >
         <Mark ok={ok} />
         <span className="flex-1">{s?.name ?? id}</span>
@@ -143,7 +143,7 @@ function Item({
 function Mark({ ok }: { ok: boolean }) {
   return (
     <span
-      className={`w-3 shrink-0 text-center font-bold ${ok ? 'text-lime' : 'text-mute'}`}
+      className={`w-3 shrink-0 text-center font-bold ${ok ? 'text-accent' : 'text-mute'}`}
       aria-label={ok ? 'aprobada' : 'pendiente'}
     >
       {ok ? '✔' : '✘'}

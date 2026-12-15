@@ -18,7 +18,7 @@ export default function BottomBar({ count, onReveal }: Props) {
         <button
           type="button"
           onClick={onReveal}
-          className="rounded-full bg-lime px-5 py-3 font-display text-base whitespace-nowrap font-extrabold text-ink shadow-[0_0_30px_-5px] shadow-lime/60 transition hover:scale-[1.03] active:scale-95"
+          className="rounded-full bg-accent px-5 py-3 font-display text-base whitespace-nowrap font-extrabold text-ink shadow-[0_0_30px_-5px] shadow-accent/60 transition hover:scale-[1.03] active:scale-95"
         >
           ¿Qué % de ing soy?
         </button>

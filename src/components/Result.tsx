@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { pickPhrase, TITLES, type Title } from '../data/frases'
 import type { Plan } from '../data/types'
+import type { Palette } from '../theme'
 import { stats as computeStats } from '../lib/progress'
 import { canvasToBlob, FORMAT_SIZE, renderImage, type Format } from '../lib/renderImage'
 import { canShareFiles, downloadBlob, shareImage } from '../lib/share'
@@ -9,6 +10,7 @@ type Props = {
   plan: Plan
   approved: ReadonlySet<string>
   graduation: ReadonlySet<string>
+  palette: Palette
   onClose: () => void
 }
 
@@ -30,7 +32,7 @@ function useCountUp(target: number, ms = 1200) {
   return reduced ? target : value
 }
 
-export default function Result({ plan, approved, graduation, onClose }: Props) {
+export default function Result({ plan, approved, graduation, palette, onClose }: Props) {
   const st = useMemo(() => computeStats(plan, approved, graduation), [plan, approved, graduation])
   const shown = useCountUp(st.percent)
   const [title, setTitle] = useState<Title>('ingeniero')
@@ -49,7 +51,7 @@ export default function Result({ plan, approved, graduation, onClose }: Props) {
   useEffect(() => {
     let cancelled = false
     let url = ''
-    renderImage({ format, plan, approved, stats: st, title, phrase })
+    renderImage({ format, plan, approved, stats: st, title, phrase, palette })
       .then(canvasToBlob)
       .then((blob) => {
         if (cancelled) return
@@ -60,7 +62,7 @@ export default function Result({ plan, approved, graduation, onClose }: Props) {
       cancelled = true
       if (url) URL.revokeObjectURL(url)
     }
-  }, [format, plan, approved, st, title, phrase])
+  }, [format, plan, approved, st, title, phrase, palette])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -104,7 +106,7 @@ export default function Result({ plan, approved, graduation, onClose }: Props) {
 
           <div>
             <p className="font-display text-4xl font-extrabold">sos</p>
-            <p className="font-display text-[clamp(6rem,30vw,12rem)] leading-[0.85] font-extrabold tracking-tight text-lime tabular-nums">
+            <p className="font-display text-[clamp(6rem,30vw,12rem)] leading-[0.85] font-extrabold tracking-tight text-accent tabular-nums">
               {shown}%
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Título">
@@ -130,7 +132,7 @@ export default function Result({ plan, approved, graduation, onClose }: Props) {
             <button
               type="button"
               onClick={() => setPhrase((f) => pickPhrase(st.percent, title, f))}
-              className="shrink-0 rounded-full border border-line px-3 py-2 text-xl transition hover:rotate-12 hover:border-lime"
+              className="shrink-0 rounded-full border border-line px-3 py-2 text-xl transition hover:rotate-12 hover:border-accent"
               title="Otra frase"
               aria-label="Otra frase"
             >
@@ -178,7 +180,7 @@ export default function Result({ plan, approved, graduation, onClose }: Props) {
                 type="button"
                 disabled={!preview || busy}
                 onClick={onShare}
-                className="flex-1 rounded-full bg-lime px-5 py-3 font-display font-extrabold text-ink transition active:scale-95 disabled:opacity-50"
+                className="flex-1 rounded-full bg-accent px-5 py-3 font-display font-extrabold text-ink transition active:scale-95 disabled:opacity-50"
               >
                 Compartir
               </button>
@@ -188,7 +190,7 @@ export default function Result({ plan, approved, graduation, onClose }: Props) {
               disabled={!preview}
               onClick={() => preview && downloadBlob(preview.blob, filename)}
               className={`flex-1 rounded-full px-5 py-3 font-display font-extrabold transition active:scale-95 disabled:opacity-50 ${
-                shareable ? 'border border-line text-paper hover:border-paper' : 'bg-lime text-ink'
+                shareable ? 'border border-line text-paper hover:border-paper' : 'bg-accent text-ink'
               }`}
             >
               Descargar

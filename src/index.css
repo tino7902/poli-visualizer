@@ -2,24 +2,28 @@
 @import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/jetbrains-mono';
 
+/* Colores: los define src/theme.ts como variables CSS en <html> según el modo claro/oscuro. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-mute: var(--mute);
+  --color-paper: var(--paper);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-pre: var(--pre);
+  --color-post: var(--post);
+}
+
 @theme {
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-  --color-ink: #0c0e13;
-  --color-panel: #151821;
-  --color-line: #262b38;
-  --color-mute: #8a91a5;
-  --color-paper: #eef0f5;
-  --color-lime: #c6ff3d;
-  --color-pre: #5cc8ff;
-  --color-post: #ff8a3d;
-
   --animate-flash: flash 0.7s ease-out;
   @keyframes flash {
     0% {
-      box-shadow: 0 0 0 0 var(--color-lime);
+      box-shadow: 0 0 0 0 var(--color-accent);
       transform: scale(1.06);
     }
     100% {
@@ -55,7 +59,10 @@ body::before {
   z-index: -1;
 }
 
-/* React Flow en tema oscuro */
+/* React Flow con los colores del tema */
+.graph .react-flow {
+  --xy-background-color: transparent;
+}
 .graph .react-flow__controls {
   box-shadow: none;
   border: 1px solid var(--color-line);
@@ -68,10 +75,10 @@ body::before {
   fill: var(--color-paper);
 }
 .graph .react-flow__controls-button:hover {
-  background: #1f2430;
+  background: color-mix(in srgb, var(--color-paper) 8%, var(--color-panel));
 }
 .graph .react-flow__node:focus-visible {
-  outline: 2px solid var(--color-lime);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 8px;
 }

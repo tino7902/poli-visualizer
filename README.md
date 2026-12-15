@@ -13,6 +13,8 @@ Página para ver cuánto te falta de **Ingeniería en Informática (FP-UNA)**: e
 
 El porcentaje es **materias aprobadas / total de materias** del plan. Los requisitos extra para el título (pasantía, extensión y, en el plan 2008, el trabajo final de grado) se muestran aparte y no cuentan para el %. En el plan 2026, el Trabajo de Grado (la tesis) cuenta como materia de 10.º semestre.
 
+Tiene modo claro y oscuro (botón ☀️/🌙; la primera vez sigue la preferencia del sistema), con los colores de la facultad, y la imagen se genera en el modo activo.
+
 Todo corre en el navegador: no hay backend y tu progreso se guarda solo en tu dispositivo (`localStorage`).
 
 ## Desarrollo
