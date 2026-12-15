@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Página web para visualizar el progreso en la carrera de Ingeniería en Informática (FP-UNA, Paraguay) como porcentaje, y para descargar una imagen compartible en Instagram (story/post) del estilo "sos X% ingeniero!" con una frase performativa.
 
-Sitio 100 % estático: Vite + React + TypeScript + Tailwind v4, tests con Vitest, grafo con `@xyflow/react`. Hosting en Cloudflare Pages (deploy automático desde `main`, preview por PR). La URL pública está en `src/config.ts` (`SITE_URL`) y va impresa en la imagen.
+Sitio 100 % estático: Vite + React + TypeScript + Tailwind v4, tests con Vitest, grafo con `@xyflow/react`. Hosting en Cloudflare Workers como sitio estático (`wrangler.jsonc` sirve `dist/`; deploy automático desde `main`, preview por PR). La URL pública está en `src/config.ts` (`SITE_URL`) y va impresa en la imagen.
 
 ## Comandos
 
