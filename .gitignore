@@ -1,8 +1,14 @@
 # deps / build
 node_modules/
 dist/
-build/
+dist-ssr/
 .cache/
+*.local
+*.tsbuildinfo
+
+# logs
+*.log
+npm-debug.log*
 
 # env
 .env
@@ -11,9 +17,13 @@ build/
 
 # editor / OS
 .DS_Store
-.vscode/
+.vscode/*
+!.vscode/extensions.json
 .idea/
-*.swp
+*.sw?
+
+# Cloudflare / wrangler
+.wrangler/
 
 # Claude Code local settings
 .claude/settings.local.json

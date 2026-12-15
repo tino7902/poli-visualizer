@@ -6,7 +6,32 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Página web para visualizar el progreso en la carrera de Ingeniería en Informática (FP-UNA, Paraguay) como porcentaje, y para descargar una imagen compartible en Instagram (story/post) del estilo "sos X% ingeniero!" con una frase performativa.
 
-Todavía no hay código ni stack elegido. Cuando lo haya, agregar acá los comandos de dev/build/test.
+Sitio 100 % estático: Vite + React + TypeScript + Tailwind v4, tests con Vitest, grafo con `@xyflow/react`. Hosting en Cloudflare Pages (deploy automático desde `main`, preview por PR). La URL pública está en `src/config.ts` (`SITE_URL`) y va impresa en la imagen.
+
+## Comandos
+
+```sh
+npm run dev                                 # servidor de desarrollo
+npm test                                    # todos los tests
+npx vitest run src/lib/progress.test.ts     # un archivo
+npx vitest run -t "nombre del test"         # un test
+npm run lint                                # oxlint
+npm run build                               # tsc -b + vite build (lo mismo que corre la CI)
+```
+
+## Flujo de trabajo
+
+- `main` está protegida: todo cambio va en una rama (`feat/<tema>`, `fix/<tema>`, `docs/<tema>`…) con PR, y se mergea con squash cuando la CI (lint + test + build) pasa.
+- Commits y títulos de PR en Conventional Commits: `tipo(scope): descripción en español, en imperativo`. Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `style`, `chore`, `ci`. Scopes: `datos`, `grilla`, `grafo`, `resultado`, `imagen`, `deploy`.
+
+## Arquitectura
+
+- `src/data/`: los planes (`plan2008.ts`, `plan2026.ts`), tipados en `types.ts`, y el banco de frases. Cada materia lista sus `prereqs` por id; el grafo y el auto-marcado salen de ahí.
+- `src/lib/progress.ts`: lógica pura (aprobar con prerrequisitos transitivos, desaprobar con correlativas, %, habilitadas, stats). Todo lo que sea regla de negocio va acá, con tests.
+- `src/lib/renderImage.ts`: dibuja la imagen de IG con Canvas 2D (story 1080×1920, post 1080×1350). `share.ts` usa Web Share con archivos y, si no está disponible, descarga.
+- `src/components/`: UI. La grilla y el grafo comparten el mismo estado de materias aprobadas, que se persiste en `localStorage` (`src/lib/storage.ts`).
+- Terminología en código y UI: **prerrequisitos** = lo que una materia necesita; **correlativas** = lo que esa materia habilita.
+- % = materias aprobadas / total (`floor`). Pasantía, extensión y trabajo de grado van aparte y no cuentan.
 
 ## Datos de la malla
 
