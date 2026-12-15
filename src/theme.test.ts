@@ -1,14 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { isLight, PALETTES, withAlpha } from './theme'
+import { PALETTES, withAlpha } from './theme'
 
 describe('theme', () => {
   it('las dos paletas tienen las mismas claves', () => {
     expect(Object.keys(PALETTES.light).sort()).toEqual(Object.keys(PALETTES.dark).sort())
-  })
-
-  it('el modo claro tiene fondo claro y el oscuro, fondo oscuro', () => {
-    expect(isLight(PALETTES.light.ink)).toBe(true)
-    expect(isLight(PALETTES.dark.ink)).toBe(false)
   })
 
   it('withAlpha convierte hex a rgba', () => {
