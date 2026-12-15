@@ -103,7 +103,7 @@ export default function Result({ plan, approved, graduation, onClose }: Props) {
           </button>
 
           <div>
-            <p className="font-display text-4xl font-extrabold">soy</p>
+            <p className="font-display text-4xl font-extrabold">sos</p>
             <p className="font-display text-[clamp(6rem,30vw,12rem)] leading-[0.85] font-extrabold tracking-tight text-lime tabular-nums">
               {shown}%
             </p>
