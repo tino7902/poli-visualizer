@@ -38,8 +38,8 @@ npm run build                               # tsc -b + vite build (lo mismo que 
 
 ## Datos de la malla
 
-- `docs/malla-curricular.md` es la **fuente de verdad** de los datos (materias, códigos, créditos, prerrequisitos, anuales, equivalencias). Usarla en lugar de releer los PDFs.
-- Los PDFs de `docs/` son las fuentes originales (casi todos son imágenes, sin texto extraíble). `malla-curricular-2008.pdf` es una versión vieja de la malla y **no** se usa; el plan 2008 sale de `malla-curricular-2008-detallado.pdf`.
+- Hay una carpeta por carrera en `docs/<SIGLA>/` (IIN, IEK, IEL, IMK, ISP, LCIK, IAE, ICM, IEN, LEL, LCA, LGH, LCI). En cada una, `malla-curricular.md` es la **fuente de verdad** de los datos de esa carrera (materias, créditos, prerrequisitos, anuales, equivalencias, y qué falta). Usarla en lugar de releer los PDFs.
+- Los PDFs de cada carpeta son las fuentes originales (casi todos son imágenes, sin texto extraíble). Los `*_CSU.pdf` son los proyectos académicos oficiales del plan 2026. En IIN, `malla-curricular-2008.pdf` es una versión vieja de la malla y **no** se usa; el plan 2008 sale de `malla-curricular-2008-detallado.pdf`.
 - Hay dos planes: **2008** (con créditos y códigos `semestre.posición`, p. ej. `3.4`) y **2026** (sin créditos ni códigos en la fuente).
 
 ## Advertencias sobre los datos
