@@ -32,7 +32,7 @@ npm run build                               # tsc -b + vite build (lo mismo que 
 - `src/lib/renderImage.ts`: dibuja la imagen de IG con Canvas 2D (story 1080×1920, post 1080×1350). `share.ts` usa Web Share con archivos y, si no está disponible, descarga.
 - `src/components/`: UI. La grilla y el grafo comparten el mismo estado de materias aprobadas, que se persiste en `localStorage` (`src/lib/storage.ts`).
 - Terminología en código y UI: **prerrequisitos** = lo que una materia necesita; **correlativas** = lo que esa materia habilita.
-- % = materias aprobadas / total (`floor`). Pasantía, extensión y trabajo de grado van aparte y no cuentan.
+- % = materias aprobadas / total (`floor`). Los requisitos extra (`plan.graduation`: pasantía, extensión y, en 2008, el TFG) van aparte y no cuentan. En 2026 el Trabajo de Grado es una materia de 10.º (decisión del usuario).
 
 ## Datos de la malla
 

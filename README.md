@@ -11,7 +11,7 @@ Página para ver cuánto te falta de **Ingeniería en Informática (FP-UNA)**: e
 3. Opcional: en la **vista grafo** ves qué materias tenés habilitadas y, al seleccionar una, se resaltan sus prerrequisitos y sus correlativas.
 4. Apretás el botón y aparece tu porcentaje. Desde ahí descargás o compartís la imagen en formato story (1080×1920) o post (1080×1350).
 
-El porcentaje es **materias aprobadas / total de materias** del plan. Pasantía, extensión y trabajo de grado se muestran aparte y no cuentan para el %.
+El porcentaje es **materias aprobadas / total de materias** del plan. Los requisitos extra para el título (pasantía, extensión y, en el plan 2008, el trabajo final de grado) se muestran aparte y no cuentan para el %. En el plan 2026, el Trabajo de Grado (la tesis) cuenta como materia de 10.º semestre.
 
 Todo corre en el navegador: no hay backend y tu progreso se guarda solo en tu dispositivo (`localStorage`).
 
