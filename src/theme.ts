@@ -1,5 +1,5 @@
 /**
- * Paletas claro / oscuro con los colores de la Facultad Politécnica (blanco, azul y celeste).
+ * Paletas claro / oscuro con los colores de la Facultad Politécnica (blanco y azules).
  * Es la única fuente de los colores: `applyTheme` los vuelca como variables CSS (que usa Tailwind)
  * y el grafo y la imagen para IG leen la paleta directamente.
  */
@@ -18,8 +18,6 @@ export type Palette = {
   paper: string
   /** Color de "aprobada" y del porcentaje. */
   accent: string
-  /** Celeste de apoyo: brillos y detalles. */
-  accent2: string
   /** Resaltado de prerrequisitos en el grafo. */
   pre: string
   /** Resaltado de correlativas en el grafo. */
@@ -35,7 +33,6 @@ export const PALETTES: Record<ThemeName, Palette> = {
     mute: '#8b93a7',
     paper: '#eef1f7',
     accent: '#5b8ce8',
-    accent2: '#3d6fd6',
     pre: '#ffc44d',
     post: '#ff7eb6',
   },
@@ -46,7 +43,6 @@ export const PALETTES: Record<ThemeName, Palette> = {
     mute: '#5a6b8c',
     paper: '#10234d',
     accent: '#24478c',
-    accent2: '#6ec6f2',
     pre: '#b87800',
     post: '#c2407c',
   },
@@ -86,11 +82,4 @@ export function applyTheme(theme: ThemeName): void {
 export function withAlpha(hex: string, alpha: number): string {
   const n = parseInt(hex.slice(1), 16)
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`
-}
-
-/** ¿Es un color claro? (luminancia relativa aproximada). */
-export function isLight(hex: string): boolean {
-  const n = parseInt(hex.slice(1), 16)
-  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255]
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 140
 }

@@ -1,6 +1,6 @@
 import { SITE_URL } from '../config'
 import type { Plan } from '../data/types'
-import { isLight, withAlpha, type Palette } from '../theme'
+import { withAlpha, type Palette } from '../theme'
 import { subjectsOfSemester, type Stats } from './progress'
 
 export type Format = 'story' | 'post'
@@ -60,7 +60,6 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement> {
   await loadFonts()
   const { format, plan, approved, stats, title, phrase, palette: C } = input
-  const light = isLight(C.ink)
   const { w: W, h: H } = FORMAT_SIZE[format]
   const story = format === 'story'
   const k = story ? 1 : 0.8 // escala tipográfica
@@ -211,11 +210,6 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
   ctx.fillText('soy', pad, y)
 
   y += pctSize * 0.86
-  const glow = ctx.createRadialGradient(W / 2, y - pctSize * 0.35, 10, W / 2, y - pctSize * 0.35, inner * 0.6)
-  glow.addColorStop(0, withAlpha(C.accent2, light ? 0.35 : 0.22))
-  glow.addColorStop(1, withAlpha(C.accent2, 0))
-  ctx.fillStyle = glow
-  ctx.fillRect(0, 0, W, H)
   ctx.font = `800 ${pctSize}px ${DISPLAY}`
   ctx.fillStyle = C.accent
   ctx.fillText(pctText, pad - pctSize * 0.04, y)
