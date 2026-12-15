@@ -1,24 +1,36 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import BottomBar from './components/BottomBar'
 import Grid from './components/Grid'
 import PlanPicker from './components/PlanPicker'
 import Result from './components/Result'
+import SubjectDetail from './components/SubjectDetail'
+import ViewToggle, { type View } from './components/ViewToggle'
 import { useProgress } from './useProgress'
+
+// React Flow pesa: se descarga solo al abrir la vista grafo.
+const GraphView = lazy(() => import('./components/GraphView'))
 
 export default function App() {
   const p = useProgress()
   const [showResult, setShowResult] = useState(false)
+  const [view, setView] = useState<View>('grid')
+  const [selected, setSelected] = useState<string | null>(null)
 
   if (!p.plan) return <PlanPicker onPick={p.setPlan} savedCount={p.savedCount} />
 
   const plan = p.plan
+  const changePlan = () => {
+    setSelected(null)
+    p.setPlan(null)
+  }
+
   return (
     <div className="min-h-dvh pb-28">
       <header className="sticky top-0 z-20 border-b border-line bg-ink/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-3">
           <button
             type="button"
-            onClick={() => p.setPlan(null)}
+            onClick={changePlan}
             className="flex items-center gap-2 rounded-lg px-1 py-1 hover:bg-white/5"
             title="Cambiar de plan"
           >
@@ -28,32 +40,65 @@ export default function App() {
               <span className="block font-mono text-[0.65rem] text-mute">cambiar plan</span>
             </span>
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              if (window.confirm('¿Desmarcar todo en este plan?')) p.reset()
-            }}
-            className="rounded-lg px-3 py-2 font-mono text-xs text-mute hover:bg-white/5 hover:text-paper"
-          >
-            reiniciar
-          </button>
+          <div className="flex items-center gap-1 sm:gap-3">
+            <ViewToggle view={view} onChange={setView} />
+            <button
+              type="button"
+              onClick={() => {
+                if (window.confirm('¿Desmarcar todo en este plan?')) p.reset()
+              }}
+              className="hidden rounded-lg px-3 py-2 font-mono text-xs text-mute hover:bg-white/5 hover:text-paper sm:block"
+            >
+              reiniciar
+            </button>
+          </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-[1600px] px-4 py-5">
-        <p className="mb-5 max-w-2xl text-sm text-mute">
-          Tocá las materias que aprobaste. Al marcar una se marcan solos sus prerrequisitos, y tocando el título de un
-          semestre lo marcás entero.
-        </p>
-        <Grid
-          plan={plan}
-          approved={p.approved}
-          flash={p.flash}
-          graduation={p.graduation}
-          onToggle={p.toggleSubject}
-          onToggleSemester={p.toggleSem}
-          onToggleGraduation={p.toggleGraduation}
-        />
+        {view === 'grid' ? (
+          <>
+            <p className="mb-5 max-w-2xl text-sm text-mute">
+              Tocá las materias que aprobaste. Al marcar una se marcan solos sus prerrequisitos, y tocando el título de
+              un semestre lo marcás entero.
+            </p>
+            <Grid
+              plan={plan}
+              approved={p.approved}
+              flash={p.flash}
+              graduation={p.graduation}
+              onToggle={p.toggleSubject}
+              onToggleSemester={p.toggleSem}
+              onToggleGraduation={p.toggleGraduation}
+            />
+            <button
+              type="button"
+              onClick={() => {
+                if (window.confirm('¿Desmarcar todo en este plan?')) p.reset()
+              }}
+              className="mt-6 font-mono text-xs text-mute underline-offset-4 hover:underline sm:hidden"
+            >
+              reiniciar este plan
+            </button>
+          </>
+        ) : (
+          <div className="relative">
+            <Suspense
+              fallback={<div className="grid h-[60dvh] place-items-center font-mono text-sm text-mute">cargando grafo…</div>}
+            >
+              <GraphView plan={plan} approved={p.approved} selected={selected} onSelect={setSelected} />
+            </Suspense>
+            {selected && (
+              <SubjectDetail
+                plan={plan}
+                id={selected}
+                approved={p.approved}
+                onToggle={p.toggleSubject}
+                onSelect={setSelected}
+              />
+            )}
+          </div>
+        )}
       </main>
 
       <BottomBar count={p.approved.size} onReveal={() => setShowResult(true)} />
