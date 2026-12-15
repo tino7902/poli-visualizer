@@ -34,7 +34,9 @@ export default function App() {
             className="flex items-center gap-2 rounded-lg px-1 py-1 hover:bg-white/5"
             title="Cambiar de plan"
           >
-            <span className="grid size-8 place-items-center rounded-lg bg-lime font-display text-lg font-extrabold text-ink">%</span>
+            <span className="grid size-8 place-items-center rounded-lg bg-lime font-display text-lg font-extrabold text-ink">
+              %
+            </span>
             <span className="text-left leading-tight">
               <span className="block font-display font-bold">{plan.name}</span>
               <span className="block font-mono text-[0.65rem] text-mute">cambiar plan</span>
@@ -84,7 +86,9 @@ export default function App() {
         ) : (
           <div className="relative">
             <Suspense
-              fallback={<div className="grid h-[60dvh] place-items-center font-mono text-sm text-mute">cargando grafo…</div>}
+              fallback={
+                <div className="grid h-[60dvh] place-items-center font-mono text-sm text-mute">cargando grafo…</div>
+              }
             >
               <GraphView plan={plan} approved={p.approved} selected={selected} onSelect={setSelected} />
             </Suspense>

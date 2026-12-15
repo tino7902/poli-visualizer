@@ -60,7 +60,10 @@ const SubjectNodeView = memo(function SubjectNodeView({ data }: NodeProps<Subjec
       className={`relative flex h-[68px] w-[172px] cursor-pointer flex-col justify-between rounded-lg border-2 border-l-[5px] px-2.5 py-1.5 transition-opacity ${base} ${
         ROLE_RING[role] ?? ''
       } ${role === 'dim' ? 'opacity-25' : ''}`}
-      style={{ borderLeftColor: status === 'approved' ? undefined : GROUP_COLORS[subject.group], borderLeftStyle: 'solid' }}
+      style={{
+        borderLeftColor: status === 'approved' ? undefined : GROUP_COLORS[subject.group],
+        borderLeftStyle: 'solid',
+      }}
     >
       <Handle type="target" position={Position.Left} className="!pointer-events-none !opacity-0" />
       <span className="line-clamp-2 text-[13px] leading-tight font-semibold">{subject.short}</span>
@@ -147,7 +150,8 @@ export default function GraphView({ plan, approved, selected, onSelect }: Props)
         let width = 1.5
         let opacity = relation ? 0.12 : 0.85
         if (relation && selected) {
-          const towardSelected = (s.id === selected || relation.preFar.has(s.id)) && (relation.preFar.has(p) || p === selected)
+          const towardSelected =
+            (s.id === selected || relation.preFar.has(s.id)) && (relation.preFar.has(p) || p === selected)
           const fromSelected = (p === selected || relation.postFar.has(p)) && relation.postFar.has(s.id)
           if (towardSelected) {
             color = C.pre

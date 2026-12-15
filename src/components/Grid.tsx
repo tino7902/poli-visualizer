@@ -12,7 +12,15 @@ type Props = {
   onToggleGraduation: (id: string) => void
 }
 
-export default function Grid({ plan, approved, flash, graduation, onToggle, onToggleSemester, onToggleGraduation }: Props) {
+export default function Grid({
+  plan,
+  approved,
+  flash,
+  graduation,
+  onToggle,
+  onToggleSemester,
+  onToggleGraduation,
+}: Props) {
   const semesters = Array.from({ length: plan.semesters }, (_, i) => i + 1)
   return (
     <div className="space-y-8">
@@ -128,7 +136,14 @@ function Chip({
       </span>
       {on && (
         <svg className="absolute top-1.5 right-1.5 size-3.5" viewBox="0 0 16 16" aria-hidden>
-          <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M3 8.5 6.5 12 13 4.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       )}
     </button>
@@ -143,7 +158,14 @@ function Check({ on }: { on: boolean }) {
     >
       {on && (
         <svg className="size-3.5" viewBox="0 0 16 16">
-          <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M3 8.5 6.5 12 13 4.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       )}
     </span>

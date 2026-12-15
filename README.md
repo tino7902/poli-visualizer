@@ -25,6 +25,7 @@ npm run dev         # servidor de desarrollo
 npm test            # tests (Vitest)
 npm run test:watch  # tests en modo watch
 npm run lint        # oxlint
+npm run format      # Prettier sobre src/
 npm run build       # typecheck + build de producción en dist/
 ```
 
@@ -41,7 +42,7 @@ Un solo archivo de tests: `npx vitest run src/lib/progress.test.ts`. Un solo tes
 
 ## Contribuir
 
-- Cada cambio va en una rama (`feat/...`, `fix/...`, `docs/...`) con un PR a `main`. La CI (lint + tests + build) tiene que pasar, y los PRs se mergean con squash.
+- Cada cambio va en una rama (`feat/...`, `fix/...`, `docs/...`) con un PR a `main`. La CI (lint + formato + tests + build) tiene que pasar, y los PRs se mergean con squash.
 - Commits y títulos de PR con [Conventional Commits](https://www.conventionalcommits.org/es/): `tipo(scope): descripción en español, en imperativo`.
   - Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `style`, `chore`, `ci`.
   - Scopes: `datos`, `grilla`, `grafo`, `resultado`, `imagen`, `deploy`.
