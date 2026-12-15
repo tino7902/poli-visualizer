@@ -60,7 +60,7 @@ const RANGES: Range[] = [
     min: 90,
     max: 99,
     phrases: [
-      "me falta una y es personal",
+      "me falta una materia y es personal",
       "tan cerca que ya practiqué la firma",
       'técnicamente ya puedo poner "Ing." en LinkedIn (no)',
       "el final boss de la carrera me espera en la mesa de examen",
