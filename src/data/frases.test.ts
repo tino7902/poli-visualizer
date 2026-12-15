@@ -19,7 +19,6 @@ describe('frases', () => {
     expect([...topicsOf(plans['iin-2026'])].sort()).toEqual(['calculo', 'tesis'])
     expect(topicsOf(plans['lgh-2008-tur']).size).toBe(0)
     expect(topicsOf(plans['lcik-2026']).has('calculo')).toBe(true)
-    expect(topicsOf(plans['lcik-2009-asi']).has('calculo')).toBe(false)
   })
 
   it('todo plan de ingeniería tiene tesis', () => {
@@ -27,7 +26,8 @@ describe('frases', () => {
       for (const plan of c.plans) expect(topicsOf(plan).has('tesis'), plan.id).toBe(true)
   })
 
-  it('LCIK 2009 tiene tesis: Proyecto I y II son su trabajo final', () => {
+  it('LCIK 2009 tiene tesis (Proyecto I y II) y cálculo (Matemática IV)', () => {
+    expect(topicsOf(plans['lcik-2009-asi']).has('calculo')).toBe(true)
     expect(topicsOf(plans['lcik-2009-asi']).has('tesis')).toBe(true)
     expect(topicsOf(plans['lcik-2009-pc']).has('tesis')).toBe(true)
     expect(all(ctx('lcik-2009-pc')).some((f) => f.includes('tesis'))).toBe(true)
@@ -43,9 +43,10 @@ describe('frases', () => {
     expect(all(LGH).filter((f) => /cálculo|tesis|puntero/.test(f))).toEqual([])
   })
 
-  it('la frase de cálculo sale en LCIK 2026 y no en LCIK 2009', () => {
+  it('la frase de cálculo sale en LCIK (2009 tiene Matemática IV) y no en LCI', () => {
     expect(all(ctx('lcik-2026')).some((f) => f.includes('cálculo'))).toBe(true)
-    expect(all(ctx('lcik-2009-asi')).some((f) => f.includes('cálculo'))).toBe(false)
+    expect(all(ctx('lcik-2009-asi')).some((f) => f.includes('cálculo'))).toBe(true)
+    expect(all(ctx('lci-2008')).some((f) => f.includes('cálculo'))).toBe(false)
   })
 
   it('las frases de tesis salen en Informática', () => {
