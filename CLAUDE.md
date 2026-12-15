@@ -47,7 +47,7 @@ npm run build                               # tsc -b + vite build (lo mismo que 
 ## Advertencias sobre los datos
 
 - Total de créditos del 2008: la suma de la tabla da **337**, pero los umbrales del documento (55 % = 184, 70 % = 235, 80 % = 268) implican ~335. Es una discrepancia de la fuente; cualquier cálculo de porcentaje tiene que decidir explícitamente qué total usa.
-- El plan 2026 de Informática en el código tiene los prerrequisitos leídos de las flechas del diagrama (los `(?)` son dudosos); el proyecto académico oficial (`docs/IIN/IIN_CSU.pdf`) da otros, anotados en el doc, todavía sin pasar al código.
+- El plan 2026 de Informática usa los prerrequisitos y créditos oficiales del proyecto académico (`docs/IIN/IIN_CSU.pdf`), no las flechas del diagrama.
 - Electivas del 2008: el prerrequisito es un % de créditos aprobados, no materias.
 
 ## Términos de dominio (definidos por el usuario)

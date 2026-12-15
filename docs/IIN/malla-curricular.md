@@ -191,7 +191,9 @@ Otras electivas que aparecen en la tabla de equivalencias (período no especific
 | 10 | Pasantía Profesional Supervisada | Programación de Aplicaciones 1, Redes de Computadoras, Ingeniería de Software 1, Bases de Datos 1 | 11 |
 | 10 | Extensión Universitaria | según Reglamento de Extensión Universitaria de la UNA | 1 |
 
-### Diferencias con lo que estaba leído de las flechas (y con `src/data/plan2026.ts`)
+### Diferencias con lo que estaba leído de las flechas
+
+Ya están aplicadas en `src/data/careers/iin-2026.ts`.
 
 - Fundamentos de IA: Estadística y Probabilidad **+ Bases de Datos 2** (no "otros").
 - Optimización e IO 1: Álgebra Lineal, Cálculo de Varias Variables **+ AED 3** (ya no dudosos).

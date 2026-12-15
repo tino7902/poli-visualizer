@@ -1,8 +1,8 @@
 import type { Plan, Subject } from '../types'
 
-// Fuente: docs/IIN/malla-curricular.md (diagrama del plan 2026 + tabla de equivalencias).
-// La malla 2026 no publica créditos. Los prerrequisitos se leyeron de las flechas
-// del diagrama: los dudosos van en `uncertainPrereqs` y no afectan la lógica.
+// Fuente: docs/IIN/malla-curricular.md, que sale del proyecto académico oficial
+// (docs/IIN/IIN_CSU.pdf, Tabla 7): prerrequisitos y créditos oficiales.
+// Todas las materias valen 5 créditos salvo las que dicen otra cosa.
 
 type Data = Pick<Subject, 'name' | 'short' | 'group'> & Partial<Omit<Subject, 'id' | 'semester' | 'row'>>
 
@@ -12,12 +12,15 @@ function semester(n: number, items: [id: string, data: Data][]): Subject[] {
     semester: n,
     row: i + 1,
     kind: 'obligatoria',
+    credits: 5,
     prereqs: [],
     ...data,
   }))
 }
 
-const SEE_PROJECT = 'Los prerrequisitos están en el proyecto académico (no figuran en la malla).'
+// Las electivas piden haber aprobado estas materias (Electiva 2 a 4 suman Algoritmos Numéricos).
+const ELE1 = ['isw1', 'bd2', 'pa2', 'seg']
+const ELE2 = [...ELE1, 'algnum']
 
 const subjects: Subject[] = [
   ...semester(1, [
@@ -44,7 +47,7 @@ const subjects: Subject[] = [
       'cvv',
       { name: 'Cálculo de Varias Variables', short: 'Cálculo Varias Var.', group: 'MAT', prereqs: ['geo', 'c1v'] },
     ],
-    ['mec', { name: 'Fundamentos de Mecánica', short: 'Fund. de Mecánica', group: 'MAT' }],
+    ['mec', { name: 'Fundamentos de Mecánica', short: 'Fund. de Mecánica', group: 'MAT', credits: 6 }],
     [
       'aed3',
       { name: 'Algoritmos y Estructura de Datos 3', short: 'Algoritmos 3', group: 'CC', prereqs: ['lmd', 'aed2'] },
@@ -77,15 +80,14 @@ const subjects: Subject[] = [
   ]),
   ...semester(6, [
     ['modest', { name: 'Modelos Estadísticos', short: 'Modelos Estadísticos', group: 'ORI', prereqs: ['estprob'] }],
-    ['bda', { name: 'Bases de Datos Avanzadas', short: 'BD Avanzadas', group: 'TA', uncertainPrereqs: ['bd2'] }],
+    ['bda', { name: 'Bases de Datos Avanzadas', short: 'BD Avanzadas', group: 'TA', prereqs: ['bd2'] }],
     [
       'pa3',
       {
         name: 'Programación de Aplicaciones 3',
         short: 'Prog. de Aplic. 3',
         group: 'TA',
-        prereqs: ['pa2'],
-        uncertainPrereqs: ['bd2'],
+        prereqs: ['pa2', 'bd2'],
       },
     ],
     [
@@ -94,7 +96,7 @@ const subjects: Subject[] = [
         name: 'Estructura de Lenguajes de Programación',
         short: 'Estructura de Leng.',
         group: 'CC',
-        uncertainPrereqs: ['lp3'],
+        prereqs: ['lp3'],
       },
     ],
     ['econ', { name: 'Economía y Finanzas', short: 'Economía y Finanzas', group: 'COMP' }],
@@ -106,7 +108,7 @@ const subjects: Subject[] = [
         name: 'Optimización e Investigación de Operaciones 1',
         short: 'Optimización e IO 1',
         group: 'ORI',
-        uncertainPrereqs: ['alg', 'cvv'],
+        prereqs: ['alg', 'cvv', 'aed3'],
       },
     ],
     [
@@ -115,16 +117,12 @@ const subjects: Subject[] = [
         name: 'Fundamentos de IA',
         short: 'Fundamentos de IA',
         group: 'ORI',
-        uncertainPrereqs: ['estprob'],
-        note: SEE_PROJECT,
+        prereqs: ['estprob', 'bd2'],
       },
     ],
-    ['ele1', { name: 'Electiva 1', short: 'Electiva 1', group: 'ELE', kind: 'electiva', note: SEE_PROJECT }],
+    ['ele1', { name: 'Electiva 1', short: 'Electiva 1', group: 'ELE', kind: 'electiva', prereqs: ELE1 }],
     ['comp', { name: 'Diseño de Compiladores', short: 'Compiladores', group: 'CC', prereqs: ['elp'] }],
-    [
-      'isw2',
-      { name: 'Ingeniería de Software 2', short: 'Ing. de Software 2', group: 'TA', uncertainPrereqs: ['isw1'] },
-    ],
+    ['isw2', { name: 'Ingeniería de Software 2', short: 'Ing. de Software 2', group: 'TA', prereqs: ['isw1'] }],
     ['infra', { name: 'Infraestructuras Avanzadas', short: 'Infra Avanzadas', group: 'ORI', prereqs: ['seg'] }],
   ]),
   ...semester(8, [
@@ -134,8 +132,7 @@ const subjects: Subject[] = [
         name: 'Optimización e Investigación de Operaciones 2',
         short: 'Optimización e IO 2',
         group: 'ORI',
-        uncertainPrereqs: ['estprob'],
-        note: SEE_PROJECT,
+        prereqs: ['estprob', 'aed3'],
       },
     ],
     [
@@ -143,16 +140,15 @@ const subjects: Subject[] = [
       { name: 'Aprendizaje de Máquina', short: 'Aprendizaje de Máquina', group: 'ORI', prereqs: ['modest', 'fia'] },
     ],
     ['mineria', { name: 'Minería de Datos', short: 'Minería de Datos', group: 'ORI', prereqs: ['bda', 'fia'] }],
-    ['ele2', { name: 'Electiva 2', short: 'Electiva 2', group: 'ELE', kind: 'electiva', note: SEE_PROJECT }],
-    ['ele3', { name: 'Electiva 3', short: 'Electiva 3', group: 'ELE', kind: 'electiva', note: SEE_PROJECT }],
+    ['ele2', { name: 'Electiva 2', short: 'Electiva 2', group: 'ELE', kind: 'electiva', prereqs: ELE2 }],
+    ['ele3', { name: 'Electiva 3', short: 'Electiva 3', group: 'ELE', kind: 'electiva', prereqs: ELE2 }],
     [
       'pid',
       {
         name: 'Proyecto Integrador de Desarrollo',
         short: 'Proyecto Integrador',
         group: 'ORI',
-        prereqs: ['infra'],
-        uncertainPrereqs: ['isw2'],
+        prereqs: ['isw2', 'infra', 'elp'],
       },
     ],
   ]),
@@ -167,10 +163,19 @@ const subjects: Subject[] = [
         prereqs: ['fia'],
       },
     ],
-    ['ele4', { name: 'Electiva 4', short: 'Electiva 4', group: 'ELE', kind: 'electiva', note: SEE_PROJECT }],
+    ['ele4', { name: 'Electiva 4', short: 'Electiva 4', group: 'ELE', kind: 'electiva', prereqs: ELE2 }],
     ['emprti', { name: 'Emprendimientos en TI', short: 'Emprendimientos en TI', group: 'COMP' }],
-    ['ppar', { name: 'Programación Paralela', short: 'Prog. Paralela', group: 'ORI', note: SEE_PROJECT }],
-    ['antep', { name: 'Anteproyecto de Trabajo de Grado', short: 'Anteproyecto TG', group: 'GRAD', note: SEE_PROJECT }],
+    ['ppar', { name: 'Programación Paralela', short: 'Prog. Paralela', group: 'ORI', prereqs: ['redes', 'elp'] }],
+    [
+      'antep',
+      {
+        name: 'Anteproyecto de Trabajo de Grado',
+        short: 'Anteproyecto TG',
+        group: 'GRAD',
+        credits: 6,
+        minCredits: 206,
+      },
+    ],
   ]),
   // En la malla el Trabajo de Grado figura como requisito de graduación; acá cuenta como materia (el proyecto de tesis).
   ...semester(10, [
@@ -180,6 +185,7 @@ const subjects: Subject[] = [
         name: 'Trabajo de Grado',
         short: 'Trabajo de Grado (tesis)',
         group: 'GRAD',
+        credits: 12,
         prereqs: ['antep'],
         note: 'El proyecto de tesis. Requiere el Anteproyecto de Trabajo de Grado aprobado.',
       },
@@ -195,8 +201,13 @@ export const plan2026: Plan = {
   semesters: 10,
   subjects,
   graduation: [
-    { id: 'pasantia', name: 'Pasantía Profesional Supervisada', detail: '305 horas reloj' },
-    { id: 'extension', name: 'Extensión universitaria', detail: '35 horas reloj' },
+    {
+      id: 'pasantia',
+      name: 'Pasantía Profesional Supervisada',
+      detail:
+        '305 horas reloj (11 créditos). Pide Prog. de Aplicaciones 1, Redes, Ing. de Software 1 y Bases de Datos 1',
+    },
+    { id: 'extension', name: 'Extensión universitaria', detail: '35 horas reloj (1 crédito)' },
   ],
   groups: {
     MAT: 'Ciencias matemáticas y físicas',

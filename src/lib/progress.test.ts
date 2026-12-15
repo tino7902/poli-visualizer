@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { plan2008 } from '../data/careers/iin-2008'
+import { plans } from '../data/careers'
 import { plan2026 } from '../data/careers/iin-2026'
 import {
   ancestors,
@@ -35,10 +36,14 @@ describe('ancestors / descendants', () => {
   })
 
   it('ignora los prerrequisitos dudosos salvo que se pidan', () => {
-    expect(ancestors(plan2026, 'bda').size).toBe(0)
-    expect(ancestors(plan2026, 'bda', { includeUncertain: true }).has('bd2')).toBe(true)
-    expect(descendants(plan2026, 'bd2').has('bda')).toBe(false)
-    expect(descendants(plan2026, 'bd2', { includeUncertain: true }).has('bda')).toBe(true)
+    // IEK: Redes y Protocolos pide Electrónica Digital II y, quizás, Convertidores de Potencia.
+    const plan = plans['iek-2026-ci']
+    const redes = 'redes-y-protocolos-de-comunicacion'
+    const conv = 'convertidores-de-potencia'
+    expect(ancestors(plan, redes).has(conv)).toBe(false)
+    expect(ancestors(plan, redes, { includeUncertain: true }).has(conv)).toBe(true)
+    expect(descendants(plan, conv).has(redes)).toBe(false)
+    expect(descendants(plan, conv, { includeUncertain: true }).has(redes)).toBe(true)
   })
 
   it('unlocks devuelve solo las correlativas directas', () => {
@@ -110,8 +115,8 @@ describe('percent / credits', () => {
     expect(credits(plan2008, new Set(['1.3', '1.5']))).toBe(13)
   })
 
-  it('el 2026 no tiene créditos', () => {
-    expect(credits(plan2026, new Set(['aed1']))).toBe(0)
+  it('suma créditos del 2026 (Fundamentos de Mecánica vale 6)', () => {
+    expect(credits(plan2026, new Set(['aed1', 'mec']))).toBe(11)
   })
 })
 
