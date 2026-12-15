@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 import BottomBar from './components/BottomBar'
+import Collaborate from './components/Collaborate'
 import Grid from './components/Grid'
 import PlanPicker from './components/PlanPicker'
 import Result from './components/Result'
@@ -138,6 +139,7 @@ export default function App() {
             )}
           </div>
         )}
+        <Collaborate className="mt-12" />
       </main>
 
       <BottomBar

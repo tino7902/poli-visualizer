@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { careers, hasPrereqs } from '../data/careers'
+import Collaborate from './Collaborate'
 import type { Career, Plan } from '../data/types'
 
 type Props = {
@@ -195,6 +196,8 @@ export default function PlanPicker({ onPick, savedCount, initialCareer }: Props)
           )}
         </section>
       )}
+
+      <Collaborate />
 
       <footer className="font-mono text-xs text-mute">
         No es una página oficial de la FP-UNA. Tu progreso se guarda solo en este dispositivo.

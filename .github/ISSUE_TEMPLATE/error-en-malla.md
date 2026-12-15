@@ -5,7 +5,7 @@ title: 'Error en la malla: '
 labels: datos
 ---
 
-**Plan**: 2008 / 2026
+**Carrera, malla y énfasis** (ej.: IEK 2026 · Mecatrónica):
 
 **Materia**:
 
