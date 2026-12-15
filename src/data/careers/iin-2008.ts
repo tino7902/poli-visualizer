@@ -1,6 +1,6 @@
-import type { Plan, Subject } from './types'
+import type { Plan, Subject } from '../types'
 
-// Fuente: docs/malla-curricular.md (malla 2008 detallada + tabla oficial de asignaturas).
+// Fuente: docs/IIN/malla-curricular.md (malla 2008 detallada + tabla oficial de asignaturas).
 
 type Data = Pick<Subject, 'name' | 'short'> & Partial<Omit<Subject, 'id' | 'semester' | 'row' | 'group'>>
 
@@ -133,8 +133,11 @@ const subjects: Subject[] = [
 ]
 
 export const plan2008: Plan = {
-  id: '2008',
+  id: 'iin-2008',
+  career: 'IIN',
+  year: '2008',
   name: 'Plan 2008',
+  showCodes: true,
   semesters: 10,
   subjects,
   graduation: [

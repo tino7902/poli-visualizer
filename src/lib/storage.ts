@@ -1,23 +1,28 @@
-import type { Plan, PlanId } from '../data/types'
+import type { Plan } from '../data/types'
 
 export type Saved = {
-  plan: PlanId | null
-  approved: Record<PlanId, string[]>
-  graduation: Record<PlanId, string[]>
+  /** Plan elegido (id de `plans`), o null si todavía no eligió. */
+  plan: string | null
+  /** Por plan: ids de las materias aprobadas. */
+  approved: Record<string, string[]>
+  /** Por plan: ids de los requisitos de graduación cumplidos. */
+  graduation: Record<string, string[]>
 }
 
 const KEY = 'poli-visualizer:v1'
 
-export const emptySaved = (): Saved => ({
-  plan: null,
-  approved: { '2008': [], '2026': [] },
-  graduation: { '2008': [], '2026': [] },
-})
+/** Antes de sumar las demás carreras, los planes de Informática se llamaban así. */
+const LEGACY_IDS: Record<string, string> = { '2008': 'iin-2008', '2026': 'iin-2026' }
+
+export const emptySaved = (): Saved => ({ plan: null, approved: {}, graduation: {} })
 
 const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string')
+const asRecord = (v: unknown): Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v) ? (v as Record<string, unknown>) : {}
+const planIdOf = (id: string) => LEGACY_IDS[id] ?? id
 
 /** Parsea lo guardado descartando todo lo que no sea válido para los planes actuales. */
-export function parseSaved(raw: string | null, plans: Record<PlanId, Plan>): Saved {
+export function parseSaved(raw: string | null, plans: Record<string, Plan>): Saved {
   const out = emptySaved()
   if (!raw) return out
   let data: unknown
@@ -28,20 +33,22 @@ export function parseSaved(raw: string | null, plans: Record<PlanId, Plan>): Sav
   }
   if (typeof data !== 'object' || data === null) return out
   const d = data as Record<string, unknown>
-  if (d.plan === '2008' || d.plan === '2026') out.plan = d.plan
-  for (const id of ['2008', '2026'] as const) {
-    const plan = plans[id]
-    const subjectIds = new Set(plan.subjects.map((s) => s.id))
-    const gradIds = new Set(plan.graduation.map((g) => g.id))
-    const a = (d.approved as Record<string, unknown> | undefined)?.[id]
-    const g = (d.graduation as Record<string, unknown> | undefined)?.[id]
-    if (isStringArray(a)) out.approved[id] = a.filter((x) => subjectIds.has(x))
-    if (isStringArray(g)) out.graduation[id] = g.filter((x) => gradIds.has(x))
+  if (typeof d.plan === 'string' && plans[planIdOf(d.plan)]) out.plan = planIdOf(d.plan)
+  const keep = (field: 'approved' | 'graduation', valid: (plan: Plan) => Set<string>) => {
+    for (const [key, list] of Object.entries(asRecord(d[field]))) {
+      const plan = plans[planIdOf(key)]
+      if (!plan || !isStringArray(list)) continue
+      const ok = valid(plan)
+      const kept = list.filter((x) => ok.has(x))
+      if (kept.length) out[field][plan.id] = kept
+    }
   }
+  keep('approved', (p) => new Set(p.subjects.map((s) => s.id)))
+  keep('graduation', (p) => new Set(p.graduation.map((g) => g.id)))
   return out
 }
 
-export function loadSaved(plans: Record<PlanId, Plan>): Saved {
+export function loadSaved(plans: Record<string, Plan>): Saved {
   try {
     return parseSaved(localStorage.getItem(KEY), plans)
   } catch {

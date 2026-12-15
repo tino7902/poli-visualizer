@@ -6,6 +6,7 @@ import Result from './components/Result'
 import SubjectDetail from './components/SubjectDetail'
 import ThemeToggle from './components/ThemeToggle'
 import ViewToggle, { type View } from './components/ViewToggle'
+import { hasPrereqs } from './data/careers'
 import { useProgress } from './useProgress'
 import { useTheme } from './useTheme'
 
@@ -18,6 +19,7 @@ export default function App() {
   const [showResult, setShowResult] = useState(false)
   const [view, setView] = useState<View>('grid')
   const [selected, setSelected] = useState<string | null>(null)
+  const [lastCareer, setLastCareer] = useState<string | null>(null)
 
   if (!p.plan) {
     return (
@@ -25,14 +27,19 @@ export default function App() {
         <div className="fixed top-4 right-4 z-20">
           <ThemeToggle theme={t.theme} onToggle={t.toggle} />
         </div>
-        <PlanPicker onPick={p.setPlan} savedCount={p.savedCount} />
+        <PlanPicker onPick={p.setPlan} savedCount={p.savedCount} initialCareer={lastCareer} />
       </>
     )
   }
 
   const plan = p.plan
+  const career = p.career!
+  const graph = hasPrereqs(plan)
+  // Sin prerrequisitos no hay grafo: siempre la grilla.
+  const shownView: View = graph ? view : 'grid'
   const changePlan = () => {
     setSelected(null)
+    setLastCareer(career.id)
     p.setPlan(null)
   }
 
@@ -49,13 +56,13 @@ export default function App() {
             <span className="grid size-8 place-items-center rounded-lg bg-accent font-display text-lg font-extrabold text-ink">
               %
             </span>
-            <span className="text-left leading-tight">
-              <span className="block font-display font-bold">{plan.name}</span>
-              <span className="block font-mono text-[0.65rem] text-mute">cambiar plan</span>
+            <span className="min-w-0 text-left leading-tight">
+              <span className="block truncate font-display font-bold">{career.short}</span>
+              <span className="block truncate font-mono text-[0.65rem] text-mute">{plan.name} · cambiar</span>
             </span>
           </button>
           <div className="flex items-center gap-1 sm:gap-3">
-            <ViewToggle view={view} onChange={setView} />
+            {graph && <ViewToggle view={view} onChange={setView} />}
             <ThemeToggle theme={t.theme} onToggle={t.toggle} />
             <button
               type="button"
@@ -71,11 +78,20 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-[1600px] px-4 py-5">
-        {view === 'grid' ? (
+        {plan.warning && (
+          <p
+            role="note"
+            className="mb-4 max-w-3xl rounded-xl border border-line bg-panel/70 px-4 py-3 text-sm text-mute"
+          >
+            <span className="font-semibold text-paper">Datos incompletos.</span> {plan.warning}
+          </p>
+        )}
+        {shownView === 'grid' ? (
           <>
             <p className="mb-5 max-w-2xl text-sm text-mute">
-              Tocá las materias que aprobaste. Al marcar una se marcan solos sus prerrequisitos, y tocando el título de
-              un semestre lo marcás entero.
+              {graph
+                ? 'Tocá las materias que aprobaste. Al marcar una se marcan solos sus prerrequisitos, y tocando el título de un semestre lo marcás entero.'
+                : 'Tocá las materias que aprobaste. Tocando el título de un semestre lo marcás entero.'}
             </p>
             <Grid
               plan={plan}
@@ -124,11 +140,16 @@ export default function App() {
         )}
       </main>
 
-      <BottomBar count={p.approved.size} onReveal={() => setShowResult(true)} />
+      <BottomBar
+        count={p.approved.size}
+        abbr={career.degree === 'ingeniero' ? 'ing' : 'lic'}
+        onReveal={() => setShowResult(true)}
+      />
 
       {showResult && (
         <Result
           plan={plan}
+          career={career}
           approved={p.approved}
           graduation={p.graduation}
           palette={t.palette}

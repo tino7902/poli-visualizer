@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Proyecto
 
-Página web para visualizar el progreso en la carrera de Ingeniería en Informática (FP-UNA, Paraguay) como porcentaje, y para descargar una imagen compartible en Instagram (story/post) del estilo "sos X% ingeniero!" con una frase performativa.
+Página web para visualizar el progreso en las carreras de la FP-UNA (Paraguay) como porcentaje, y para descargar una imagen compartible en Instagram (story/post) del estilo "sos X% ingeniero!" con una frase performativa.
 
 Sitio 100 % estático: Vite + React + TypeScript + Tailwind v4, tests con Vitest, grafo con `@xyflow/react`. Hosting en Cloudflare Workers como sitio estático (`wrangler.jsonc` sirve `dist/`; deploy automático desde `main`, preview por PR). La URL pública está en `src/config.ts` (`SITE_URL`) y va impresa en la imagen.
 
@@ -27,26 +27,27 @@ npm run build                               # tsc -b + vite build (lo mismo que 
 
 ## Arquitectura
 
-- `src/data/`: los planes (`plan2008.ts`, `plan2026.ts`), tipados en `types.ts`, y el banco de frases. Cada materia lista sus `prereqs` por id; el grafo y el auto-marcado salen de ahí.
+- `src/data/`: tipos (`types.ts`), banco de frases y una carpeta `careers/` con un archivo por carrera (`Career` con sus `Plan`: uno por año y, si tiene, por énfasis). `careers/index.ts` las junta (`careers`, `plans` por id). Informática (`iin-2008.ts`, `iin-2026.ts`) está escrita a mano con ids propios; el resto usa `buildPlan` (`build.ts`), que toma filas `[semestre, nombre, { pre, maybe, cr, minCr, note }]` con los prerrequisitos **por nombre** y arma los ids (slug del nombre, o el código de la malla). Las de IEL, ISP, IMK, LCIK y las de solo lista se generaron desde los `docs/<SIGLA>/malla-curricular.md`: si cambia el doc, cambiar el `.ts`.
+- Un plan sin prerrequisitos (`hasPrereqs`) no tiene grafo ni marcado automático: solo grilla. `plan.warning` muestra un aviso de datos incompletos.
+- Ids de plan: `<sigla>-<año>[-<énfasis>]` (`iek-2026-mec`). Lo guardado con los ids viejos (`'2008'`, `'2026'`, de antes de que hubiera varias carreras) se migra a `iin-2008`/`iin-2026` en `storage.ts`.
 - `src/lib/progress.ts`: lógica pura (aprobar con prerrequisitos transitivos, desaprobar con correlativas, %, habilitadas, stats). Todo lo que sea regla de negocio va acá, con tests.
 - `src/lib/renderImage.ts`: dibuja la imagen de IG con Canvas 2D (story 1080×1920, post 1080×1350). En la story no puede ir nada importante en los 250 px de arriba y de abajo (`STORY_SAFE_Y`): ahí van la foto, el usuario y la barra de respuesta de IG. Si el bloque central no entra, se achica solo. `share.ts` usa Web Share con archivos y, si no está disponible, descarga.
 - `src/theme.ts`: paletas con los colores de la FP: claro (blanco y azul `#24478c`) y oscuro (casi negro `#06080f` con azul claro `#5b8ce8`; el usuario rechazó un fondo azul marino). Es la única fuente de colores: `applyTheme` los vuelca como variables CSS que Tailwind lee (`@theme inline` en `index.css`: `ink`, `panel`, `line`, `mute`, `paper`, `accent`, `pre`, `post`), y el grafo y la imagen reciben la `Palette` directamente. No usar colores hex sueltos en componentes.
 - `src/components/`: UI. La grilla y el grafo comparten el mismo estado de materias aprobadas, que se persiste en `localStorage` (`src/lib/storage.ts`).
 - Terminología en código y UI: **prerrequisitos** = lo que una materia necesita; **correlativas** = lo que esa materia habilita.
-- Voz: en la web, la página le habla al usuario ("**sos** X% ingeniero"); en la imagen y el texto al compartir habla el usuario ("**soy** X% ingeniero").
-- % = materias aprobadas / total (`floor`). Los requisitos extra (`plan.graduation`: pasantía, extensión y, en 2008, el TFG) van aparte y no cuentan. En 2026 el Trabajo de Grado es una materia de 10.º (decisión del usuario).
+- Voz: en la web, la página le habla al usuario ("**sos** X% ingeniero"); en la imagen y el texto al compartir habla el usuario ("**soy** X% ingeniero"). En las licenciaturas (`degree: 'licenciado'`) es "licenciado/a/e" y las frases usan `{abbr}` ("Lic.") y `{estudio}` ("la licenciatura"); las frases muy de una carrera se filtran con `only`/`not`.
+- % = materias aprobadas / total (`floor`). Los requisitos extra (`plan.graduation`: pasantía, extensión, a veces el trabajo final) van aparte y no cuentan. En los planes 2026 el Trabajo de Grado es una materia del último semestre (decisión del usuario para Informática, aplicada a todas).
 
 ## Datos de la malla
 
 - Hay una carpeta por carrera en `docs/<SIGLA>/` (IIN, IEK, IEL, IMK, ISP, LCIK, IAE, ICM, IEN, LEL, LCA, LGH, LCI). En cada una, `malla-curricular.md` es la **fuente de verdad** de los datos de esa carrera (materias, créditos, prerrequisitos, anuales, equivalencias, y qué falta). Usarla en lugar de releer los PDFs.
 - Los PDFs de cada carpeta son las fuentes originales (casi todos son imágenes, sin texto extraíble). Los `*_CSU.pdf` son los proyectos académicos oficiales del plan 2026. En IIN, `malla-curricular-2008.pdf` es una versión vieja de la malla y **no** se usa; el plan 2008 sale de `malla-curricular-2008-detallado.pdf`.
-- Hay dos planes: **2008** (con créditos y códigos `semestre.posición`, p. ej. `3.4`) y **2026** (sin créditos ni códigos en la fuente).
+- Informática tiene dos planes: **2008** (con créditos y códigos `semestre.posición`, p. ej. `3.4`) y **2026**.
 
 ## Advertencias sobre los datos
 
 - Total de créditos del 2008: la suma de la tabla da **337**, pero los umbrales del documento (55 % = 184, 70 % = 235, 80 % = 268) implican ~335. Es una discrepancia de la fuente; cualquier cálculo de porcentaje tiene que decidir explícitamente qué total usa.
-- El plan 2026 no tiene créditos: el progreso solo se puede medir por cantidad de materias, salvo que aparezca el proyecto académico.
-- Los prerrequisitos del 2026 se leyeron de un diagrama de flechas enredado; los marcados `(?)` son dudosos.
+- El plan 2026 de Informática en el código tiene los prerrequisitos leídos de las flechas del diagrama (los `(?)` son dudosos); el proyecto académico oficial (`docs/IIN/IIN_CSU.pdf`) da otros, anotados en el doc, todavía sin pasar al código.
 - Electivas del 2008: el prerrequisito es un % de créditos aprobados, no materias.
 
 ## Términos de dominio (definidos por el usuario)

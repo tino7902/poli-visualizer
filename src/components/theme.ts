@@ -12,6 +12,8 @@ export const GROUP_COLORS: Record<string, string> = {
   ORI: '#ff8f8f',
   ELE: '#ffb020',
   GRAD: '#a9b8d4',
+  // Planes sin departamentos ni áreas
+  GEN: '#6ea8ff',
 }
 
 export const ORDINALS = ['', '1er', '2do', '3er', '4to', '5to', '6to', '7mo', '8vo', '9no', '10mo']

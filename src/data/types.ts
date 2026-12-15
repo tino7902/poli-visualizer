@@ -4,7 +4,7 @@ export type SubjectKind = 'obligatoria' | 'electiva' | 'optativa'
 export type AnnualPeriod = 'jul-dic' | 'feb-jul'
 
 export type Subject = {
-  /** 2008: código de la malla ("3.4"). 2026: slug ("aed3"). */
+  /** Código de la malla si lo tiene ("3.4"); si no, un slug del nombre ("aed3"). */
   id: string
   name: string
   /** Nombre corto para las celdas de la grilla. */
@@ -13,15 +13,15 @@ export type Subject = {
   /** Orden vertical dentro del semestre (posición en el grafo). */
   row: number
   kind: SubjectKind
-  /** Solo plan 2008. */
+  /** Solo en los planes que publican créditos por materia. */
   credits?: number
-  /** 2008: DEI / DCB / DG. 2026: MAT / CC / TA / COMP / ORI / ELE / GRAD. */
+  /** Clave de `plan.groups` (departamento o área). */
   group: string
   /** Prerrequisitos confirmados (ids). Son los que usa la lógica. */
   prereqs: string[]
-  /** Prerrequisitos dudosos (solo 2026): se dibujan punteados y no afectan la lógica. */
+  /** Prerrequisitos dudosos: se dibujan punteados y no afectan la lógica. */
   uncertainPrereqs?: string[]
-  /** Créditos aprobados necesarios para cursarla (electivas 2008). */
+  /** Créditos aprobados necesarios para cursarla (electivas, anteproyecto…). */
   minCredits?: number
   /** Si es anual: único período del año en que se dicta. */
   annual?: AnnualPeriod
@@ -35,14 +35,38 @@ export type GraduationReq = {
   detail: string
 }
 
-export type PlanId = '2008' | '2026'
-
 export type Plan = {
-  id: PlanId
+  /** Único entre todas las carreras: "iin-2008", "iek-2026-ci". */
+  id: string
+  /** Sigla de la carrera ("IIN"). */
+  career: string
+  /** Año del plan, tal como se muestra ("2008", "2026"). */
+  year: string
+  /** Énfasis u orientación, si la carrera los tiene en este plan. */
+  track?: string
+  /** "Plan 2026", "Plan 2009 · Mecatrónica". */
   name: string
   semesters: number
   subjects: Subject[]
   graduation: GraduationReq[]
   /** Nombre legible de cada valor de `group`. */
   groups: Record<string, string>
+  /** Mostrar el código de cada materia (el id es el código de la malla). */
+  showCodes?: boolean
+  /** Aviso corto si los datos son incompletos o dudosos. */
+  warning?: string
+}
+
+/** Palabra del título: "soy X% ingeniero" o "soy X% licenciado". */
+export type Degree = 'ingeniero' | 'licenciado'
+
+export type Career = {
+  /** Sigla: "IIN". */
+  id: string
+  name: string
+  /** Nombre corto para encabezados: "Ing. Informática". */
+  short: string
+  degree: Degree
+  /** Del más nuevo al más viejo; con énfasis, uno por (año, énfasis). */
+  plans: Plan[]
 }

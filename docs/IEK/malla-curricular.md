@@ -244,7 +244,7 @@ Fuente: `malla vieja IEK.pdf` (diagrama de la Delegación IEK, no oficial). Sin 
 | 7 | Sistemas Digitales 1 | Electrónica Digital 2 | CI, TI, EM |
 | 8 | Sistemas Digitales 2 | Sistemas Digitales 1 | CI, TI, EM |
 | 9 | Arquitectura de Microcomputadoras | Sistemas Digitales 2 | CI, TI, EM |
-| 9 | Anteproyecto de Trabajo de Grado | Regular hasta el 8.º semestre | todos |
+| 9 | Anteproyecto de Trabajo de Grado | Regular hasta el 8.º semestre | CI, TI, EM (MEC no tiene) |
 | 9 | Derecho | Metodología de la Investigación | todos |
 | 10 | Proyecto de Trabajo de Grado | Anteproyecto (MEC: ver abajo) | todos |
 | 10 | Economía y Finanzas | Anteproyecto (MEC: ver abajo) | todos |
@@ -299,13 +299,13 @@ Por semestre (CI): 5.º Cálculo 6, ED 1, Electrónica 2, Estadística, Algoritm
 | 9 | Simulación de Sistemas Dinámicos | Diseño de Elementos de Máquinas |
 | 9 | Anteproyecto de Trabajo de Grado | Regular hasta el 8.º semestre |
 | 9 | Derecho | Metodología de la Investigación |
-| 10 | Proyecto de Trabajo de Grado | Proyectos de Sistemas Mecatrónicos 2 (y Anteproyecto (?)) |
+| 10 | Proyecto de Trabajo de Grado | Proyectos de Sistemas Mecatrónicos 2 |
 | 10 | Planeamiento y Control de la Producción | Control Avanzado, Proyectos de Sistemas Mecatrónicos 2 (?) |
 | 10 | Economía y Finanzas | Estadística (?) |
 | 10 | Ingeniería de Materiales | Métodos de los Elementos Finitos, Manufactura con Máquinas Convencionales |
 | 10 | Sistema de Mejoramiento Ambiental | Derecho |
 
-MEC no tiene Electrónica 2/3, Electrónica Digital 1/2, Física 7, Sistemas de Control, Sistemas Digitales, Arquitectura, Evaluación de Proyectos ni Administración y RR. HH. Total: 59 asignaturas.
+MEC no tiene Anteproyecto, Electrónica 2/3, Electrónica Digital 1/2, Física 7, Sistemas de Control, Sistemas Digitales, Arquitectura, Evaluación de Proyectos ni Administración y RR. HH. Total: 59 asignaturas.
 
 ### Énfasis TI — Teleprocesamiento de la Información
 
