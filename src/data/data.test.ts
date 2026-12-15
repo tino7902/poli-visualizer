@@ -98,6 +98,15 @@ describe('Plan 2026', () => {
     expect(plan.graduation.map((g) => g.id)).toEqual(['pasantia', 'extension'])
   })
 
+  it('usa los prerrequisitos oficiales, sin dudosos', () => {
+    expect(plan.subjects.filter((s) => s.uncertainPrereqs?.length)).toHaveLength(0)
+    expect(plan.warning).toBeUndefined()
+  })
+
+  it('el Anteproyecto pide 206 créditos', () => {
+    expect(plan.subjects.find((s) => s.id === 'antep')?.minCredits).toBe(206)
+  })
+
   it('tiene 4 electivas y 2 optativas', () => {
     expect(plan.subjects.filter((s) => s.kind === 'electiva')).toHaveLength(4)
     expect(plan.subjects.filter((s) => s.kind === 'optativa')).toHaveLength(2)
@@ -138,6 +147,7 @@ describe('carreras', () => {
     ['iel-2008', 62, 0],
     ['isp-2026', 55, 294 - 11 - 1],
     ['isp-2009', 59, 0],
+    ['iin-2026', 54, 291 - 11 - 1],
     ['imk-2026', 54, 282 - 8 - 1],
     ['imk-2008', 68, 0],
     ['lcik-2026', 40, 214 - 8 - 1],

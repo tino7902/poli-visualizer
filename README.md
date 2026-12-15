@@ -39,7 +39,7 @@ Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el g
 
 | Carrera | Malla | Énfasis / orientación | Materias | Prerrequisitos | Créditos | De dónde sale |
 |---|---|---|---|---|---|---|
-| IIN · Ing. en Informática | 2026 | — | ✅ | ⚠️ leídos de las flechas del diagrama ¹ | ⚠️ en el doc, no en la página ¹ | Malla y proyecto académico oficiales |
+| IIN · Ing. en Informática | 2026 | — | ✅ | ✅ | ✅ | Proyecto académico oficial |
 | | 2008 | — | ✅ | ✅ | ✅ | Malla oficial detallada |
 | IEK · Ing. Electrónica | 2026 | Control Industrial, Electrónica Médica, Mecatrónica, Teleprocesamiento | ✅ | ⚠️ leídos de las flechas del diagrama | ❌ | Diagramas oficiales (sin proyecto académico) |
 | | 2009 | Control Industrial, Electrónica Médica, Mecatrónica, Teleprocesamiento | ✅ | ⚠️ no oficiales | ❌ | Diagrama de la Delegación IEK |
@@ -58,8 +58,6 @@ Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el g
 | LCA · Lic. en Ciencias Atmosféricas | vigente | — | ✅ | ❌ | ❌ | Lista de materias de la web de la FP |
 | LGH · Lic. en Gestión de la Hospitalidad | 2008 | Gastronomía, Hotelería, Turismo | ✅ | ❌ | ❌ | Lista de materias de la web de la FP |
 | LCI · Lic. en Ciencias de la Información | 2008 | — | ⚠️ sin optativas ni electivas | ❌ | ❌ | Lista de materias de la web de la FP |
-
-¹ Los prerrequisitos y créditos oficiales ya están en [`docs/IIN/malla-curricular.md`](docs/IIN/malla-curricular.md); falta pasarlos al código.
 
 ### Documentos que necesitamos
 
