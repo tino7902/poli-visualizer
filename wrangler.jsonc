@@ -1,0 +1,11 @@
+// Deploy en Cloudflare Workers como sitio estático (sin código de servidor).
+// Workers Builds corre `npm run build` y después `npx wrangler deploy`, que sube `dist/`.
+{
+  // Tiene que coincidir con el nombre del Worker en el dashboard de Cloudflare.
+  "name": "poli-visualizer",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

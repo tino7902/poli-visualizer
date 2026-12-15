@@ -50,21 +50,20 @@ Un solo archivo de tests: `npx vitest run src/lib/progress.test.ts`. Un solo tes
 
 ## Deploy
 
-El sitio está en **Cloudflare Pages**: cada merge a `main` se publica en producción y cada PR recibe una URL de preview.
+El sitio corre en **Cloudflare Workers** como sitio estático (la config está en [`wrangler.jsonc`](wrangler.jsonc)). Cada merge a `main` se publica en producción y cada PR recibe una URL de preview.
 
 Configuración inicial (se hace una sola vez):
 
-1. Entrar a [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → pestaña **Pages** → **Connect to Git**.
-2. Autorizar GitHub y elegir el repo `poli-visualizer`.
-3. Build settings:
-   - Framework preset: **Vite** (o **None**)
+1. Entrar a [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create application** → **From Git repository** → **Continue with GitHub** → elegir `poli-visualizer`.
+2. Configuración:
+   - Project name: `poli-visualizer` (tiene que coincidir con `name` en `wrangler.jsonc`)
    - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Variable de entorno: `NODE_VERSION` = `22`
-4. **Save and Deploy**.
-5. En el proyecto → **Metrics** → activar **Web Analytics** (sin cookies).
+   - Deploy command: `npx wrangler deploy`
+   - Preview command: el que propone Cloudflare (`npx wrangler preview`)
+   - Enable preview builds: activado
+3. **Deploy**.
 
-Si Cloudflare asigna otra URL (por ejemplo, con sufijo), actualizar `SITE_URL` en `src/config.ts`: es la que va impresa en la imagen.
+La URL queda `https://poli-visualizer.<subdominio>.workers.dev`, donde el subdominio es el de la cuenta de Cloudflare (se cambia en **Workers & Pages** → **Subdomain**). Esa URL va impresa en la imagen, así que conviene que sea corta. Si cambia, actualizar `SITE_URL` en `src/config.ts`.
 
 ## Licencia
 
