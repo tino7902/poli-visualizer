@@ -100,14 +100,15 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
   ctx.fillStyle = vignette
   ctx.fillRect(0, 0, W, H)
 
-  // Encabezado.
-  ctx.font = `500 ${28 * k}px ${MONO}`
+  // Encabezado: carrera y facultad, en dos renglones.
+  const headerSize = 28 * k
+  const headerLineH = headerSize * 1.45
+  const HEADER = ['ING. INFORMÁTICA · FACULTAD POLITÉCNICA', 'UNIVERSIDAD NACIONAL DE ASUNCIÓN']
+  ctx.font = `500 ${headerSize}px ${MONO}`
   ctx.fillStyle = C.mute
   ctx.textAlign = 'left'
-  ctx.fillText('ING. INFORMÁTICA · FP-UNA', pad, pad + 28 * k)
-  ctx.textAlign = 'right'
-  ctx.fillText(plan.name.toUpperCase(), W - pad, pad + 28 * k)
-  ctx.textAlign = 'left'
+  HEADER.forEach((line, i) => ctx.fillText(line, pad, pad + headerSize + i * headerLineH))
+  const headerBottom = pad + headerSize + (HEADER.length - 1) * headerLineH
 
   // Pie: URL + invitación. Si no entran en un renglón, la invitación va arriba de la URL.
   const CTA = '¿y vos qué % sos?'
@@ -185,7 +186,7 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
   const lineH = phraseSize * 1.25
 
   const blockH = sosSize + pctSize * 0.86 + titleSize * 0.95 + 50 * k + lines.length * lineH
-  const top = pad + 60 * k
+  const top = headerBottom + 40 * k
   const bottom = gridY - 70 * k
   let y = top + Math.max(0, (bottom - top - blockH) / 2)
 
