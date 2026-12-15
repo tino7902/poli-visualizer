@@ -173,7 +173,7 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
     ctx.textAlign = 'left'
   }
 
-  // Bloque central: "sos / X% / ingeniero / frase", centrado en el espacio libre.
+  // Bloque central: "soy / X% / ingeniero / frase", centrado en el espacio libre.
   const pctText = `${stats.percent}%`
   ctx.font = `800 100px ${DISPLAY}`
   const pctSize = Math.min(story ? 420 : 330, (inner / ctx.measureText(pctText).width) * 100)
@@ -192,7 +192,7 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
   ctx.font = `800 ${sosSize}px ${DISPLAY}`
   ctx.fillStyle = C.paper
   y += sosSize
-  ctx.fillText('sos', pad, y)
+  ctx.fillText('soy', pad, y)
 
   y += pctSize * 0.86
   const glow = ctx.createRadialGradient(W / 2, y - pctSize * 0.35, 10, W / 2, y - pctSize * 0.35, inner * 0.6)

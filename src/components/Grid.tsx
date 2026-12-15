@@ -64,9 +64,13 @@ export default function Grid({
         })}
       </div>
 
-      <section aria-label="Requisitos de titulación" className="rounded-2xl border border-line bg-panel/70 p-4">
+      <section
+        aria-label="Requisitos adicionales para obtener el título"
+        className="rounded-2xl border border-line bg-panel/70 p-4"
+      >
         <h2 className="font-display font-bold">
-          Requisitos de titulación <span className="font-normal text-mute">· no cuentan para el %</span>
+          Requisitos adicionales para obtener el título{' '}
+          <span className="font-normal text-mute">· no cuentan para el %</span>
         </h2>
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
           {plan.graduation.map((g) => {

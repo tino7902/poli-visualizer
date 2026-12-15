@@ -1,4 +1,4 @@
-/** Palabra que se usa en "sos X% ___". */
+/** Palabra que se usa en "soy X% ___". */
 export const TITLES = ['ingeniero', 'ingeniera', 'ingenieré'] as const
 export type Title = (typeof TITLES)[number]
 

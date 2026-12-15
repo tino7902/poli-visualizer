@@ -150,13 +150,27 @@ describe('stats', () => {
     expect(st.percent).toBe(23)
     expect(st.credits).toBe(77)
     expect(st.totalCredits).toBe(337)
-    expect(st.level).toBe(2)
+    expect(st.semesterAverage).toBe(2)
     expect(st.graduationDone).toBe(1)
     expect(st.graduationTotal).toBe(3)
     expect(st.enabled).toBeGreaterThan(0)
   })
 
-  it('level es 0 si el primer semestre no está completo', () => {
-    expect(stats(plan2008, new Set(['1.1']), new Set()).level).toBe(0)
+  it('semesterAverage suma la fracción aprobada de cada semestre', () => {
+    // 1ro a 4to completos + 3 de las 6 de 5to = 4,5
+    let approved = new Set<string>()
+    for (const n of [1, 2, 3, 4]) approved = toggleSemester(plan2008, approved, n)
+    approved = new Set([...approved, '5.1', '5.2', '5.6'])
+    expect(stats(plan2008, approved, new Set()).semesterAverage).toBe(4.5)
+  })
+
+  it('semesterAverage cuenta materias sueltas de semestres incompletos', () => {
+    // 1 de 6 (1ro) + 1 de 5 (7mo) = 0,1666 + 0,2 ≈ 0,4
+    expect(stats(plan2008, new Set(['1.1', '7.5']), new Set()).semesterAverage).toBe(0.4)
+  })
+
+  it('semesterAverage es 0 sin materias y la cantidad de semestres con todas', () => {
+    expect(stats(plan2008, new Set(), new Set()).semesterAverage).toBe(0)
+    expect(stats(plan2008, new Set(plan2008.subjects.map((s) => s.id)), new Set()).semesterAverage).toBe(10)
   })
 })
