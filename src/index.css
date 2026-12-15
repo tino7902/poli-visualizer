@@ -38,24 +38,18 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Safari en iOS 26+ ignora la meta theme-color y tiñe la barra de estado y la de abajo con el
+   background-color del body: sin esto, quedan blancas en modo oscuro. */
 body {
   min-height: 100dvh;
   font-family: var(--font-sans);
+  background-color: var(--color-ink);
   background-image:
     linear-gradient(var(--color-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
   background-size: 32px 32px;
   background-position: -1px -1px;
   background-attachment: fixed;
-}
-
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0%, transparent 0%, var(--color-ink) 70%);
-  z-index: -1;
 }
 
 /* React Flow con los colores del tema */
