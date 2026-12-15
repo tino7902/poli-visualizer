@@ -104,6 +104,9 @@ const plan2009asi = buildPlan({
   name: 'Plan 2009 · Análisis de Sistemas',
   semesters: 8,
   warning: 'Reconstruida a partir de la tabla de equivalencias del plan 2026: no se encontró la malla 2009 original.',
+  // Proyecto I y II son el trabajo final y Matemática IV es cálculo (equivale a Cálculo de una Variable),
+  // aunque los nombres no lo digan.
+  topics: ['tesis', 'calculo'],
   graduation: [
     { id: 'pasantia', name: 'Pasantía supervisada', detail: '240 horas' },
     { id: 'extension', name: 'Extensión Universitaria', detail: '90 horas' },
@@ -164,6 +167,9 @@ const plan2009pc = buildPlan({
   name: 'Plan 2009 · Programación',
   semesters: 8,
   warning: 'Reconstruida a partir de la tabla de equivalencias del plan 2026: no se encontró la malla 2009 original.',
+  // Proyecto I y II son el trabajo final y Matemática IV es cálculo (equivale a Cálculo de una Variable),
+  // aunque los nombres no lo digan.
+  topics: ['tesis', 'calculo'],
   graduation: [
     { id: 'pasantia', name: 'Pasantía supervisada', detail: '240 horas' },
     { id: 'extension', name: 'Extensión Universitaria', detail: '90 horas' },

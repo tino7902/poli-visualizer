@@ -9,7 +9,7 @@ Sigla: **ICM**.
 
 Datos de la página: inicio 2012, 10 semestres, **48 materias** (obligatorias) + electivas.
 
-**Faltan**: prerrequisitos, créditos, cuántas electivas hay que cursar, materias anuales, requisitos de graduación.
+**Faltan**: prerrequisitos, créditos, cuántas electivas hay que cursar, materias anuales, requisitos de graduación (salvo el trabajo final: toda ingeniería de la FP lo tiene, según el usuario; en la página figura como requisito de titulación, sin detalle).
 
 ## Materias por semestre (tal como figuran en la web)
 

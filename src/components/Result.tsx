@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { hasPrereqs } from '../data/careers'
-import { pickPhrase, TITLES } from '../data/frases'
+import { contextFor, pickPhrase, TITLES } from '../data/frases'
 import type { Career, Plan } from '../data/types'
 import type { Palette, ThemeName } from '../theme'
 import ThemeToggle from './ThemeToggle'
@@ -41,7 +41,7 @@ export default function Result({ plan, career, approved, graduation, palette, th
   const st = useMemo(() => computeStats(plan, approved, graduation), [plan, approved, graduation])
   const shown = useCountUp(st.percent)
   const titles = TITLES[career.degree]
-  const ctx = useMemo(() => ({ career: career.id, degree: career.degree }), [career])
+  const ctx = useMemo(() => contextFor(career, plan), [career, plan])
   const [title, setTitle] = useState(titles[0])
   const [phrase, setPhrase] = useState(() => pickPhrase(st.percent, titles[0], ctx))
   const [format, setFormat] = useState<Format>('story')

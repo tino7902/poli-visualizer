@@ -55,7 +55,12 @@ export type Plan = {
   showCodes?: boolean
   /** Aviso corto si los datos son incompletos o dudosos. */
   warning?: string
+  /** Temas de las frases que no se deducen de los nombres de la malla (ver `topicsOf`). */
+  topics?: Topic[]
 }
+
+/** Temas de las frases que solo tienen sentido si el plan los tiene. */
+export type Topic = 'calculo' | 'tesis'
 
 /** Palabra del título: "soy X% ingeniero" o "soy X% licenciado". */
 export type Degree = 'ingeniero' | 'licenciado'
