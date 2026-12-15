@@ -109,9 +109,20 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
   ctx.fillText(plan.name.toUpperCase(), W - pad, pad + 28 * k)
   ctx.textAlign = 'left'
 
+  // Pie: URL + invitación. Si no entran en un renglón, la invitación va arriba de la URL.
+  const CTA = '¿y vos qué % sos?'
+  const urlFont = `600 ${30 * k}px ${MONO}`
+  const ctaFont = `800 ${32 * k}px ${DISPLAY}`
+  ctx.font = urlFont
+  const urlW = ctx.measureText(SITE_URL).width
+  ctx.font = ctaFont
+  const ctaW = ctx.measureText(CTA).width
+  const stacked = urlW + ctaW + 40 > inner
+  const ctaLine = 48 * k
+
   // Mini-malla anclada abajo.
   const footerY = H - pad
-  const statsY = footerY - (story ? 110 : 80)
+  const statsY = footerY - (story ? 110 : 80) - (stacked ? ctaLine : 0)
   const cols = plan.semesters
   const maxRows = Math.max(...Array.from({ length: cols }, (_, i) => subjectsOfSemester(plan, i + 1).length))
   const gap = story ? 10 : 8
@@ -149,14 +160,18 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
   ctx.fillText(parts.join(' · '), pad, statsY)
 
   // Pie.
-  ctx.font = `600 ${30 * k}px ${MONO}`
+  ctx.font = urlFont
   ctx.fillStyle = C.lime
   ctx.fillText(SITE_URL, pad, footerY)
-  ctx.textAlign = 'right'
-  ctx.font = `800 ${32 * k}px ${DISPLAY}`
+  ctx.font = ctaFont
   ctx.fillStyle = C.paper
-  ctx.fillText('¿y vos qué % sos?', W - pad, footerY)
-  ctx.textAlign = 'left'
+  if (stacked) {
+    ctx.fillText(CTA, pad, footerY - ctaLine)
+  } else {
+    ctx.textAlign = 'right'
+    ctx.fillText(CTA, W - pad, footerY)
+    ctx.textAlign = 'left'
+  }
 
   // Bloque central: "sos / X% / ingeniero / frase", centrado en el espacio libre.
   const pctText = `${stats.percent}%`
