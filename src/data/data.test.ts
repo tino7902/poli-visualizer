@@ -78,8 +78,15 @@ describe('Plan 2008', () => {
 describe('Plan 2026', () => {
   const plan = plans['2026']
 
-  it('tiene 53 materias (incluido el Anteproyecto)', () => {
-    expect(plan.subjects).toHaveLength(53)
+  it('tiene 54 materias (incluidos el Anteproyecto y el Trabajo de Grado)', () => {
+    expect(plan.subjects).toHaveLength(54)
+  })
+
+  it('el Trabajo de Grado es materia de 10mo, requiere el Anteproyecto y no figura como requisito extra', () => {
+    const tg = plan.subjects.find((s) => s.id === 'tg')
+    expect(tg?.semester).toBe(10)
+    expect(tg?.prereqs).toEqual(['antep'])
+    expect(plan.graduation.map((g) => g.id)).toEqual(['pasantia', 'extension'])
   })
 
   it('tiene 4 electivas y 2 optativas', () => {

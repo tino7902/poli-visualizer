@@ -166,17 +166,29 @@ const subjects: Subject[] = [
     ['ppar', { name: 'Programación Paralela', short: 'Prog. Paralela', group: 'ORI', note: SEE_PROJECT }],
     ['antep', { name: 'Anteproyecto de Trabajo de Grado', short: 'Anteproyecto TG', group: 'GRAD', note: SEE_PROJECT }],
   ]),
+  // En la malla el Trabajo de Grado figura como requisito de graduación; acá cuenta como materia (el proyecto de tesis).
+  ...semester(10, [
+    [
+      'tg',
+      {
+        name: 'Trabajo de Grado',
+        short: 'Trabajo de Grado (tesis)',
+        group: 'GRAD',
+        prereqs: ['antep'],
+        note: 'El proyecto de tesis. Requiere el Anteproyecto de Trabajo de Grado aprobado.',
+      },
+    ],
+  ]),
 ]
 
 export const plan2026: Plan = {
   id: '2026',
   name: 'Plan 2026',
-  semesters: 9,
+  semesters: 10,
   subjects,
   graduation: [
     { id: 'pasantia', name: 'Pasantía Profesional Supervisada', detail: '305 horas reloj' },
     { id: 'extension', name: 'Extensión universitaria', detail: '35 horas reloj' },
-    { id: 'tg', name: 'Trabajo de Grado', detail: 'Requiere el Anteproyecto aprobado' },
   ],
   groups: {
     MAT: 'Ciencias matemáticas y físicas',
@@ -185,6 +197,6 @@ export const plan2026: Plan = {
     COMP: 'Complementarias',
     ORI: 'Orientación propia de la carrera',
     ELE: 'Electivas y optativas',
-    GRAD: 'Requisitos de graduación',
+    GRAD: 'Trabajo de grado',
   },
 }

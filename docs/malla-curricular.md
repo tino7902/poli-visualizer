@@ -189,6 +189,7 @@ Total: 56 elementos = 46 asignaturas obligatorias + 2 optativas + 4 electivas + 
 - Extensión universitaria: **35 horas** reloj.
 - Pasantía Profesional Supervisada: **305 horas** reloj.
 - Anteproyecto de Trabajo de Grado (asignatura) + Trabajo de Grado (requisito de titulación).
+- En la página, el Trabajo de Grado (el proyecto de tesis) se cuenta como **materia de 10.º semestre**, con el Anteproyecto como prerrequisito.
 
 ---
 
