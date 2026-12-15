@@ -15,10 +15,10 @@ Banco de frases que salen en la imagen ("soy X% ingeniero" + frase).
   - `{abbr}`: "Ing." o "Lic.".
   - `{estudio}`: "ingeniería" o "la licenciatura".
 - Condiciones al final de la frase, entre backticks:
-  - `` `necesita: cálculo` ``: sale solo si el plan tiene esa materia. Temas: `cálculo`, `tesis` y `analítica` (este es nuevo).
-  - `` `aprobó: Algoritmos 3` ``: sale solo si la persona ya la aprobó. Es nuevo.
-  - `` `énfasis: Mecatrónica` ``: sale solo en ese énfasis. Es nuevo.
+  - `` `necesita: cálculo` ``: sale solo si el plan tiene esa materia. Temas: `cálculo` y `tesis`.
+  - **Todavía no funcionan** (marcar una frase que las use hace fallar la CI): `` `necesita: analítica` ``, `` `aprobó: Algoritmos 3` `` (sale solo si la persona ya la aprobó) y `` `énfasis: Mecatrónica` `` (sale solo en ese énfasis).
 - Se pueden escribir notas con `>`; la página las ignora.
+- La página lee este archivo directamente (`src/data/frases.ts`). Si algo está mal escrito, como una sigla que no existe o un rango roto, los tests fallan y dicen en qué línea.
 
 Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía · IMK Marketing · ISP Sistemas de Producción · IAE Aeronáutica · ICM Ciencias de los Materiales · LCIK Ciencias Informáticas · LEL Electricidad · LCA Ciencias Atmosféricas · LGH Gestión de la Hospitalidad · LCI Ciencias de la Información.
 
