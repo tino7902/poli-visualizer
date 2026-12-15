@@ -155,15 +155,21 @@ export type Stats = {
   credits: number
   totalCredits: number
   enabled: number
-  /** Último semestre completo de forma contigua desde el 1.º (0 si el 1.º no está completo). */
-  level: number
+  /**
+   * "Semestre promedio": suma de la fracción aprobada de cada semestre, con un decimal.
+   * Ej.: 1.º a 4.º completos + la mitad del 5.º = 4,5.
+   */
+  semesterAverage: number
   graduationDone: number
   graduationTotal: number
 }
 
 export function stats(plan: Plan, approved: Approved, graduation: ReadonlySet<string>): Stats {
-  let level = 0
-  while (level < plan.semesters && semesterStatus(plan, approved, level + 1) === 'full') level++
+  let fractions = 0
+  for (let n = 1; n <= plan.semesters; n++) {
+    const list = subjectsOfSemester(plan, n)
+    if (list.length) fractions += list.filter((s) => approved.has(s.id)).length / list.length
+  }
   return {
     approved: countApproved(plan, approved),
     total: plan.subjects.length,
@@ -171,7 +177,7 @@ export function stats(plan: Plan, approved: Approved, graduation: ReadonlySet<st
     credits: credits(plan, approved),
     totalCredits: totalCredits(plan),
     enabled: enabled(plan, approved).size,
-    level,
+    semesterAverage: Math.round(fractions * 10) / 10,
     graduationDone: plan.graduation.filter((g) => graduation.has(g.id)).length,
     graduationTotal: plan.graduation.length,
   }

@@ -4,7 +4,6 @@ import type { Plan } from '../data/types'
 import { stats as computeStats } from '../lib/progress'
 import { canvasToBlob, FORMAT_SIZE, renderImage, type Format } from '../lib/renderImage'
 import { canShareFiles, downloadBlob, shareImage } from '../lib/share'
-import { ORDINALS } from './theme'
 
 type Props = {
   plan: Plan
@@ -74,7 +73,7 @@ export default function Result({ plan, approved, graduation, onClose }: Props) {
   }, [onClose])
 
   const filename = `soy-${st.percent}-por-ciento-${title}-${format}.png`
-  const shareText = `sos ${st.percent}% ${title} 🎓`
+  const shareText = `soy ${st.percent}% ${title} 🎓`
 
   const onShare = async () => {
     if (!preview) return
@@ -104,7 +103,7 @@ export default function Result({ plan, approved, graduation, onClose }: Props) {
           </button>
 
           <div>
-            <p className="font-display text-4xl font-extrabold">sos</p>
+            <p className="font-display text-4xl font-extrabold">soy</p>
             <p className="font-display text-[clamp(6rem,30vw,12rem)] leading-[0.85] font-extrabold tracking-tight text-lime tabular-nums">
               {shown}%
             </p>
@@ -144,8 +143,8 @@ export default function Result({ plan, approved, graduation, onClose }: Props) {
           <Stat label="materias" value={`${st.approved}/${st.total}`} />
           {st.totalCredits > 0 && <Stat label="créditos" value={`${st.credits}/${st.totalCredits}`} />}
           <Stat label="habilitadas para cursar" value={String(st.enabled)} />
-          <Stat label="semestres completos" value={st.level === 0 ? '—' : `hasta ${ORDINALS[st.level]}`} />
-          <Stat label="titulación" value={`${st.graduationDone}/${st.graduationTotal}`} />
+          <Stat label="semestre promedio" value={st.semesterAverage.toLocaleString('es-PY')} />
+          <Stat label="requisitos extra cumplidos" value={`${st.graduationDone}/${st.graduationTotal}`} />
         </dl>
 
         <div className="space-y-4 [grid-area:image] lg:sticky lg:top-8 lg:row-span-2">
