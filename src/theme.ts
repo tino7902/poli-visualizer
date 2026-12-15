@@ -27,14 +27,15 @@ export type Palette = {
 }
 
 export const PALETTES: Record<ThemeName, Palette> = {
+  // Oscuro: casi negro con un toque de azul, detalles en un azul más claro que el de la facu.
   dark: {
-    ink: '#0b1530',
-    panel: '#12204a',
-    line: '#24365f',
-    mute: '#8ea2c9',
-    paper: '#eef3fb',
-    accent: '#6ec6f2',
-    accent2: '#6ec6f2',
+    ink: '#06080f',
+    panel: '#0e1320',
+    line: '#1a2133',
+    mute: '#8b93a7',
+    paper: '#eef1f7',
+    accent: '#5b8ce8',
+    accent2: '#3d6fd6',
     pre: '#ffc44d',
     post: '#ff7eb6',
   },

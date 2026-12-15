@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { pickPhrase, TITLES, type Title } from '../data/frases'
 import type { Plan } from '../data/types'
-import type { Palette } from '../theme'
+import type { Palette, ThemeName } from '../theme'
+import ThemeToggle from './ThemeToggle'
 import { stats as computeStats } from '../lib/progress'
 import { canvasToBlob, FORMAT_SIZE, renderImage, type Format } from '../lib/renderImage'
 import { canShareFiles, downloadBlob, shareImage } from '../lib/share'
@@ -11,6 +12,8 @@ type Props = {
   approved: ReadonlySet<string>
   graduation: ReadonlySet<string>
   palette: Palette
+  theme: ThemeName
+  onToggleTheme: () => void
   onClose: () => void
 }
 
@@ -32,7 +35,7 @@ function useCountUp(target: number, ms = 1200) {
   return reduced ? target : value
 }
 
-export default function Result({ plan, approved, graduation, palette, onClose }: Props) {
+export default function Result({ plan, approved, graduation, palette, theme, onToggleTheme, onClose }: Props) {
   const st = useMemo(() => computeStats(plan, approved, graduation), [plan, approved, graduation])
   const shown = useCountUp(st.percent)
   const [title, setTitle] = useState<Title>('ingeniero')
@@ -150,21 +153,25 @@ export default function Result({ plan, approved, graduation, palette, onClose }:
         </dl>
 
         <div className="space-y-4 [grid-area:image] lg:sticky lg:top-8 lg:row-span-2">
-          <div className="flex rounded-full border border-line p-1" role="radiogroup" aria-label="Formato">
-            {(['story', 'post'] as const).map((f) => (
-              <button
-                key={f}
-                type="button"
-                role="radio"
-                aria-checked={format === f}
-                onClick={() => setFormat(f)}
-                className={`flex-1 rounded-full px-4 py-2 text-sm font-bold transition ${
-                  format === f ? 'bg-paper text-ink' : 'text-mute hover:text-paper'
-                }`}
-              >
-                {f === 'story' ? 'Story 9:16' : 'Post 4:5'}
-              </button>
-            ))}
+          <div className="flex items-center gap-2">
+            <div className="flex flex-1 rounded-full border border-line p-1" role="radiogroup" aria-label="Formato">
+              {(['story', 'post'] as const).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  role="radio"
+                  aria-checked={format === f}
+                  onClick={() => setFormat(f)}
+                  className={`flex-1 rounded-full px-4 py-2 text-sm font-bold transition ${
+                    format === f ? 'bg-paper text-ink' : 'text-mute hover:text-paper'
+                  }`}
+                >
+                  {f === 'story' ? 'Story 9:16' : 'Post 4:5'}
+                </button>
+              ))}
+            </div>
+            {/* El modo también cambia la imagen: así se pueden comparar las dos versiones. */}
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           </div>
 
           <div

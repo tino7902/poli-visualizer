@@ -132,6 +132,8 @@ export default function App() {
           approved={p.approved}
           graduation={p.graduation}
           palette={t.palette}
+          theme={t.theme}
+          onToggleTheme={t.toggle}
           onClose={() => setShowResult(false)}
         />
       )}

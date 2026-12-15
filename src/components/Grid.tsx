@@ -126,7 +126,9 @@ function Chip({
         on ? 'border-accent bg-accent text-ink' : 'border-line bg-panel/90 hover:border-mute'
       } ${flash ? 'animate-flash' : ''}`}
     >
-      <span className="pr-3.5 text-[0.82rem] leading-tight font-semibold text-balance">{subject.short}</span>
+      <span className="pr-4 text-[0.82rem] leading-tight font-semibold text-balance [overflow-wrap:anywhere]">
+        {subject.short}
+      </span>
       <span className={`flex items-center gap-1.5 font-mono text-[0.65rem] ${on ? 'text-ink/70' : 'text-mute'}`}>
         {showCode && <span>{subject.id}</span>}
         {subject.annual && (
