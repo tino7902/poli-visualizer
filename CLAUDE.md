@@ -16,12 +16,13 @@ npm test                                    # todos los tests
 npx vitest run src/lib/progress.test.ts     # un archivo
 npx vitest run -t "nombre del test"         # un test
 npm run lint                                # oxlint
+npm run format                              # Prettier (src/); la CI corre format:check
 npm run build                               # tsc -b + vite build (lo mismo que corre la CI)
 ```
 
 ## Flujo de trabajo
 
-- `main` está protegida: todo cambio va en una rama (`feat/<tema>`, `fix/<tema>`, `docs/<tema>`…) con PR, y se mergea con squash cuando la CI (lint + test + build) pasa.
+- `main` está protegida: todo cambio va en una rama (`feat/<tema>`, `fix/<tema>`, `docs/<tema>`…) con PR, y se mergea con squash cuando la CI (lint + formato + test + build) pasa.
 - Commits y títulos de PR en Conventional Commits: `tipo(scope): descripción en español, en imperativo`. Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `style`, `chore`, `ci`. Scopes: `datos`, `grilla`, `grafo`, `resultado`, `imagen`, `deploy`.
 
 ## Arquitectura

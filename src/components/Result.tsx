@@ -91,7 +91,12 @@ export default function Result({ plan, approved, graduation, onClose }: Props) {
   const { w, h } = FORMAT_SIZE[format]
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Tu resultado" className="fixed inset-0 z-50 overflow-y-auto bg-ink/95 backdrop-blur-md">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Tu resultado"
+      className="fixed inset-0 z-50 overflow-y-auto bg-ink/95 backdrop-blur-md"
+    >
       <div className="mx-auto grid max-w-5xl gap-8 px-5 pt-6 pb-16 [grid-template-areas:'hero'_'image'_'stats'] lg:grid-cols-[1fr_minmax(0,380px)] lg:items-start lg:pt-14 lg:[grid-template-areas:'hero_image'_'stats_image']">
         <div className="space-y-6 [grid-area:hero]">
           <button type="button" onClick={onClose} className="font-mono text-xs text-mute hover:text-paper">
@@ -139,10 +144,7 @@ export default function Result({ plan, approved, graduation, onClose }: Props) {
           <Stat label="materias" value={`${st.approved}/${st.total}`} />
           {st.totalCredits > 0 && <Stat label="créditos" value={`${st.credits}/${st.totalCredits}`} />}
           <Stat label="habilitadas para cursar" value={String(st.enabled)} />
-          <Stat
-            label="semestres completos"
-            value={st.level === 0 ? '—' : `hasta ${ORDINALS[st.level]}`}
-          />
+          <Stat label="semestres completos" value={st.level === 0 ? '—' : `hasta ${ORDINALS[st.level]}`} />
           <Stat label="titulación" value={`${st.graduationDone}/${st.graduationTotal}`} />
         </dl>
 

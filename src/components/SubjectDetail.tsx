@@ -57,7 +57,9 @@ export default function SubjectDetail({ plan, id, approved, onToggle, onSelect }
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2 text-xs">
-        <span className={`rounded-full px-2 py-0.5 ${on ? 'bg-lime text-ink' : can ? 'border border-dashed border-lime text-lime' : 'bg-white/5 text-mute'}`}>
+        <span
+          className={`rounded-full px-2 py-0.5 ${on ? 'bg-lime text-ink' : can ? 'border border-dashed border-lime text-lime' : 'bg-white/5 text-mute'}`}
+        >
           {status}
         </span>
         {s.annual && (
@@ -125,7 +127,11 @@ function Item({
   const s = subjectById(plan, id)
   return (
     <li>
-      <button type="button" onClick={() => onSelect(id)} className="flex w-full items-center gap-2 rounded px-1 text-left hover:bg-white/5">
+      <button
+        type="button"
+        onClick={() => onSelect(id)}
+        className="flex w-full items-center gap-2 rounded px-1 text-left hover:bg-white/5"
+      >
         <Mark ok={ok} />
         <span className="flex-1">{s?.name ?? id}</span>
         {uncertain && <span className="font-mono text-[10px] text-mute">dudoso</span>}
@@ -136,7 +142,10 @@ function Item({
 
 function Mark({ ok }: { ok: boolean }) {
   return (
-    <span className={`w-3 shrink-0 text-center font-bold ${ok ? 'text-lime' : 'text-mute'}`} aria-label={ok ? 'aprobada' : 'pendiente'}>
+    <span
+      className={`w-3 shrink-0 text-center font-bold ${ok ? 'text-lime' : 'text-mute'}`}
+      aria-label={ok ? 'aprobada' : 'pendiente'}
+    >
       {ok ? '✔' : '✘'}
     </span>
   )
