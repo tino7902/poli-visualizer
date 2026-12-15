@@ -27,7 +27,7 @@ const subjects: Subject[] = [
   // 1er semestre
   s('1.1', 'DCB', { name: 'Fundamentos de Matemática', short: 'Fund. de Matemática' }),
   s('1.2', 'DCB', { name: 'Matemática Discreta', short: 'Mate Discreta' }),
-  s('1.3', 'DEI', { name: 'Algoritmos y Estructuras de Datos I', short: 'AED I', credits: 9 }),
+  s('1.3', 'DEI', { name: 'Algoritmos y Estructuras de Datos I', short: 'Algoritmos I', credits: 9 }),
   s('1.4', 'DEI', {
     name: 'Organización y Arquitectura de Computadoras I',
     short: 'Org. y Arqui I',
@@ -39,7 +39,7 @@ const subjects: Subject[] = [
   s('2.1', 'DCB', { name: 'Cálculo I', short: 'Cálculo I', prereqs: ['1.1'] }),
   s('2.2', 'DCB', { name: 'Álgebra Lineal', short: 'Álgebra Lineal', prereqs: ['1.1', '1.2'] }),
   s('2.3', 'DEI', { name: 'Lenguajes de Programación I', short: 'LP I', prereqs: ['1.2', '1.3'] }),
-  s('2.4', 'DEI', { name: 'Algoritmos y Estructuras de Datos II', short: 'AED II', prereqs: ['1.3'] }),
+  s('2.4', 'DEI', { name: 'Algoritmos y Estructuras de Datos II', short: 'Algoritmos II', prereqs: ['1.3'] }),
   s('2.5', 'DEI', {
     name: 'Organización y Arquitectura de Computadoras II',
     short: 'Org. y Arqui II',
@@ -50,7 +50,7 @@ const subjects: Subject[] = [
   s('3.1', 'DCB', { name: 'Cálculo II', short: 'Cálculo II', prereqs: ['2.1'] }),
   s('3.2', 'DCB', { name: 'Física I', short: 'Física I', prereqs: ['1.1'] }),
   s('3.3', 'DEI', { name: 'Lenguajes de Programación II', short: 'LP II', prereqs: ['2.3', '2.4'] }),
-  s('3.4', 'DEI', { name: 'Algoritmos y Estructuras de Datos III', short: 'AED III', prereqs: ['2.3', '2.4'] }),
+  s('3.4', 'DEI', { name: 'Algoritmos y Estructuras de Datos III', short: 'Algoritmos III', prereqs: ['2.3', '2.4'] }),
   s('3.5', 'DCB', { name: 'Lógica para Ciencias de la Computación', short: 'Lógica', prereqs: ['1.2', '2.4'] }),
   s('3.6', 'DG', { name: 'Contabilidad', short: 'Contabilidad' }),
   // 4to semestre

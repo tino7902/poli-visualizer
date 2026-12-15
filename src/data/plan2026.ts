@@ -23,7 +23,7 @@ const subjects: Subject[] = [
   ...semester(1, [
     ['geo', { name: 'Geometría Analítica y Vectores', short: 'Geometría Analítica', group: 'MAT' }],
     ['lmd', { name: 'Lógica y Matemática Discreta', short: 'Lógica y Mate Discreta', group: 'MAT' }],
-    ['aed1', { name: 'Algoritmos y Estructura de Datos 1', short: 'AED 1', group: 'CC' }],
+    ['aed1', { name: 'Algoritmos y Estructura de Datos 1', short: 'Algoritmos 1', group: 'CC' }],
     ['lp1', { name: 'Lenguajes de Programación 1', short: 'LP 1', group: 'CC' }],
     ['oac', { name: 'Organización y Arquitectura de Computadoras', short: 'Org. y Arqui', group: 'CC' }],
     ['coe', { name: 'Comunicación Oral y Escrita', short: 'Comunicación Oral', group: 'COMP' }],
@@ -31,7 +31,10 @@ const subjects: Subject[] = [
   ...semester(2, [
     ['alg', { name: 'Álgebra Lineal', short: 'Álgebra Lineal', group: 'MAT' }],
     ['c1v', { name: 'Cálculo de una Variable', short: 'Cálculo 1 Variable', group: 'MAT' }],
-    ['aed2', { name: 'Algoritmos y Estructura de Datos 2', short: 'AED 2', group: 'CC', prereqs: ['aed1', 'lp1'] }],
+    [
+      'aed2',
+      { name: 'Algoritmos y Estructura de Datos 2', short: 'Algoritmos 2', group: 'CC', prereqs: ['aed1', 'lp1'] },
+    ],
     ['lp2', { name: 'Lenguajes de Programación 2', short: 'LP 2', group: 'CC', prereqs: ['aed1', 'lp1'] }],
     ['ingles', { name: 'Inglés Profesional', short: 'Inglés Profesional', group: 'COMP' }],
     ['opt1', { name: 'Optativa 1', short: 'Optativa 1', group: 'ELE', kind: 'optativa' }],
@@ -42,7 +45,10 @@ const subjects: Subject[] = [
       { name: 'Cálculo de Varias Variables', short: 'Cálculo Varias Var.', group: 'MAT', prereqs: ['geo', 'c1v'] },
     ],
     ['mec', { name: 'Fundamentos de Mecánica', short: 'Fund. de Mecánica', group: 'MAT' }],
-    ['aed3', { name: 'Algoritmos y Estructura de Datos 3', short: 'AED 3', group: 'CC', prereqs: ['lmd', 'aed2'] }],
+    [
+      'aed3',
+      { name: 'Algoritmos y Estructura de Datos 3', short: 'Algoritmos 3', group: 'CC', prereqs: ['lmd', 'aed2'] },
+    ],
     ['lp3', { name: 'Lenguajes de Programación 3', short: 'LP 3', group: 'CC', prereqs: ['aed2', 'lp2'] }],
     ['so', { name: 'Sistemas Operativos', short: 'Sistemas Operativos', group: 'TA', prereqs: ['lp2', 'oac'] }],
     ['opt2', { name: 'Optativa 2', short: 'Optativa 2', group: 'ELE', kind: 'optativa' }],
