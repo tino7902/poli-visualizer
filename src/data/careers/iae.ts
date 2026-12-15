@@ -11,7 +11,8 @@ const plan = buildPlan({
   semesters: 10,
   warning:
     'Solo tenemos la lista de materias de la web de la FP: sin prerrequisitos ni créditos, así que no hay grafo ni marcado automático.',
-  graduation: [],
+  // La web no lo detalla, pero toda ingeniería de la FP cierra con un trabajo final.
+  graduation: [{ id: 'tfg', name: 'Trabajo Final de Grado', detail: 'Proyecto final o tesis' }],
   rows: [
     [1, 'Aeronáutica General'],
     [1, 'Álgebra'],

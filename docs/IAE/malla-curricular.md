@@ -9,7 +9,7 @@ Sigla: **IAE**.
 
 Datos de la página: plan 2012 (Res. 12/09/06-00; CSU 0300-00-2012), 10 semestres, **62 materias**.
 
-**Faltan**: prerrequisitos, créditos, materias anuales, requisitos de graduación. Sin prerrequisitos no se puede armar el grafo ni el auto-marcado.
+**Faltan**: prerrequisitos, créditos, materias anuales, requisitos de graduación (salvo el trabajo final: toda ingeniería de la FP lo tiene, según el usuario; en la página figura como requisito de titulación, sin detalle). Sin prerrequisitos no se puede armar el grafo ni el auto-marcado.
 
 ## Materias por semestre (tal como figuran en la web)
 

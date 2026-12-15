@@ -6,7 +6,8 @@ A nadie le tiene que salir una frase que no tenga que ver con su carrera: que a 
 
 Hoy las frases se filtran con listas de siglas a mano (`only`/`not`), y ya están mal:
 - "sobreviví a cálculo" excluye a LCIK entera, pero LCIK 2026 tiene cálculo (2009 no).
-- Las dos frases de tesis salen para todos, pero LGH, LCI, IAE, ICM, LEL y LCIK 2009 no tienen tesis ni trabajo final en los datos.
+- Las dos frases de tesis salen para todos, pero LGH, LCI, LEL y LCIK 2009 no tienen tesis ni trabajo final en los datos.
+- IAE e ICM tampoco lo tenían, pero toda ingeniería de la FP tiene proyecto final o tesis (lo confirmó el usuario): se les agrega "Trabajo Final de Grado" como requisito de titulación, que no cuenta para el %.
 
 ## Objetivos
 
