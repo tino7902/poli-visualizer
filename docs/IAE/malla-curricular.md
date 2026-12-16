@@ -8,7 +8,7 @@ Sigla: **IAE**.
 - `malla-curricular-2012.jpeg`: malla gráfica del **plan vigente (2012)**, en blanco y negro, con flechas de correlatividad (la que usa Cálculo I…VI). La consiguió el usuario el 2026-12-16.
 - `malla-curricular-nueva.jpeg`: malla del **plan nuevo** (sección "10. Malla curricular" de un proyecto académico, con sello de la UNA), 11 semestres. Según el usuario, **todavía no se implementó**. No sabemos el año del plan ni tenemos el resto del proyecto académico (créditos, prerrequisitos en tabla).
 
-**Faltan**: créditos, materias anuales y requisitos de graduación (salvo el trabajo final: toda ingeniería de la FP lo tiene, según el usuario).
+**Faltan**: créditos, materias anuales y el detalle de los requisitos de graduación (revisado el 2026-12-16: la página tiene los títulos "Actividades de Extensión" y "Pasantías" vacíos). En la app: trabajo final (toda ingeniería de la FP lo tiene, según el usuario) y extensión. La extensión universitaria (3 actividades, según el reglamento de extensión) es igual en todas las carreras de la FP, aunque la página no la detalle.
 
 ## Plan 2012 (vigente)
 

@@ -23,3 +23,8 @@ Datos de la página: 8 semestres (4 años), **40 materias** (incluye Optativas I
 | 8 | Química de la Atmósfera; Meteorología Tropical; Optativa V; Optativa VI; Trabajo de Grado |
 
 Temas de las optativas según los nombres de los PDF (no el texto de la página): I Agrometeorología, II Hidrometeorología, III Mesometeorología, IV Meteorología Sinóptica II, V Satélites Meteorológicos, VI Hidrometeorología II.
+
+## Requisitos de egreso
+
+- Extensión universitaria: 3 actividades. La extensión universitaria (3 actividades, según el reglamento de extensión) es igual en todas las carreras de la FP, aunque la página no la detalle.
+- La web dice "…y un trabajo final"; en la app es la materia Trabajo de Grado de 8.º.

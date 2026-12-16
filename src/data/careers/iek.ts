@@ -295,9 +295,10 @@ const plans2026: Plan[] = TRACKS_26.map(([code, track, rows]) =>
     name: `Plan 2026 · ${track}`,
     semesters: 10,
     warning: WARNING_2026,
+    // Horas de la resolución de equivalencias (la web todavía muestra las del plan 2009).
     graduation: [
-      { id: 'pasantia', name: 'Pasantía Profesional Supervisada', detail: 'Requisitos en el proyecto académico' },
-      { id: 'extension', name: 'Extensión Universitaria', detail: 'Según el reglamento de la UNA' },
+      { id: 'pasantia', name: 'Pasantía Profesional Supervisada', detail: '305 horas' },
+      { id: 'extension', name: 'Extensión Universitaria', detail: '35 horas' },
     ],
     rows: merge(common26, rows),
   }),
@@ -471,7 +472,10 @@ const plans2009: Plan[] = TRACKS_09.map(([code, track, rows]) =>
     name: `Plan 2009 · ${track}`,
     semesters: 10,
     warning: WARNING_2009,
-    graduation: [],
+    graduation: [
+      { id: 'pasantia', name: 'Pasantía Profesional Supervisada', detail: '240 horas' },
+      { id: 'extension', name: 'Extensión Universitaria', detail: '3 actividades · 90 horas' },
+    ],
     rows: merge(common09, rows),
   }),
 )

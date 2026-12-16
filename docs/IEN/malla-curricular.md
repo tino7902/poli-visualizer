@@ -9,7 +9,7 @@ Sigla: **IEN**.
 
 Datos de la página: 10 semestres, **61 materias**.
 
-**Faltan**: prerrequisitos, créditos, materias anuales, requisitos de graduación.
+**Faltan**: prerrequisitos, créditos, materias anuales, detalle de los requisitos de graduación (la página no los lista). En la app: extensión (3 actividades). La extensión universitaria (3 actividades, según el reglamento de extensión) es igual en todas las carreras de la FP, aunque la página no la detalle. El Trabajo Final de Grado ya es materia de 10.º.
 
 ## Materias por semestre (tal como figuran en la web)
 

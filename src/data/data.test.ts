@@ -52,6 +52,10 @@ describe.each(Object.values(plans))('$name', (plan) => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 
+  it('pide la extensión universitaria (es igual en todas las carreras)', () => {
+    expect(plan.graduation.map((g) => g.id)).toContain('extension')
+  })
+
   it('no repite un prerrequisito como confirmado y dudoso a la vez', () => {
     for (const s of plan.subjects) {
       const dup = (s.uncertainPrereqs ?? []).filter((p) => s.prereqs.includes(p))

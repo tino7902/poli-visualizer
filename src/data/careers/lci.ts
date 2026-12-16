@@ -11,7 +11,12 @@ const plan = buildPlan({
   semesters: 9,
   warning:
     'Solo tenemos la lista de materias de la web de la FP: sin prerrequisitos ni créditos, así que no hay grafo ni marcado automático. Las optativas y electivas no están: no se sabe cuántas hay que cursar.',
-  graduation: [{ id: 'extension', name: 'Extensión Universitaria', detail: '3 actividades' }],
+  graduation: [
+    { id: 'pasantia', name: 'Prácticas Profesionales Supervisadas', detail: '120 horas · 20 créditos' },
+    { id: 'extension', name: 'Extensión Universitaria', detail: '3 actividades' },
+    // La web no lo lista entre los requisitos, pero publica las presentaciones de los TFG de LCI.
+    { id: 'tfg', name: 'Trabajo Final de Grado', detail: 'La web no detalla el reglamento' },
+  ],
   rows: [
     [1, 'Ciencias de la Información'],
     [1, 'Comunicación'],

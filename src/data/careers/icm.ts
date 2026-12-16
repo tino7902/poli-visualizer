@@ -12,7 +12,12 @@ const plan = buildPlan({
   warning:
     'Solo tenemos la lista de materias de la web de la FP: sin prerrequisitos ni créditos, así que no hay grafo ni marcado automático. Tampoco se sabe cuántas electivas hay que cursar, así que no están.',
   // La web no lo detalla, pero toda ingeniería de la FP cierra con un trabajo final.
-  graduation: [{ id: 'tfg', name: 'Trabajo Final de Grado', detail: 'Proyecto final o tesis' }],
+  graduation: [
+    { id: 'tfg', name: 'Trabajo Final de Grado', detail: 'Proyecto final o tesis' },
+    // La web: «…incluyendo el de trabajo de grado, actividades de extensión y pasantía».
+    { id: 'pasantia', name: 'Pasantía', detail: 'La web no detalla las horas' },
+    { id: 'extension', name: 'Extensión Universitaria', detail: '3 actividades' },
+  ],
   rows: [
     [1, 'Cálculo I'],
     [1, 'Geometría Analítica'],

@@ -18,7 +18,11 @@ const plan = buildPlan({
   warning:
     'Los prerrequisitos salen de las flechas de la malla gráfica (no hay proyecto académico publicado) y no tenemos los créditos.',
   // La web no lo detalla, pero toda ingeniería de la FP cierra con un trabajo final.
-  graduation: [{ id: 'tfg', name: 'Trabajo Final de Grado', detail: 'Proyecto final o tesis' }],
+  graduation: [
+    { id: 'tfg', name: 'Trabajo Final de Grado', detail: 'Proyecto final o tesis' },
+    // Igual en todas las carreras de la FP (reglamento de extensión).
+    { id: 'extension', name: 'Extensión Universitaria', detail: '3 actividades' },
+  ],
   rows: [
     [1, 'Aeronáutica General'],
     [1, 'Álgebra'],
