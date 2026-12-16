@@ -20,14 +20,14 @@ export default function Collaborate({ className = '' }: { className?: string }) 
           si tenés alguna sugerencia.
         </p>
       </section>
-      <section aria-label="Reglamento nuevo">
-        <h2 className="font-display font-bold text-paper">¿Y el reglamento nuevo?</h2>
+      <section aria-label="Más de nosotros">
+        <h2 className="font-display font-bold text-paper">Más de nosotros</h2>
         <p className="mt-1">
-          También hicimos una página sobre el reglamento nuevo de la FP-UNA.{' '}
+          Mirá nuestro otro proyecto:{' '}
           <a href={REGLAMENTO_URL} target="_blank" rel="noreferrer" className={link}>
-            Probá la calculadora
+            el reglamento nuevo de la FP-UNA
           </a>
-          .
+          , con una calculadora.
         </p>
       </section>
     </div>
