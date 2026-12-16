@@ -27,7 +27,7 @@ export default function Collaborate({ className = '' }: { className?: string }) 
           <a href={REGLAMENTO_URL} target="_blank" rel="noreferrer" className={link}>
             el reglamento nuevo de la FP-UNA
           </a>
-          , con una calculadora.
+          , con una calculadora de notas.
         </p>
       </section>
     </div>
