@@ -11,7 +11,8 @@ const plan = buildPlan({
   semesters: 8,
   warning:
     'Solo tenemos la lista de materias de la web de la FP: sin prerrequisitos ni créditos, así que no hay grafo ni marcado automático.',
-  graduation: [],
+  // Igual en todas las carreras de la FP (reglamento de extensión). El trabajo final, si lo hay, es materia.
+  graduation: [{ id: 'extension', name: 'Extensión Universitaria', detail: '3 actividades' }],
   rows: [
     [1, 'Álgebra'],
     [1, 'Cálculo I'],

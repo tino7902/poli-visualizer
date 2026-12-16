@@ -11,6 +11,8 @@ Datos de la página: inicio 2012, 10 semestres, **48 materias** (obligatorias) +
 
 **Faltan**: prerrequisitos, créditos, cuántas electivas hay que cursar, materias anuales, requisitos de graduación (salvo el trabajo final: toda ingeniería de la FP lo tiene, según el usuario; en la página figura como requisito de titulación, sin detalle).
 
+Requisitos de egreso (web, revisada el 2026-12-16): «Al aprobar todas las materias obligatorias y electivas correspondientes al plan curricular incluyendo el de trabajo de grado, actividades de extensión y pasantía, el graduado recibirá el título…». No da horas. En la app: trabajo final, pasantía y extensión (3 actividades, igual en toda la FP).
+
 ## Materias por semestre (tal como figuran en la web)
 
 | Sem | Asignaturas |

@@ -21,3 +21,8 @@ Datos de la página: plan 2008, 8 semestres (4 años), **44 materias**. Acredita
 | 6 | Electrónica Digital; Medición de la Energía Eléctrica; Protección y Control de Motores Eléctricos; Laboratorio de Conversión de Energía Eléctrica; Instalaciones Eléctricas III |
 | 7 | Distribución de Energía Eléctrica; Electricidad Industrial; Fuentes Alternativas de Energía; Introducción al Control Automático Industrial; Sistemas Neumáticos e Hidráulicos; Introducción a la Automatización Industrial |
 | 8 | Mantenimiento Industrial; Electricidad de Potencia; Normalización y Calidad Industrial; Administración y Recursos Humanos; Electrónica Industrial; Laboratorio de Automatización Industrial |
+
+## Requisitos de egreso
+
+- Extensión universitaria: 3 actividades. La extensión universitaria (3 actividades, según el reglamento de extensión) es igual en todas las carreras de la FP, aunque la página no la detalle.
+- La página no dice nada de requisitos de egreso (revisada el 2026-12-16).

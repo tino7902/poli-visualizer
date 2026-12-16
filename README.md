@@ -51,7 +51,7 @@ Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el g
 | | 2009 | — | ✅ | ✅ | ❌ | Proyecto académico 2026 (tabla comparativa) |
 | LCIK · Lic. en Ciencias Informáticas | 2026 | — | ✅ | ✅ | ✅ | Proyecto académico oficial |
 | | 2009 | Análisis de Sistemas, Programación | ⚠️ reconstruida | ✅ | ❌ | Proyecto académico 2026 (tabla comparativa) |
-| IAE · Ing. Aeronáutica | 2012 | — | ✅ | ❌ | ❌ | Lista de materias de la web de la FP |
+| IAE · Ing. Aeronáutica | 2012 | — | ✅ | ⚠️ leídos de las flechas del diagrama | ❌ | Web de la FP + malla gráfica |
 | ICM · Ing. en Ciencias de los Materiales | vigente | — | ⚠️ sin electivas | ❌ | ❌ | Lista de materias de la web de la FP |
 | IEN · Ing. en Energía | vigente | — | ✅ | ❌ | ❌ | Lista de materias de la web de la FP |
 | LEL · Lic. en Electricidad | 2008 | — | ✅ | ❌ | ❌ | Lista de materias de la web de la FP |
@@ -63,8 +63,9 @@ Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el g
 
 Si tenés alguno (PDF, foto, captura del SIA), abrí un issue con la plantilla **"Aportar un documento"** o mandalo por mail a santinogianninoto@fpuna.edu.py.
 
-- **Malla curricular con correlatividades** (o el plan de estudios / proyecto académico) de las carreras que solo tienen la lista de materias: **IAE, ICM, IEN, LEL, LCA, LGH y LCI**. Si alguna tiene plan 2026, también ese.
+- **Malla curricular con correlatividades** (o el plan de estudios / proyecto académico) de las carreras que solo tienen la lista de materias: **ICM, IEN, LEL, LCA, LGH y LCI**. Si alguna tiene plan 2026, también ese.
 - **IEK**: el **proyecto académico 2026** (en las otras carreras se llama `<SIGLA>_CSU.pdf`), para tener los prerrequisitos oficiales y los créditos. Y la **malla oficial del plan 2009**.
+- **IAE**: el **proyecto académico** (vigente y del plan nuevo), para tener prerrequisitos oficiales y créditos, y saber desde cuándo rige el plan nuevo.
 - **ICM**: cuántas electivas hay que cursar y en qué semestres.
 - **LCI**: cuántas optativas y electivas hay que cursar (la web dice 53 materias pero lista 56).
 - **LCIK**: la malla original del **plan 2009**.
