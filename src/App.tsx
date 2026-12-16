@@ -94,8 +94,8 @@ export default function App() {
           <>
             <p className="mb-5 max-w-2xl text-sm text-mute">
               {graph
-                ? 'Tocá las materias que aprobaste. Al marcar una se marcan solos sus prerrequisitos, y tocando el título de un semestre lo marcás entero.'
-                : 'Tocá las materias que aprobaste. Tocando el título de un semestre lo marcás entero.'}
+                ? 'Tocá las materias que aprobaste. Al marcar una se marcan solos sus prerrequisitos, y con la casilla de cada semestre lo marcás entero.'
+                : 'Tocá las materias que aprobaste. Con la casilla de cada semestre lo marcás entero.'}
             </p>
             <Grid
               plan={plan}
