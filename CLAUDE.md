@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Página web para visualizar el progreso en las carreras de la FP-UNA (Paraguay) como porcentaje, y para descargar una imagen compartible en Instagram (story/post) del estilo "sos X% ingeniero!" con una frase performativa.
 
-Sitio 100 % estático: Vite + React + TypeScript + Tailwind v4, tests con Vitest, grafo con `@xyflow/react`. Hosting en Cloudflare Workers como sitio estático (`wrangler.jsonc` sirve `dist/`; deploy automático desde `main`, preview por PR). La URL pública está en `src/config.ts` (`SITE_URL`) y va impresa en la imagen.
+Sitio 100 % estático: Vite + React + TypeScript + Tailwind v4, tests con Vitest, grafo con `@xyflow/react`. Hosting en Cloudflare Workers como sitio estático (`wrangler.jsonc` sirve `dist/`; deploy automático desde `main`, preview por PR). La URL pública está en `src/config.ts` (`SITE_URL`) y va impresa en la imagen. Ahí también están el repo, el enlace a la tabla de estado del README, el correo de contacto (`CONTACT_EMAIL`, el institucional) y el enlace a nuestra otra página, la del reglamento (`REGLAMENTO_URL`); se usan en el pie (`Collaborate.tsx`).
 
 ## Comandos
 
@@ -17,12 +17,14 @@ npx vitest run src/lib/progress.test.ts     # un archivo
 npx vitest run -t "nombre del test"         # un test
 npm run lint                                # oxlint
 npm run format                              # Prettier (src/); la CI corre format:check
+npm run format:check                        # lo que chequea la CI
 npm run build                               # tsc -b + vite build (lo mismo que corre la CI)
 ```
 
 ## Flujo de trabajo
 
 - `main` está protegida: todo cambio va en una rama (`feat/<tema>`, `fix/<tema>`, `docs/<tema>`…) con PR, y se mergea con squash cuando la CI (lint + formato + test + build) pasa.
+- El PR sigue `.github/pull_request_template.md` (Qué cambia / Cómo se probó / Checklist); si toca la UI, probarlo también a ≈390 px de ancho.
 - Commits y títulos de PR en Conventional Commits: `tipo(scope): descripción en español, en imperativo`. Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `style`, `chore`, `ci`. Scopes: `datos`, `grilla`, `grafo`, `plan`, `resultado`, `imagen`, `deploy`.
 
 ## Arquitectura
@@ -34,7 +36,8 @@ npm run build                               # tsc -b + vite build (lo mismo que 
 - `src/lib/planner.ts`: arma qué cursar cada período para terminar las materias lo antes posible (vista "Plan"). Respeta prerrequisitos (aprobados antes, nunca en paralelo), anuales, `minCredits` y el tope `plan.planner.maxPerTerm` (reglamento 2026, Art. 5 inc. b: 6 en planes desde 2025, 8 en los anteriores). Voraz por camino crítico + cota inferior + búsqueda con poda. Solo aparece en planes con `plan.planner` y sin prerrequisitos dudosos (`canPlan`); hoy solo IIN, porque de las otras carreras no se sabe cuáles son anuales. Para sumar una carrera: marcar sus anuales y agregar `planner`. Las opciones de electivas/optativas por período van en `planner.options`.
 - `src/lib/renderImage.ts`: dibuja la imagen de IG con Canvas 2D (story 1080×1920, post 1080×1350). En la story no puede ir nada importante en los 250 px de arriba y de abajo (`STORY_SAFE_Y`): ahí van la foto, el usuario y la barra de respuesta de IG. Si el bloque central no entra, se achica solo. `share.ts` usa Web Share con archivos y, si no está disponible, descarga.
 - `src/theme.ts`: paletas con los colores de la FP: claro (blanco y azul `#24478c`) y oscuro (casi negro `#06080f` con azul claro `#5b8ce8`; el usuario rechazó un fondo azul marino). Es la única fuente de colores: `applyTheme` los vuelca como variables CSS que Tailwind lee (`@theme inline` en `index.css`: `ink`, `panel`, `line`, `mute`, `paper`, `accent`, `pre`, `post`), y el grafo y la imagen reciben la `Palette` directamente. No usar colores hex sueltos en componentes.
-- `src/components/`: UI. La grilla y el grafo comparten el mismo estado de materias aprobadas, que se persiste en `localStorage` (`src/lib/storage.ts`).
+- `src/components/`: UI (`PlanPicker` elige carrera y plan; `Grid`, `GraphView` y `PlanView` son las tres vistas; `SubjectDetail`, `Result`, `BottomBar`, `Collaborate` el pie). La grilla y el grafo comparten el mismo estado (plan elegido, aprobadas y requisitos extra por plan), que maneja `src/useProgress.ts` y se persiste en `localStorage` (`src/lib/storage.ts`). En la grilla, la casilla de cada semestre lo marca o desmarca entero (`toggleSemester`, con estado `none`/`partial`/`full`).
+- `src/components/theme.ts`: `GROUP_COLORS` (color de cada departamento o área, parecido a las mallas originales) y los ordinales de semestre. Es la única excepción a "nada de hex sueltos".
 - Terminología en código y UI: **prerrequisitos** = lo que una materia necesita; **correlativas** = lo que esa materia habilita.
 - Voz: en la web, la página le habla al usuario ("**sos** X% ingeniero"); en la imagen y el texto al compartir habla el usuario ("**soy** X% ingeniero"). En las licenciaturas (`degree: 'licenciado'`) es "licenciado/a/e" y las frases usan `{abbr}` ("Lic.") y `{estudio}` ("la licenciatura"); las frases muy de una carrera se filtran con `only`/`not`, y las condiciones van en el `.md`: `necesita:` (tema que el plan tiene, deducido de la malla con `topicsOf`), `aprobó:` (materia aprobada, comparada por nombre con `subjectKey`) y `énfasis:`.
 - % = materias aprobadas / total (`floor`). Los requisitos extra (`plan.graduation`: pasantía, extensión, a veces el trabajo final) van aparte y no cuentan. En los planes 2026 el Trabajo de Grado es una materia del último semestre (decisión del usuario para Informática, aplicada a todas).
@@ -42,7 +45,8 @@ npm run build                               # tsc -b + vite build (lo mismo que 
 ## Datos de la malla
 
 - Hay una carpeta por carrera en `docs/<SIGLA>/` (IIN, IEK, IEL, IMK, ISP, LCIK, IAE, ICM, IEN, LEL, LCA, LGH, LCI). En cada una, `malla-curricular.md` es la **fuente de verdad** de los datos de esa carrera (materias, créditos, prerrequisitos, anuales, equivalencias, y qué falta). Usarla en lugar de releer los PDFs.
-- Los PDFs de cada carpeta son las fuentes originales (casi todos son imágenes, sin texto extraíble). Los `*_CSU.pdf` son los proyectos académicos oficiales del plan 2026. En IIN, `malla-curricular-2008.pdf` es una versión vieja de la malla y **no** se usa; el plan 2008 sale de `malla-curricular-2008-detallado.pdf`.
+- Si cambian los datos de una carrera, actualizar también la tabla **"Estado de las carreras"** y "Documentos que necesitamos" del `README.md` (la página enlaza ahí con `STATUS_URL`).
+- Los PDFs de cada carpeta son las fuentes originales (casi todos son imágenes, sin texto extraíble). Las carreras de solo lista (IAE, ICM, IEN, LEL, LCA, LGH, LCI) no tienen PDFs: sus datos salen de la web de la FP. Los `*_CSU.pdf` son los proyectos académicos oficiales del plan 2026. En IIN, `malla-curricular-2008.pdf` es una versión vieja de la malla y **no** se usa; el plan 2008 sale de `malla-curricular-2008-detallado.pdf`.
 - Informática tiene dos planes: **2008** (con créditos y códigos `semestre.posición`, p. ej. `3.4`) y **2026**.
 
 ## Advertencias sobre los datos
@@ -50,6 +54,8 @@ npm run build                               # tsc -b + vite build (lo mismo que 
 - Total de créditos del 2008: la suma de la tabla da **337**, pero los umbrales del documento (55 % = 184, 70 % = 235, 80 % = 268) implican ~335. Es una discrepancia de la fuente; cualquier cálculo de porcentaje tiene que decidir explícitamente qué total usa.
 - El plan 2026 de Informática usa los prerrequisitos y créditos oficiales del proyecto académico (`docs/IIN/IIN_CSU.pdf`), no las flechas del diagrama.
 - Electivas del 2008: el prerrequisito es un % de créditos aprobados, no materias.
+- IEK no tiene proyecto académico publicado: los prerrequisitos del 2026 salen de las flechas de los diagramas y los del 2009 no son oficiales (por eso tiene `warning`). La resolución de equivalencias (`docs/IEK/Resol.-26-…pdf`, transcrita en su `malla-curricular.md`) mapea el plan viejo al 2026 (la resolución lo llama 2008; la web y el código, 2009) pero no trae prerrequisitos.
+- `src/data/data.test.ts` chequea la consistencia de todos los planes (ids únicos, prerrequisitos que existen y en semestres anteriores, grupos conocidos, avisos en planes sin prerrequisitos) y cifras fijas de IIN (52 materias y 337 créditos en 2008, 54 materias en 2026). Si cambian los datos a propósito, actualizar esos números.
 
 ## Términos de dominio (definidos por el usuario)
 

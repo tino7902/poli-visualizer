@@ -11,4 +11,4 @@
 - [ ] `npm test` pasa
 - [ ] `npm run build` pasa
 - [ ] Probado en mobile (≈390px de ancho) si toca la UI
-- [ ] Si cambian datos de la malla: coincide con `docs/malla-curricular.md` (o se actualizó)
+- [ ] Si cambian datos de la malla: coincide con `docs/<SIGLA>/malla-curricular.md` y el README (o se actualizaron)
