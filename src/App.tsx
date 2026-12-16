@@ -3,11 +3,13 @@ import BottomBar from './components/BottomBar'
 import Collaborate from './components/Collaborate'
 import Grid from './components/Grid'
 import PlanPicker from './components/PlanPicker'
+import PlanView from './components/PlanView'
 import Result from './components/Result'
 import SubjectDetail from './components/SubjectDetail'
 import ThemeToggle from './components/ThemeToggle'
 import ViewToggle, { type View } from './components/ViewToggle'
 import { hasPrereqs } from './data/careers'
+import { canPlan } from './lib/planner'
 import { useProgress } from './useProgress'
 import { useTheme } from './useTheme'
 
@@ -36,8 +38,9 @@ export default function App() {
   const plan = p.plan
   const career = p.career!
   const graph = hasPrereqs(plan)
-  // Sin prerrequisitos no hay grafo: siempre la grilla.
-  const shownView: View = graph ? view : 'grid'
+  // Sin prerrequisitos no hay grafo: siempre la grilla. El plan, solo donde hay datos para armarlo.
+  const views: View[] = graph ? (canPlan(plan) ? ['grid', 'graph', 'plan'] : ['grid', 'graph']) : ['grid']
+  const shownView: View = views.includes(view) ? view : 'grid'
   const changePlan = () => {
     setSelected(null)
     setLastCareer(career.id)
@@ -63,7 +66,7 @@ export default function App() {
             </span>
           </button>
           <div className="flex items-center gap-1 sm:gap-3">
-            {graph && <ViewToggle view={view} onChange={setView} />}
+            {views.length > 1 && <ViewToggle views={views} view={shownView} onChange={setView} />}
             <ThemeToggle theme={t.theme} onToggle={t.toggle} />
             <button
               type="button"
@@ -113,6 +116,8 @@ export default function App() {
               reiniciar este plan
             </button>
           </>
+        ) : shownView === 'plan' ? (
+          <PlanView plan={plan} approved={p.approved} />
         ) : (
           <div className="relative">
             <Suspense

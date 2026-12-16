@@ -1,4 +1,4 @@
-import type { Plan, Subject } from '../types'
+import type { ElectiveOption, Plan, Subject } from '../types'
 
 // Fuente: docs/IIN/malla-curricular.md (malla 2008 detallada + tabla oficial de asignaturas).
 
@@ -20,6 +20,9 @@ function s(id: string, group: string, data: Data): Subject {
     ...data,
   }
 }
+
+const feb = (names: string[]): ElectiveOption[] => names.map((name) => ({ name, annual: 'feb-jul' }))
+const jul = (names: string[]): ElectiveOption[] => names.map((name) => ({ name, annual: 'jul-dic' }))
 
 const PASANTIA_NOTE = 'La malla oficial también pide las 300 h de pasantía cumplidas.'
 
@@ -153,5 +156,39 @@ export const plan2008: Plan = {
     DEI: 'Informática (DEI)',
     DCB: 'Ciencias Básicas (DCB)',
     DG: 'Gestión (DG)',
+  },
+  planner: {
+    maxPerTerm: 8,
+    // "Electivas y optativas por período" de docs/IIN/malla-curricular.md. Faltan Big Data, Cloud Computing
+    // y Algoritmos Paralelos, que aparecen en las equivalencias sin período.
+    options: {
+      electiva: [
+        ...feb([
+          'Auditoría y Tecnología de la Información',
+          'Blockchain',
+          'Ciberseguridad',
+          'Datamining',
+          'Gestión de Proyectos',
+          'Procesamiento Digital de Imágenes',
+          'Programación Web Back-End',
+        ]),
+        ...jul([
+          'Data Science',
+          'Desempeño y Seguridad de las Redes',
+          'Inteligencia Artificial',
+          'Interacción Humano-Computador',
+          'Machine Learning',
+          'Programación Web Front-End',
+          'Tecnologías Emergentes en Telecomunicaciones y Redes',
+        ]),
+      ],
+      optativa: [
+        { name: 'Realidad Nacional' },
+        { name: 'E-Business' },
+        { name: 'Metodología de la Investigación' },
+        ...feb(['Merchandising', 'Políticas Públicas y de Negocios']),
+        ...jul(['Ecología y Desarrollo Sustentable', 'Administración Gubernamental', 'Marketing']),
+      ],
+    },
   },
 }

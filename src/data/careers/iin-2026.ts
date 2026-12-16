@@ -218,4 +218,6 @@ export const plan2026: Plan = {
     ELE: 'Electivas y optativas',
     GRAD: 'Trabajo de grado',
   },
+  // El proyecto académico no lista las opciones de electivas y optativas.
+  planner: { maxPerTerm: 6 },
 }
