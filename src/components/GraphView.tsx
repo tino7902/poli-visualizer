@@ -1,5 +1,6 @@
 import {
   Background,
+  BaseEdge,
   Controls,
   Handle,
   MarkerType,
@@ -7,6 +8,7 @@ import {
   ReactFlow,
   useReactFlow,
   type Edge,
+  type EdgeProps,
   type Node,
   type NodeProps,
 } from '@xyflow/react'
@@ -15,6 +17,7 @@ import { memo, useEffect, useMemo } from 'react'
 import type { Plan, Subject } from '../data/types'
 import type { Palette } from '../theme'
 import { ancestors, descendants, enabled as computeEnabled, prereqsOf, subjectById, unlocks } from '../lib/progress'
+import { lanePoints, roundedPath } from './edgePath'
 import { ANNUAL_LABEL, GROUP_COLORS, ORDINALS } from './theme'
 
 const COL_W = 210
@@ -83,6 +86,16 @@ function HeaderNodeView({ data }: NodeProps<HeaderNode>) {
 }
 
 const nodeTypes = { subject: SubjectNodeView, header: HeaderNodeView }
+
+const LANES = { colGap: COL_W - NODE_W, rowGap: ROW_H - NODE_H, nodeH: NODE_H }
+
+/** Flecha que va por los pasillos entre materias en vez de pasar por encima de ellas. */
+function LaneEdge({ sourceX, sourceY, targetX, targetY, style, markerEnd }: EdgeProps) {
+  const path = roundedPath(lanePoints(sourceX, sourceY, targetX, targetY, LANES))
+  return <BaseEdge path={path} style={style} markerEnd={markerEnd} />
+}
+
+const edgeTypes = { lane: LaneEdge }
 
 type Props = {
   plan: Plan
@@ -176,7 +189,7 @@ export default function GraphView({ plan, approved, selected, onSelect, palette 
           id: `${p}->${s.id}`,
           source: p,
           target: s.id,
-          type: 'smoothstep',
+          type: 'lane',
           selectable: false,
           focusable: false,
           zIndex: color === palette.mute ? 0 : 1,
@@ -200,6 +213,7 @@ export default function GraphView({ plan, approved, selected, onSelect, palette 
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
         onNodeClick={(_, n) => n.type === 'subject' && onSelect(n.id === selected ? null : n.id)}
         onPaneClick={() => onSelect(null)}
         nodesDraggable={false}
