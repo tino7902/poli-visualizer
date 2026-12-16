@@ -57,6 +57,25 @@ export type Plan = {
   warning?: string
   /** Temas de las frases que no se deducen de los nombres de la malla (ver `topicsOf`). */
   topics?: Topic[]
+  /** Datos del planificador. Sin esto el plan no muestra la vista "Plan". */
+  planner?: PlannerConfig
+}
+
+/** Una materia con la que se puede llenar una electiva u optativa. */
+export type ElectiveOption = {
+  name: string
+  /** Si solo se dicta en un período del año. */
+  annual?: AnnualPeriod
+}
+
+export type PlannerConfig = {
+  /**
+   * Tope de materias por período. Reglamento 2026, Art. 5 inc. b: hasta 6 en los planes aprobados
+   * desde 2025 y hasta 8 en los anteriores.
+   */
+  maxPerTerm: number
+  /** Materias con las que se llenan las electivas y optativas, si se conocen. */
+  options?: Partial<Record<'electiva' | 'optativa', ElectiveOption[]>>
 }
 
 /** Temas de las frases que solo tienen sentido si el plan los tiene. */

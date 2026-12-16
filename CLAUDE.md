@@ -23,7 +23,7 @@ npm run build                               # tsc -b + vite build (lo mismo que 
 ## Flujo de trabajo
 
 - `main` está protegida: todo cambio va en una rama (`feat/<tema>`, `fix/<tema>`, `docs/<tema>`…) con PR, y se mergea con squash cuando la CI (lint + formato + test + build) pasa.
-- Commits y títulos de PR en Conventional Commits: `tipo(scope): descripción en español, en imperativo`. Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `style`, `chore`, `ci`. Scopes: `datos`, `grilla`, `grafo`, `resultado`, `imagen`, `deploy`.
+- Commits y títulos de PR en Conventional Commits: `tipo(scope): descripción en español, en imperativo`. Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `style`, `chore`, `ci`. Scopes: `datos`, `grilla`, `grafo`, `plan`, `resultado`, `imagen`, `deploy`.
 
 ## Arquitectura
 
@@ -31,6 +31,7 @@ npm run build                               # tsc -b + vite build (lo mismo que 
 - Un plan sin prerrequisitos (`hasPrereqs`) no tiene grafo ni marcado automático: solo grilla. `plan.warning` muestra un aviso de datos incompletos.
 - Ids de plan: `<sigla>-<año>[-<énfasis>]` (`iek-2026-mec`). Lo guardado con los ids viejos (`'2008'`, `'2026'`, de antes de que hubiera varias carreras) se migra a `iin-2008`/`iin-2026` en `storage.ts`.
 - `src/lib/progress.ts`: lógica pura (aprobar con prerrequisitos transitivos, desaprobar con correlativas, %, habilitadas, stats). Todo lo que sea regla de negocio va acá, con tests.
+- `src/lib/planner.ts`: arma qué cursar cada período para terminar las materias lo antes posible (vista "Plan"). Respeta prerrequisitos (aprobados antes, nunca en paralelo), anuales, `minCredits` y el tope `plan.planner.maxPerTerm` (reglamento 2026, Art. 5 inc. b: 6 en planes desde 2025, 8 en los anteriores). Voraz por camino crítico + cota inferior + búsqueda con poda. Solo aparece en planes con `plan.planner` y sin prerrequisitos dudosos (`canPlan`); hoy solo IIN, porque de las otras carreras no se sabe cuáles son anuales. Para sumar una carrera: marcar sus anuales y agregar `planner`. Las opciones de electivas/optativas por período van en `planner.options`.
 - `src/lib/renderImage.ts`: dibuja la imagen de IG con Canvas 2D (story 1080×1920, post 1080×1350). En la story no puede ir nada importante en los 250 px de arriba y de abajo (`STORY_SAFE_Y`): ahí van la foto, el usuario y la barra de respuesta de IG. Si el bloque central no entra, se achica solo. `share.ts` usa Web Share con archivos y, si no está disponible, descarga.
 - `src/theme.ts`: paletas con los colores de la FP: claro (blanco y azul `#24478c`) y oscuro (casi negro `#06080f` con azul claro `#5b8ce8`; el usuario rechazó un fondo azul marino). Es la única fuente de colores: `applyTheme` los vuelca como variables CSS que Tailwind lee (`@theme inline` en `index.css`: `ink`, `panel`, `line`, `mute`, `paper`, `accent`, `pre`, `post`), y el grafo y la imagen reciben la `Palette` directamente. No usar colores hex sueltos en componentes.
 - `src/components/`: UI. La grilla y el grafo comparten el mismo estado de materias aprobadas, que se persiste en `localStorage` (`src/lib/storage.ts`).
