@@ -61,7 +61,7 @@ Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el g
 
 ### Documentos que necesitamos
 
-Si tenés alguno (PDF, foto, captura del SIA), abrí un issue con la plantilla **"Aportar un documento"** o mandalo por mail a santinogianninoto@gmail.com.
+Si tenés alguno (PDF, foto, captura del SIA), abrí un issue con la plantilla **"Aportar un documento"** o mandalo por mail a santinogianninoto@fpuna.edu.py.
 
 - **Malla curricular con correlatividades** (o el plan de estudios / proyecto académico) de las carreras que solo tienen la lista de materias: **IAE, ICM, IEN, LEL, LCA, LGH y LCI**. Si alguna tiene plan 2026, también ese.
 - **IEK**: el **proyecto académico 2026** (en las otras carreras se llama `<SIGLA>_CSU.pdf`), para tener los prerrequisitos oficiales y los créditos. Y la **malla oficial del plan 2009**.
