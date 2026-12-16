@@ -1,5 +1,6 @@
 import {
   Background,
+  BaseEdge,
   Controls,
   Handle,
   MarkerType,
@@ -7,6 +8,7 @@ import {
   ReactFlow,
   useReactFlow,
   type Edge,
+  type EdgeProps,
   type Node,
   type NodeProps,
 } from '@xyflow/react'
@@ -15,6 +17,7 @@ import { memo, useEffect, useMemo } from 'react'
 import type { Plan, Subject } from '../data/types'
 import type { Palette } from '../theme'
 import { ancestors, descendants, enabled as computeEnabled, prereqsOf, subjectById, unlocks } from '../lib/progress'
+import { lanePoints, roundedPath } from './edgePath'
 import { ANNUAL_LABEL, GROUP_COLORS, ORDINALS } from './theme'
 
 const COL_W = 210
@@ -47,19 +50,26 @@ const SubjectNodeView = memo(function SubjectNodeView({ data }: NodeProps<Subjec
     status === 'approved'
       ? 'bg-accent text-ink border-accent'
       : status === 'enabled'
-        ? 'bg-panel text-paper border-accent/70 border-dashed'
+        ? 'bg-panel text-paper border-accent shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]'
         : 'bg-panel text-paper/80 border-line'
+  // Las bloqueadas quedan atenuadas, salvo cuando forman parte de lo que se está mirando.
+  const faded = role === 'dim' ? 'opacity-25' : status === 'locked' && role === 'none' ? 'opacity-45' : ''
   return (
     <div
       className={`relative flex h-[68px] w-[172px] cursor-pointer flex-col justify-between rounded-lg border-2 border-l-[5px] px-2.5 py-1.5 transition-opacity ${base} ${
         ROLE_RING[role] ?? ''
-      } ${role === 'dim' ? 'opacity-25' : ''}`}
+      } ${faded}`}
       style={{
         borderLeftColor: status === 'approved' ? undefined : GROUP_COLORS[subject.group],
         borderLeftStyle: 'solid',
       }}
     >
       <Handle type="target" position={Position.Left} className="!pointer-events-none !opacity-0" />
+      {status === 'enabled' && (
+        <span className="absolute -top-2 right-2 rounded bg-accent px-1 font-mono text-[9px] leading-[14px] font-bold text-ink uppercase">
+          habilitada
+        </span>
+      )}
       <span className="line-clamp-2 text-[13px] leading-tight font-semibold">{subject.short}</span>
       <span className={`flex gap-1.5 font-mono text-[10px] ${status === 'approved' ? 'text-ink/70' : 'text-mute'}`}>
         {showCode && <span>{subject.id}</span>}
@@ -76,6 +86,16 @@ function HeaderNodeView({ data }: NodeProps<HeaderNode>) {
 }
 
 const nodeTypes = { subject: SubjectNodeView, header: HeaderNodeView }
+
+const LANES = { colGap: COL_W - NODE_W, rowGap: ROW_H - NODE_H, nodeH: NODE_H }
+
+/** Flecha que va por los pasillos entre materias en vez de pasar por encima de ellas. */
+function LaneEdge({ sourceX, sourceY, targetX, targetY, style, markerEnd }: EdgeProps) {
+  const path = roundedPath(lanePoints(sourceX, sourceY, targetX, targetY, LANES))
+  return <BaseEdge path={path} style={style} markerEnd={markerEnd} />
+}
+
+const edgeTypes = { lane: LaneEdge }
 
 type Props = {
   plan: Plan
@@ -143,7 +163,14 @@ export default function GraphView({ plan, approved, selected, onSelect, palette 
         // Una arista es "del lado de los prerrequisitos" si llega a la seleccionada o a uno de sus ancestros.
         let color = palette.mute
         let width = 1.5
-        let opacity = relation ? 0.15 : 0.6
+        let opacity = relation ? 0.15 : 0.45
+        if (!relation && approved.has(p)) {
+          // Sin selección, las flechas que salen de aprobadas solo se ven si llegan a una habilitada.
+          if (!enabledSet.has(s.id)) continue
+          color = palette.accent
+          width = 2.5
+          opacity = 0.9
+        }
         if (relation && selected) {
           const towardSelected =
             (s.id === selected || relation.preFar.has(s.id)) && (relation.preFar.has(p) || p === selected)
@@ -162,7 +189,7 @@ export default function GraphView({ plan, approved, selected, onSelect, palette 
           id: `${p}->${s.id}`,
           source: p,
           target: s.id,
-          type: 'smoothstep',
+          type: 'lane',
           selectable: false,
           focusable: false,
           zIndex: color === palette.mute ? 0 : 1,
@@ -172,7 +199,7 @@ export default function GraphView({ plan, approved, selected, onSelect, palette 
       }
     }
     return list
-  }, [plan, relation, selected, palette])
+  }, [plan, approved, enabledSet, relation, selected, palette])
 
   // En pantallas angostas, arrancar mostrando solo los primeros semestres (si no, los nodos quedan diminutos).
   const fitOptions = useMemo(() => {
@@ -186,6 +213,7 @@ export default function GraphView({ plan, approved, selected, onSelect, palette 
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
         onNodeClick={(_, n) => n.type === 'subject' && onSelect(n.id === selected ? null : n.id)}
         onPaneClick={() => onSelect(null)}
         nodesDraggable={false}
@@ -228,7 +256,10 @@ function Legend() {
         <i className="size-2.5 rounded-sm bg-accent" /> aprobada
       </span>
       <span className="flex items-center gap-1.5">
-        <i className="size-2.5 rounded-sm border border-dashed border-accent" /> habilitada
+        <i className="size-2.5 rounded-sm border border-accent bg-accent/25" /> habilitada
+      </span>
+      <span className="flex items-center gap-1.5">
+        <i className="size-2.5 rounded-sm border border-mute/50" /> bloqueada
       </span>
       <span className="flex items-center gap-1.5">
         <i className="size-2.5 rounded-sm bg-pre" /> prerrequisitos

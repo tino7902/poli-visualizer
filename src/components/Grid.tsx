@@ -1,5 +1,7 @@
+import { useMemo } from 'react'
+import { hasPrereqs } from '../data/careers'
 import type { Plan, Subject } from '../data/types'
-import { semesterStatus, subjectsOfSemester } from '../lib/progress'
+import { enabled as computeEnabled, semesterStatus, subjectsOfSemester } from '../lib/progress'
 import { ANNUAL_LABEL, GROUP_COLORS, ORDINALS } from './theme'
 
 type Props = {
@@ -22,8 +24,14 @@ export default function Grid({
   onToggleGraduation,
 }: Props) {
   const semesters = Array.from({ length: plan.semesters }, (_, i) => i + 1)
+  // Sin prerrequisitos no se sabe qué está habilitado: todo se muestra igual.
+  const withPrereqs = hasPrereqs(plan)
+  const enabledSet = useMemo(() => (withPrereqs ? computeEnabled(plan, approved) : null), [plan, approved, withPrereqs])
+  const statusOf = (id: string): ChipStatus =>
+    approved.has(id) ? 'approved' : !enabledSet ? 'plain' : enabledSet.has(id) ? 'enabled' : 'locked'
   return (
     <div className="space-y-8">
+      {enabledSet && <Legend count={enabledSet.size} />}
       <div
         className="grid gap-x-3 gap-y-6 md:grid-cols-5 xl:grid-cols-(--cols)"
         style={{ '--cols': `repeat(${plan.semesters}, minmax(0, 1fr))` } as React.CSSProperties}
@@ -57,7 +65,7 @@ export default function Grid({
                     key={s.id}
                     subject={s}
                     showCode={!!plan.showCodes}
-                    on={approved.has(s.id)}
+                    status={statusOf(s.id)}
                     flash={flash.has(s.id)}
                     onClick={() => onToggle(s.id)}
                   />
@@ -106,31 +114,56 @@ export default function Grid({
   )
 }
 
+/** `plain`: plan sin prerrequisitos, donde no se distingue habilitada de bloqueada. */
+type ChipStatus = 'approved' | 'enabled' | 'locked' | 'plain'
+
+const CHIP_STYLE: Record<ChipStatus, string> = {
+  approved: 'border-accent bg-accent text-ink',
+  enabled: 'border-accent bg-accent/15 shadow-[0_0_0_1px_var(--color-accent)] hover:bg-accent/25',
+  locked: 'border-line bg-panel/60 opacity-50 hover:opacity-90',
+  plain: 'border-line bg-panel/90 hover:border-mute',
+}
+
+function Legend({ count }: { count: number }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-mute">
+      <span className="flex items-center gap-1.5">
+        <i className="size-3 rounded-sm bg-accent" /> aprobada
+      </span>
+      <span className="flex items-center gap-1.5">
+        <i className="size-3 rounded-sm border border-accent bg-accent/15" /> habilitada para cursar ({count})
+      </span>
+      <span className="flex items-center gap-1.5">
+        <i className="size-3 rounded-sm border border-mute/50 bg-panel/60" /> te falta algún prerrequisito
+      </span>
+    </div>
+  )
+}
+
 function Chip({
   subject,
   showCode,
-  on,
+  status,
   flash,
   onClick,
 }: {
   subject: Subject
   showCode: boolean
-  on: boolean
+  status: ChipStatus
   flash: boolean
   onClick: () => void
 }) {
+  const on = status === 'approved'
   return (
     <button
       type="button"
       role="checkbox"
       aria-checked={on}
       aria-label={subject.name}
-      title={subject.name}
+      title={status === 'enabled' ? `${subject.name} · habilitada para cursar` : subject.name}
       onClick={onClick}
       style={{ borderLeftColor: on ? undefined : GROUP_COLORS[subject.group] }}
-      className={`relative flex min-h-16 flex-col justify-between gap-1 rounded-lg border border-l-[3px] px-2.5 py-2 text-left transition select-none active:scale-[0.97] ${
-        on ? 'border-accent bg-accent text-ink' : 'border-line bg-panel/90 hover:border-mute'
-      } ${flash ? 'animate-flash' : ''}`}
+      className={`relative flex min-h-16 flex-col justify-between gap-1 rounded-lg border border-l-[3px] px-2.5 py-2 text-left transition select-none active:scale-[0.97] ${CHIP_STYLE[status]} ${flash ? 'animate-flash' : ''}`}
     >
       <span className="pr-4 text-[0.82rem] leading-tight font-semibold text-balance hyphens-auto [overflow-wrap:break-word]">
         {subject.short}
