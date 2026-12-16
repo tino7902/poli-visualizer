@@ -7,3 +7,6 @@ export const REPO_URL = 'https://github.com/tino7902/poli-visualizer'
 export const STATUS_URL = `${REPO_URL}#estado-de-las-carreras`
 
 export const CONTACT_EMAIL = 'santinogianninoto@gmail.com'
+
+/** Nuestra otra página: el reglamento nuevo de la FP-UNA, con su calculadora. */
+export const REGLAMENTO_URL = 'https://tino7902.github.io/reglamento-fpuna-2026/#calculadora'
