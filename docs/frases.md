@@ -43,13 +43,11 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 - [x] mi mayor logro académico es haber ganado una partida de truco en el CEP
 - [x] invirtiendo en aura antes que en créditos
 - [x] ya conozco el CEP mejor que mi aula
-- [ ] recién empiezo pero analítica ya está por acabar conmigo `necesita: analítica`
+- [x] recién empiezo pero analítica ya está por acabar conmigo `necesita: analítica`
 - [ ] todavía no aprobé analítica y ya me cuestiono todo `necesita: analítica`
 - [ ] ya me senté en los ojitos, eso cuenta como cursar
-- [ ] aprobé el CPI, lo demás es detalle
-- [ ] ñembo {ing} nomás todavía
-
-> "CPI": verificar que el ingreso se llame así. Jopara: confirmar la forma.
+- [x] aprobé el CPI, lo demás es detalle
+- [x] ñembo {ing} nomás todavía
 
 ### IIN, LCIK
 
@@ -57,42 +55,42 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 
 ### IEK
 
-- [ ] ya quemé mi primer arduino
+- [x] ya quemé mi primer arduino
 
 ### IAE
 
-- [ ] todavía en carreteo
+- [x] todavía no despegué
 
 ### LGH
 
-- [ ] check-in en la carrera: hecho
+- [x] check-in en la carrera: hecho
 
 ## 10–29 %
 
 ### Todas las carreras
 
 - [x] ya puedo decir "sigo {estudio}" en cada conversación
-- [x] ya sufrí lo suficiente para quejarme en el grupo
+- [x] ya sufrí lo suficiente para quejarme en el polifarándula
 - [x] mi termo tiene más horas de cursado que yo
 - [x] construyendo el futuro, un recuperatorio a la vez
 - [x] no voy lento, voy en mi propio plan de estudios
 - [x] más paros que semestres cursados
 - [x] mi promedio en truco es mejor que el de la carrera
-- [ ] conozco el horario del colectivo mejor que mi horario de clases
-- [ ] aprobé un final y lo festejé como si fuera el título
-- [ ] sigo creyendo que el próximo semestre me organizo
+- [x] conozco el horario del colectivo mejor que mi horario de clases
+- [x] aprobé un final y lo festejé como si fuera el título
+- [x] sigo creyendo que el próximo semestre me organizo
 
 ### IIN, LCIK
 
-- [ ] ya sé centrar un div, lo demás es experiencia
+- [x] ya sé centrar un div, lo demás es experiencia
 
 ### IEK
 
-- [ ] mi protoboard tiene más cables que sentido mi vida
+- [x] mi protoboard tiene más cables que sentido mi vida
 
 ### IEL, LEL
 
-- [ ] mi familia ya me llama para cambiar los fusibles
+- [x] mi familia ya me llama cuando se va la luz
 
 ### IEN
 
@@ -120,11 +118,9 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 
 ### IIN
 
-- [ ] sobreviví a algo 3 `aprobó: Algoritmos 3`
-- [ ] sobreviví a Cappo `aprobó: Algoritmos 3`
-- [ ] sobreviví a Dávalos `aprobó: Redes de Computadoras II / Redes de Computadoras`
-
-> Dávalos sale al aprobar Redes II (plan 2008) o Redes de Computadoras (plan 2026, que tiene una sola Redes, equivalente a Redes II).
+- [x] sobreviví a algo 3 `aprobó: Algoritmos 3`
+- [x] sobreviví a redes `aprobó: Redes de Computadoras II / Redes de Computadoras`
+- [x] recursé redes por un error en la capa 8
 
 ## 30–59 %
 
@@ -133,41 +129,44 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 - [x] mitad {ing}, mitad jugador de billar en el CEP
 - [x] entre paro y paro, algo avancé
 - [x] la luz al final del túnel existe, la vi en un final
-- [x] sobreviví a cálculo. ahora nada me asusta (mentira) `necesita: cálculo`
+- [x] sobreviví a cálculo 2. ahora nada me asusta (mentira) `necesita: cálculo`
 - [x] en el punto exacto donde abandonar ya no es opción
 - [ ] ya no pregunto dónde queda el aula, pregunto si hay paro
-- [ ] estoy en la parte de la carrera donde nadie te pregunta cómo te va
+- [x] tan irregular que ya no sé qué decir cuando me preguntan en qué semestre estoy
 
 ### IIN, LCIK
 
-- [x] ya me piden que les arregle la compu y no puedo decir que no
+- [x] cada vez que se va el wifi en casa, me miran a mi
+- [x] ya estoy capacitado para desenchufar el router de casa
 - [ ] funciona en mi máquina, como mi carrera
 
 ### IEK
 
-- [ ] medí la carrera con el tester y todavía no da continuidad
-- [ ] mitad mecánico, mitad electrónico, 100% confundido `énfasis: Mecatrónica`
+- [x] medí la carrera con el tester y todavía no da continuidad
+- [x] mitad mecánico, mitad electrónico, 100% confundido `énfasis: Mecatrónica`
 
 ### IEL, LEL
 
-- [ ] mi carrera tiene más cortes que la ANDE
-- [ ] trabajo bajo tensión: la de los finales
+- [x] mi carrera tiene más cortes que la ANDE
+- [x] estudio a última hora para acostumbrarme a trabajar con alta tensión
 
 ### IEN
 
-- [ ] la energía no se crea ni se destruye, se pierde en los finales
+- [x] la energía no se crea ni se destruye, se pierde en los finales
 
 ### IMK
 
-- [ ] mi carrera es un embudo de conversión y yo estoy en el medio
+- [x] mi carrera es un embudo de conversión y yo estoy en el medio
 
 ### ISP
 
-- [ ] mi plan de estudios tiene más cuellos de botella que la línea de producción
+- [x] mi plan de estudios tiene más cuellos de botella que la línea de producción
 
 ### IAE
 
 - [ ] turbulencia moderada, mantengan los cinturones abrochados
+- [x] todavía no sé de qué color es la caja negra de los aviones
+- [x] aún no sé qué fuerzas actúan sobre un avión
 
 ### ICM
 
@@ -175,15 +174,16 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 
 ### LCA
 
-- [ ] más inestable que el clima de Paraguay
+- [x] más inestable que el clima de Paraguay
 
 ### LGH
 
-- [ ] la carrera es un buffet y voy por el segundo plato
+- [x] la carrera es un buffet y voy por el segundo plato
+- [x] lo que pasó en el bloque F, se queda en el bloque F
 
 ### LCI
 
-- [ ] clasifiqué todo menos mi vida
+- [x] clasifiqué todo menos mi vida
 
 ## 60–89 %
 
@@ -196,16 +196,15 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 - [x] mi familia ya me dice "{ing}" y no la corrijo
 - [x] a esta altura la tesis es más mito que proyecto `necesita: tesis`
 - [x] el final de la carrera es como el horizonte: se aleja cuando avanzo
-- [ ] ya les doy consejos a los del CPI como si supiera algo
-- [ ] si hay paro lo festejo: un día más de vida universitaria
+- [x] les doy consejos a los del CPI como si supiera algo
 
 ### IIN, LCIK
 
-- [ ] mi tesis tiene más bugs que features `necesita: tesis`
+- [x] mi tesis tiene más bugs que features `necesita: tesis`
 
 ### IEL, LEL
 
-- [ ] voy en serie: una materia atrás de la otra
+- [x] voy en serie: una materia atrás de la otra
 
 ### IMK
 
@@ -213,7 +212,7 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 
 ### ISP
 
-- [ ] optimicé todo menos mis horarios
+- [x] optimicé todo menos mis horarios
 - [ ] kaizen: mejora continua, 1% por semestre
 
 ### ICM
@@ -226,13 +225,13 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 
 ### LGH
 
-- [ ] ya cocino mejor que la cantina de la Poli (no es difícil) `énfasis: Gastronomía`
-- [ ] habitación con vista al título `énfasis: Hotelería`
-- [ ] turisteando por la carrera `énfasis: Turismo`
+- [x] ya cocino mejor que la cantina de la Poli (no es difícil) `énfasis: Gastronomía`
+- [x] habitación con vista al título `énfasis: Hotelería`
+- [x] turisteando por la carrera `énfasis: Turismo`
 
 ### LCI
 
-- [ ] mi carrera está catalogada como "en proceso"
+- [x] mi carrera está catalogada como "en proceso"
 
 ## 90–99 %
 
@@ -240,16 +239,18 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 
 - [x] me falta una materia y es personal
 - [x] tan cerca que ya practiqué la firma
-- [x] técnicamente ya puedo poner "{abbr}" en LinkedIn (no)
+- [x] técnicamente ya puedo poner "{abbr}" en LinkedIn
 - [x] el final boss de la carrera me espera en la mesa de examen
 - [x] entre el título y yo hay un final y un paro
 - [x] ya tengo el traje para la colación, falta la tesis `necesita: tesis`
-- [ ] me quedan más trámites que materias
-- [ ] mi única materia pendiente es la que más me odia
+- [x] me quedan más trámites que materias
+- [x] mi única materia pendiente es la que más me odia
+- [x] nderakore, me olvidé de las horas de extensión
+- [x] cada vez que hablo con un bicho le digo que en mi época era más difícil
 
 ### IIN, LCIK
 
-- [ ] me falta una materia y un commit
+- [x] me falta una materia y un commit
 
 ### IEN
 
@@ -257,29 +258,32 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 
 ### IAE
 
-- [ ] iniciando el descenso hacia el título
+- [x] iniciando el descenso hacia el título
 
 ### LGH
 
-- [ ] solo me falta el check-out
+- [x] solo me falta el check-out
+
+### LCA
+
+- [x] cielo despejado con probabilidad de recibirme en breve
 
 ## 100 %
 
 ### Todas las carreras
 
-- [x] {abbr} y no se habla más
-- [x] a partir de hoy, decime {ing}. es obligatorio
+- [x] a partir de hoy, decirme {ing} es obligatorio
 - [x] 100% {ing}, 0% ganas de volver a la facu
 - [x] terminé. ahora sí, a tocar pasto
 - [x] título en mano, festejo en el helipuerto
 - [x] misión cumplida. el título va a la heladera
 - [ ] me voy de la Poli, pero el CEP no se va de mí
 - [ ] {abbr} certificado. ahora a explicarle a mi familia de qué trabajo
-- [ ] {ing} añetete, ya no ñembo
+- [x] ya no soy ñembo {ing}, solo {ing}
 
 ### IIN, LCIK
 
-- [ ] push a main sin revisión: me recibí
+- [x] git commit -m 'me recibi :D' && git push
 
 ### IEK
 
@@ -287,28 +291,28 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 
 ### IEL, LEL
 
-- [ ] ya puedo tocar el tablero sin que me reten
+- [x] ya puedo tocar el tablero sin que me reten
 
 ### IMK
 
-- [ ] producto terminado, listo para el mercado laboral
+- [x] producto terminado, listo para el mercado laboral
 
 ### IAE
 
-- [ ] aterrizaje exitoso. aplausos al piloto
+- [x] aterrizaje exitoso. aplausos al piloto
 
 ### ICM
 
-- [ ] material aprobado, sin fisuras
+- [x] material aprobado, sin fisuras
 
 ### LCA
 
-- [ ] pronóstico cumplido: cielo despejado y título
+- [x] pronóstico cumplido: cielo despejado y título
 
 ### LGH
 
-- [ ] check-out de la facu: 5 estrellas
+- [x] check-out de la facu: 5 estrellas
 
 ### LCI
 
-- [ ] archivado como: {ing}
+- [x] archivado como: {ing}
