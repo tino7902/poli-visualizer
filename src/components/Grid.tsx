@@ -36,14 +36,18 @@ export default function Grid({
             <section key={n} aria-label={`${ORDINALS[n]} semestre`} className="min-w-0">
               <button
                 type="button"
+                role="checkbox"
+                aria-checked={status === 'full' ? true : status === 'partial' ? 'mixed' : false}
+                aria-label={`${ORDINALS[n]} semestre: ${done} de ${list.length}`}
                 onClick={() => onToggleSemester(n)}
-                className="mb-2 flex w-full items-baseline justify-between gap-2 rounded-lg px-1 py-1 text-left hover:bg-paper/5"
+                className="group mb-2 flex w-full items-center gap-2 rounded-lg px-1 py-1 text-left hover:bg-paper/5"
                 title={status === 'full' ? 'Desmarcar el semestre' : 'Marcar el semestre entero'}
               >
+                <Check on={status === 'full'} mixed={status === 'partial'} />
                 <span className="font-display text-base font-bold whitespace-nowrap">
-                  {ORDINALS[n]} <span className="text-mute">sem</span>
+                  {ORDINALS[n]} <span className="text-mute xl:max-2xl:hidden">sem</span>
                 </span>
-                <span className={`font-mono text-xs ${status === 'full' ? 'text-accent' : 'text-mute'}`}>
+                <span className={`ml-auto font-mono text-xs ${status === 'full' ? 'text-accent' : 'text-mute'}`}>
                   {done}/{list.length}
                 </span>
               </button>
@@ -83,11 +87,11 @@ export default function Grid({
                   role="checkbox"
                   aria-checked={on}
                   onClick={() => onToggleGraduation(g.id)}
-                  className={`flex items-start gap-3 rounded-xl border p-3 text-left transition ${
+                  className={`group flex items-start gap-3 rounded-xl border p-3 text-left transition ${
                     on ? 'border-accent bg-accent/10' : 'border-line hover:border-mute'
                   }`}
                 >
-                  <Check on={on} />
+                  <Check on={on} className="mt-0.5" />
                   <span>
                     <span className="block text-sm font-semibold">{g.name}</span>
                     <span className="block text-xs text-mute">{g.detail}</span>
@@ -158,16 +162,23 @@ function Chip({
   )
 }
 
-function Check({ on }: { on: boolean }) {
+/** Casilla: tildada (`on`), a medias (`mixed`, con una raya) o vacía. */
+function Check({ on, mixed = false, className = '' }: { on: boolean; mixed?: boolean; className?: string }) {
   return (
     <span
-      className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border ${on ? 'border-accent bg-accent text-ink' : 'border-mute'}`}
+      className={`grid size-5 shrink-0 place-items-center rounded-md border transition ${
+        on
+          ? 'border-accent bg-accent text-ink'
+          : mixed
+            ? 'border-accent text-accent'
+            : 'border-mute group-hover:border-paper'
+      } ${className}`}
       aria-hidden
     >
-      {on && (
+      {(on || mixed) && (
         <svg className="size-3.5" viewBox="0 0 16 16">
           <path
-            d="M3 8.5 6.5 12 13 4.5"
+            d={on ? 'M3 8.5 6.5 12 13 4.5' : 'M4 8h8'}
             fill="none"
             stroke="currentColor"
             strokeWidth="2.5"
