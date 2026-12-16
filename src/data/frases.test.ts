@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { careerOf, careers, plans } from './careers'
-import { contextFor, phrasesFor, pickPhrase, TITLES, topicsOf, type PhraseContext } from './frases'
+import bank from '../../docs/frases.md?raw'
+import { contextFor, phrasesFor, pickPhrase, subjectKey, TITLES, topicsOf, type PhraseContext } from './frases'
+import { parsePhraseBank } from './phraseBank'
 
 const ctx = (id: string) => contextFor(careerOf(plans[id]), plans[id])
 const IIN = ctx('iin-2026')
@@ -16,7 +18,7 @@ describe('frases', () => {
   })
 
   it('topicsOf deduce cálculo y tesis de la malla', () => {
-    expect([...topicsOf(plans['iin-2026'])].sort()).toEqual(['calculo', 'tesis'])
+    expect([...topicsOf(plans['iin-2026'])].sort()).toEqual(['analitica', 'calculo', 'tesis'])
     expect(topicsOf(plans['lgh-2008-tur']).size).toBe(0)
     expect(topicsOf(plans['lcik-2026']).has('calculo')).toBe(true)
   })
@@ -31,6 +33,14 @@ describe('frases', () => {
     expect(topicsOf(plans['lcik-2009-asi']).has('tesis')).toBe(true)
     expect(topicsOf(plans['lcik-2009-pc']).has('tesis')).toBe(true)
     expect(all(ctx('lcik-2009-pc')).some((f) => f.includes('tesis'))).toBe(true)
+  })
+
+  it('topicsOf deduce analítica (Geometría Analítica o Fundamentos de Matemática)', () => {
+    expect(topicsOf(plans['iin-2026']).has('analitica')).toBe(true)
+    expect(topicsOf(plans['iin-2008']).has('analitica')).toBe(true)
+    expect(topicsOf(plans['iek-2009-ci']).has('analitica')).toBe(true)
+    expect(topicsOf(plans['lgh-2008-tur']).has('analitica')).toBe(false)
+    expect(topicsOf(plans['ien-vigente']).has('analitica')).toBe(false)
   })
 
   it('topicsOf normaliza tildes y mayúsculas', () => {
@@ -82,5 +92,90 @@ describe('frases', () => {
   it('evita repetir la frase anterior', () => {
     const first = pickPhrase(95, 'ingeniero', IIN, undefined, () => 0)
     for (let i = 0; i < 10; i++) expect(pickPhrase(95, 'ingeniero', IIN, first, () => i / 10)).not.toBe(first)
+  })
+})
+
+describe('condiciones aprobó y énfasis', () => {
+  const RANGES = parsePhraseBank(
+    `## 10–89 %
+### IIN
+- [x] sobreviví a algo 3 \`aprobó: Algoritmos 3\`
+- [x] sobreviví a Dávalos \`aprobó: Redes de Computadoras II / Redes de Computadoras\`
+### IEK
+- [x] mitad mecánico \`énfasis: Mecatrónica\`
+`,
+    careers.map((c) => c.id),
+  )
+  const say = (id: string, approved: string[] = []) =>
+    phrasesFor(50, contextFor(careerOf(plans[id]), plans[id], new Set(approved)), RANGES)
+
+  it('subjectKey ignora tildes, mayúsculas y números romanos', () => {
+    expect(subjectKey('Algoritmos III')).toBe('algoritmos 3')
+    expect(subjectKey('Redes de Computadoras II')).toBe(subjectKey('redes de computadoras 2'))
+  })
+
+  it('algo 3 sale al aprobarla, en 2026 (Algoritmos 3) y en 2008 (Algoritmos III)', () => {
+    expect(say('iin-2026')).toEqual([])
+    expect(say('iin-2026', ['aed3'])).toEqual(['sobreviví a algo 3'])
+    expect(say('iin-2008', ['3.4'])).toEqual(['sobreviví a algo 3'])
+  })
+
+  it('Dávalos sale con Redes II en 2008 (no con Redes I) y con Redes en 2026', () => {
+    expect(say('iin-2008', ['4.3'])).toEqual([])
+    expect(say('iin-2008', ['4.3', '5.3'])).toEqual(['sobreviví a Dávalos'])
+    expect(say('iin-2026', ['redes'])).toEqual(['sobreviví a Dávalos'])
+  })
+
+  it('énfasis: solo sale en ese énfasis', () => {
+    expect(say('iek-2026-mec')).toEqual(['mitad mecánico'])
+    expect(say('iek-2026-ci')).toEqual([])
+  })
+})
+
+describe('docs/frases.md', () => {
+  // Con las propuestas incluidas: cualquiera que se marque tiene que funcionar.
+  const ranges = parsePhraseBank(
+    bank,
+    careers.map((c) => c.id),
+    { includeProposals: true },
+  )
+  const phrases = ranges.flatMap((r) => r.phrases).filter((f) => typeof f !== 'string')
+  const plansFor = (f: { only?: string[]; not?: string[] }) =>
+    careers.filter((c) => (!f.only || f.only.includes(c.id)) && !f.not?.includes(c.id)).flatMap((c) => c.plans)
+
+  it('todas las propuestas se pueden marcar sin romper nada', () => {
+    expect(ranges.length).toBeGreaterThan(0)
+  })
+
+  it('cada "aprobó:" nombra una materia que existe en las carreras de la frase', () => {
+    for (const f of phrases)
+      for (const alts of f.passed ?? []) {
+        const keys = plansFor(f).flatMap((p) => p.subjects.flatMap((s) => [subjectKey(s.name), subjectKey(s.short)]))
+        expect(
+          alts.some((a) => keys.includes(subjectKey(a))),
+          `"${f.text}": no hay ninguna materia "${alts.join(' / ')}"`,
+        ).toBe(true)
+      }
+  })
+
+  it('cada "énfasis:" nombra un énfasis que existe en las carreras de la frase', () => {
+    for (const f of phrases)
+      for (const t of f.tracks ?? []) {
+        const tracks = plansFor(f).map((p) => p.track && subjectKey(p.track))
+        expect(tracks, `"${f.text}": no hay ningún énfasis "${t}"`).toContain(subjectKey(t))
+      }
+  })
+
+  it('cada condición sale en al menos un plan', () => {
+    for (const f of phrases) {
+      const ok = plansFor(f).some((p) => {
+        const topics = topicsOf(p)
+        return (
+          (f.needs ?? []).every((t) => topics.has(t)) &&
+          (!f.tracks || f.tracks.some((t) => p.track && subjectKey(p.track) === subjectKey(t)))
+        )
+      })
+      expect(ok, `"${f.text}" no le sale a nadie`).toBe(true)
+    }
   })
 })

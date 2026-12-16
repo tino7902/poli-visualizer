@@ -15,10 +15,20 @@ Banco de frases que salen en la imagen ("soy X% ingeniero" + frase).
   - `{abbr}`: "Ing." o "Lic.".
   - `{estudio}`: "ingeniería" o "la licenciatura".
 - Condiciones al final de la frase, entre backticks:
-  - `` `necesita: cálculo` ``: sale solo si el plan tiene esa materia. Temas: `cálculo` y `tesis`.
-  - **Todavía no funcionan** (marcar una frase que las use hace fallar la CI): `` `necesita: analítica` ``, `` `aprobó: Algoritmos 3` `` (sale solo si la persona ya la aprobó) y `` `énfasis: Mecatrónica` `` (sale solo en ese énfasis).
+  - `` `necesita: cálculo` ``: sale solo si el **plan** tiene esa materia. Temas: `cálculo`, `tesis` y `analítica` (Geometría Analítica o Fundamentos de Matemática).
+  - `` `aprobó: Algoritmos 3` ``: sale solo si la persona **ya aprobó** esa materia. Va el nombre o el nombre corto de la grilla; "III" y "3" valen igual. Con `/` se dan alternativas y alcanza con una: `` `aprobó: Redes de Computadoras II / Redes de Computadoras` ``.
+  - `` `énfasis: Mecatrónica` ``: sale solo en ese énfasis (con `/`, en cualquiera de ellos).
+  - Se pueden combinar: tienen que cumplirse todas.
 - Se pueden escribir notas con `>`; la página las ignora.
-- La página lee este archivo directamente (`src/data/frases.ts`). Si algo está mal escrito, como una sigla que no existe o un rango roto, los tests fallan y dicen en qué línea.
+- La página lee este archivo directamente (`src/data/frases.ts`). Si algo está mal escrito, los tests fallan y dicen en qué línea o en qué frase. Pasa con una sigla, un tema, una materia o un énfasis que no existen, con un rango roto, o con una frase que no le saldría a nadie. Se revisan también las propuestas `[ ]`, así que cualquiera se puede marcar sin miedo.
+
+## Para publicar cambios
+
+1. `git switch main && git pull && git switch -c docs/frases`.
+2. Editar este archivo y guardarlo.
+3. Opcional: `npx vitest run src/data` para ver si algo quedó mal escrito antes de subirlo.
+4. `git commit -am "docs(datos): actualizar las frases" && git push -u origin docs/frases && gh pr create --fill`.
+5. Cuando la CI pasa, mergear el PR: a los pocos minutos está en la página.
 
 Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía · IMK Marketing · ISP Sistemas de Producción · IAE Aeronáutica · ICM Ciencias de los Materiales · LCIK Ciencias Informáticas · LEL Electricidad · LCA Ciencias Atmosféricas · LGH Gestión de la Hospitalidad · LCI Ciencias de la Información.
 
@@ -111,10 +121,10 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 ### IIN
 
 - [ ] sobreviví a algo 3 `aprobó: Algoritmos 3`
-- [ ] sobreviví a Cappo `aprobó: ?`
-- [ ] sobreviví a Dávalos `aprobó: ?`
+- [ ] sobreviví a Cappo `aprobó: Algoritmos 3`
+- [ ] sobreviví a Dávalos `aprobó: Redes de Computadoras II / Redes de Computadoras`
 
-> Falta definir qué materia va con cada profe (¿Cappo → Algoritmos 3, Dávalos → Redes?). En el plan 2008, ¿Redes I, Redes II o las dos?
+> Dávalos sale al aprobar Redes II (plan 2008) o Redes de Computadoras (plan 2026, que tiene una sola Redes, equivalente a Redes II).
 
 ## 30–59 %
 

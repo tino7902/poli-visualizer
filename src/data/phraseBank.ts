@@ -1,15 +1,19 @@
 import type { Topic } from './types'
 
 /**
- * A quién le sirve una frase: por defecto, a todos. `needs`: temas que el plan tiene que tener;
- * `only`/`not`: siglas, para los chistes de una carrera que no dependen de una materia.
+ * A quién le sirve una frase: por defecto, a todos.
+ * - `only`/`not`: siglas de carreras.
+ * - `needs`: temas que el plan tiene que tener (`necesita:`).
+ * - `passed`: materias aprobadas (`aprobó:`); cada grupo es una lista de alternativas y alcanza con una.
+ * - `tracks`: énfasis en los que sale (`énfasis:`), con alternativas.
  */
-export type Phrase = string | { text: string; needs?: Topic[]; only?: string[]; not?: string[] }
+export type Phrase =
+  string | { text: string; only?: string[]; not?: string[]; needs?: Topic[]; passed?: string[][]; tracks?: string[] }
 
 export type Range = { min: number; max: number; phrases: Phrase[] }
 
 /** Cómo se escribe cada tema en el .md (sin tildes ni mayúsculas). */
-const TOPIC_NAMES: Record<string, Topic> = { calculo: 'calculo', tesis: 'tesis' }
+const TOPIC_NAMES: Record<string, Topic> = { calculo: 'calculo', tesis: 'tesis', analitica: 'analitica' }
 
 const plain = (s: string) =>
   s
@@ -27,7 +31,11 @@ const TAG_RE = /\s*`([^`:]+):\s*([^`]+)`\s*$/
  * `- [x]` frase activa (las `- [ ]` son propuestas y se ignoran).
  * Tira un error con el número de línea si algo no se entiende.
  */
-export function parsePhraseBank(md: string, siglas: readonly string[]): Range[] {
+export function parsePhraseBank(
+  md: string,
+  siglas: readonly string[],
+  { includeProposals = false }: { includeProposals?: boolean } = {},
+): Range[] {
   const ranges: Range[] = []
   let range: Range | null = null
   let audience: { only?: string[]; not?: string[] } | null = null
@@ -64,22 +72,34 @@ export function parsePhraseBank(md: string, siglas: readonly string[]): Range[] 
       else audience = { only: parseSiglas(who) }
     } else {
       const m = ITEM_RE.exec(line)
-      if (!m || m[1] === ' ') return
+      if (!m || (m[1] === ' ' && !includeProposals)) return
       if (!range) fail('la frase no está dentro de un rango ("## 0–9 %")')
       if (!audience) fail('falta a quién le sale ("### Todas las carreras" o "### IIN, LCIK")')
 
       let text = m[2]
       const needs: Topic[] = []
+      const passed: string[][] = []
+      const tracks: string[] = []
       for (let t = TAG_RE.exec(text); t; t = TAG_RE.exec(text)) {
         const key = plain(t[1])
-        if (key !== 'necesita') fail(`la condición "${t[1]}" todavía no existe`)
-        const topic = TOPIC_NAMES[plain(t[2])]
-        if (!topic) fail(`no existe el tema "${t[2].trim()}"`)
-        needs.unshift(topic)
+        const alts = t[2].split('/').map((a) => a.trim())
+        if (key === 'necesita') {
+          const topic = TOPIC_NAMES[plain(t[2])]
+          if (!topic) fail(`no existe el tema "${t[2].trim()}" (hay: cálculo, tesis, analítica)`)
+          needs.unshift(topic)
+        } else if (key === 'aprobo') passed.unshift(alts)
+        else if (key === 'enfasis') tracks.unshift(...alts)
+        else fail(`la condición "${t[1]}" no existe (hay: necesita, aprobó, énfasis)`)
         text = text.slice(0, t.index)
       }
       text = text.trim()
-      const phrase = { text, ...audience!, ...(needs.length ? { needs } : {}) }
+      const phrase = {
+        text,
+        ...audience!,
+        ...(needs.length ? { needs } : {}),
+        ...(passed.length ? { passed } : {}),
+        ...(tracks.length ? { tracks } : {}),
+      }
       range!.phrases.push(Object.keys(phrase).length === 1 ? text : phrase)
     }
   })

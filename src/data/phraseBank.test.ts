@@ -52,14 +52,33 @@ describe('parsePhraseBank', () => {
     expect(ranges[2].phrases).toEqual([{ text: '{abbr} y no se habla más', needs: ['tesis'] }])
   })
 
+  it('lee aprobó (con alternativas), énfasis y analítica', () => {
+    const [r] = parsePhraseBank(
+      '## 10–89 %\n### IIN\n- [x] hola `aprobó: Redes de Computadoras II / Redes de Computadoras` `énfasis: Mecatrónica` `necesita: Analítica`',
+      SIGLAS,
+    )
+    expect(r.phrases).toEqual([
+      {
+        text: 'hola',
+        only: ['IIN'],
+        passed: [['Redes de Computadoras II', 'Redes de Computadoras']],
+        tracks: ['Mecatrónica'],
+        needs: ['analitica'],
+      },
+    ])
+  })
+
+  it('con includeProposals también lee las propuestas', () => {
+    const texts = (o?: { includeProposals: boolean }) =>
+      parsePhraseBank(md, SIGLAS, o).flatMap((r) => r.phrases.map((f) => (typeof f === 'string' ? f : f.text)))
+    expect(texts()).not.toContain('una propuesta')
+    expect(texts({ includeProposals: true })).toContain('una propuesta')
+  })
+
   it.each([
     ['una sigla que no existe', '## 0–9 %\n### IIM\n- [x] hola', /línea 2.*IIM/],
     ['un tema desconocido', '## 0–9 %\n### Todas las carreras\n- [x] hola `necesita: física`', /línea 3.*física/],
-    [
-      'una condición desconocida',
-      '## 0–9 %\n### Todas las carreras\n- [x] hola `aprobó: Algoritmos 3`',
-      /línea 3.*aprobó/,
-    ],
+    ['una condición desconocida', '## 0–9 %\n### Todas las carreras\n- [x] hola `profe: Cappo`', /línea 3.*profe/],
     ['una frase sin rango', '### Todas las carreras\n- [x] hola', /línea 2/],
     ['una frase sin público', '## 0–9 %\n- [x] hola', /línea 2/],
     ['un rango roto', '## 9–0 %\n### Todas las carreras\n- [x] hola', /línea 1/],
