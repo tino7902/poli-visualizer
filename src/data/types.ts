@@ -60,7 +60,7 @@ export type Plan = {
 }
 
 /** Temas de las frases que solo tienen sentido si el plan los tiene. */
-export type Topic = 'calculo' | 'tesis'
+export type Topic = 'calculo' | 'tesis' | 'analitica'
 
 /** Palabra del título: "soy X% ingeniero" o "soy X% licenciado". */
 export type Degree = 'ingeniero' | 'licenciado'
