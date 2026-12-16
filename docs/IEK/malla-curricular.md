@@ -15,9 +15,9 @@ Sigla: **IEK**. Carrera con **4 énfasis** (2009) / **4 orientaciones** (2026):
 |---|---|
 | `malla vieja IEK.pdf` | "Diagrama de materias correlativas", hecho por la Delegación IEK (no es un documento oficial). Plan viejo (la web lo llama **Plan 2009**). Pág. 1 = CI, pág. 2 = MEC, pág. 3 = TI, pág. 4 = EM. |
 | `IEK_{CI,EM,MEC,TI}-Malla-curricular-2025-grafico.pdf` | Diagramas oficiales del **plan 2026**, uno por orientación. Dicen: "*Los prerrequisitos se encuentran detallados en el proyecto académico*". |
-| `Resol.-26-14-08-00-...IEK-1.pdf` (descargado de la web de la FP, **no** está en esta carpeta; 7 pág.) | Resolución de equivalencias de IEK. **No se leyó** todavía. |
+| `Resol.-26-14-08-00-Por-la-cual-se-aprueba-la-Tabla-de-equivalencia-IEK-1.pdf` (descargado de `https://www.pol.una.py/wp-content/uploads/Resol.-26-14-08-00-Por-la-cual-se-aprueba-la-Tabla-de-equivalencia-IEK-1.pdf`; 7 pág., escaneado) | Res. 26/14/08-00, Acta 1249/29/06/2026 del Consejo Directivo. **Oficial.** Tabla de equivalencias plan 2008 ↔ plan 2026, requisitos de titulación y asignaturas que no se reconocen. **No trae prerrequisitos ni créditos.** Transcripta abajo, en "Equivalencias 2008 → 2026". |
 
-**No se encontró el proyecto académico (CSU) de IEK** en `pol.una.py` (ni en `/carreras/iek` ni en `/proyecto-transformacion-curricular/`). Por eso, a diferencia de IIN/IEL/ISP/IMK/LCIK:
+**No se encontró el proyecto académico (CSU) de IEK** en `pol.una.py` (ni en `/carreras/iek` ni en `/proyecto-transformacion-curricular/`). Revisado de nuevo el 2026-12-16: el enlace "proyecto académico" de `/carreras/iek/` (`wp-content/uploads/IEK.pdf`) es en realidad el certificado de acreditación de la ANEAES (1 página), y no aparece un `IEK_CSU.pdf` ni `IEK-SL_CSU.pdf` en buscadores. Para tener prerrequisitos oficiales hay que pedirle el proyecto académico al departamento de IEK o a la Delegación. Por eso, a diferencia de IIN/IEL/ISP/IMK/LCIK:
 
 - **No hay créditos** por asignatura para el 2026 (ni para el 2009).
 - Los prerrequisitos del 2026 se leyeron de las **flechas** de los diagramas, que son enredadas: tomar como provisorios. Los dudosos van con `(?)`.
@@ -347,6 +347,143 @@ Por semestre (EM): 6.º tiene 7 materias (las 6 comunes + Biología 1); 8.º tie
 
 ---
 
-## Correspondencias 2009 → 2026
+## Equivalencias 2008 → 2026 (oficial)
 
-No hay tabla oficial a mano (la resolución de equivalencias de IEK no se leyó). Por nombre, a grandes rasgos: Cálculo 1 → Cálculo de una Variable; Cálculo 2 → Cálculo de Varias Variables; Física 1 → Fundamentos de Mecánica; Física 2 → Electricidad y Magnetismo; Circuitos Eléctricos 1/2 → Análisis de Circuitos Eléctricos I/II; Electrónica 1/2 → Electrónica I/II; Electrónica Digital 1/2 → Electrónica Digital I/II; Sistemas de Control 1/2 → Sistemas de Control Continuo/Discreto (?); Estadística → Estadística y Probabilidad; Algoritmo/Programación → Fundamentos de Programación/Estructura de Datos (?). Para algo confiable hace falta la resolución o el proyecto académico.
+Fuente: Res. 26/14/08-00, Acta 1249/29/06/2026 del Consejo Directivo de la FP (`Resol.-26-14-08-00-...-IEK-1.pdf`), Anexo 02. Transcripta a mano de un escaneo: los nombres van como están en el documento, con sus errores ("Diseño Asistido por Computador", "Elementos de Máquina"). DE = departamento (DCB, DEI, DG; DEE = Electricidad y Electrónica).
+
+Cosas para tener en cuenta:
+
+- La resolución llama **"plan 2008"** al plan viejo; la web de la carrera y este doc le dicen **2009**. Es el mismo plan.
+- Los **nombres oficiales del plan viejo no coinciden** con los del diagrama de la Delegación que usa la sección "Plan 2009" de arriba: la resolución numera Cálculo I–VI y Física I–VII y les pone nivel (p. ej. "Cálculo II", nivel 2 → Cálculo de una Variable; "Física V", nivel 4 → Conductores y Semiconductores). No se cambió el plan 2009 del sitio por esto.
+- Equivalencia automática solo si el estudiante cumple **todos los prerrequisitos del plan 2026** (art. 26/14/08-03); si no, la pide al Departamento de Aprendizaje (art. -04). Hay que hacer antes el cambio de plan (art. -02).
+- **No trae prerrequisitos ni créditos.** Confirma que el plan 2026 tiene un solo **Procesos de Manufactura** (8.º sem), lo que apoya que la caja doble del diagrama de MEC es un error.
+- "Sistemas de Radioenlaces" no tiene semestre en la tabla.
+
+### 1) Tabla de equivalencias
+
+| Nivel 2008 | Asignatura 2008 | DE | Sem 2026 | Asignatura 2026 | DE | Tipo |
+|---|---|---|---|---|---|---|
+| 1 | Geometría Analítica y Vectores | DCB | 1 | Geometría Analítica y Vectores | DCB | Equivalente |
+| 2 | Cálculo II | DCB | 1 | Cálculo de una Variable | DCB | Equivalente |
+| 2 | Física I | DCB | 1 | Fundamentos de Mecánica | DCB | Equivalente |
+| 1 | Comunicación Oral y Escrita | DG | 1 | Comunicación Oral y Escrita | DG | Equivalente |
+| 1 | Álgebra | DCB | 2 | Álgebra Lineal | DCB | No equivalente |
+| 3 | Cálculo IV | DCB | 2 | Cálculo de Varias Variables | DCB | Equivalente |
+| 2 | Física II | DCB | 2 | Electricidad y Magnetismo | DCB | Equivalente |
+| 2 | Química | DCB | 2 | Química Orgánica e Inorgánica | DCB | Equivalente |
+| 2 | Idioma II | DG | 2 | Inglés Profesional | DG | Equivalente |
+| 3 | Diseño Asistido por Computadora | DEE | 2 | Diseño Asistido por Computador | DEE | Equivalente |
+| 5 | Dibujo Técnico Mecánico | DEE | — | *sustituida* | — | Reconocida como electiva |
+| 6 | Programación | DEI | 3 | Fundamentos de Programación | DEI | Equivalente |
+| 3 | Cálculo III | DCB | 3 | Ecuaciones Diferenciales | DCB | Equivalente |
+| 3 | Física III | DCB | 3 | Oscilaciones y Ondas | DCB | Equivalente |
+| 5 | Estadística | DCB | 3 | Estadística y Probabilidad | DCB | Equivalente |
+| 4 | Física V | DCB | 3 | Conductores y Semiconductores | DCB | Equivalente |
+| 3 | Circuitos Eléctricos I | DEE | 3 | Análisis de Circuitos Eléctricos I | DEE | Equivalente |
+| 4 | Física IV | DCB | 4 | Termodinámica Clásica y Estadística | DCB | Equivalente |
+| 5 | Cálculo VI | DCB | 4 | Cálculo Avanzado | DCB | Equivalente |
+| — | *no se contempla en el plan* | — | 4 | Estructura de Datos y Entornos de Programación | DEI | No aplica |
+| — | *no se contempla en el plan* | — | 4 | Métodos Numéricos | DCB | No aplica |
+| 4 | Electrónica I | DEE | 4 | Electrónica I | DEE | Equivalente |
+| 4 | Circuitos Eléctricos II | DEE | 4 | Análisis de Circuitos Eléctricos II | DEE | Equivalente |
+| 7 | Sistemas de Control II | DEE | 5 | Sistemas de Control Continuo | DEE | Equivalente |
+| 9 | Simulación de Sistemas Dinámicos | DEE | 5 | Sistemas de Control Continuo | DEE | Equivalente |
+| 6 | Física VII | DCB | 5 | Electromagnetismo | DCB | Equivalente |
+| 5 | Electrónica II | DEE | 5 | Electrónica II | DEE | Equivalente |
+| 6 | Principios de Metrología Industrial | DEE | 5 | Metrología Científica e Industrial | DEE | Equivalente |
+| 3 | Principios de Electrónica | DEE | — | *sustituida* | — | Reconocida como electiva |
+| 5 | Electrónica Digital I | DEE | 5 | Electrónica Digital I | DEE | Equivalente |
+| 6 | Electrónica Digital | DEE | 5 | Electrónica Digital I | DEE | Equivalente |
+| 6 | Mecánica de Fluidos | DCB | 5 | Fenómenos de Transporte | DCB | Equivalente |
+| — | *no se contempla en el plan* | — | 5 | Base de Datos y Programación Web | DEI | No aplica |
+| 6 | Biología I | DCB | 5 | Biología Aplicada a la Ingeniería | DEE | Equivalente |
+| 6 | Electrónica Digital II | DEE | 6 | Electrónica Digital II | DEE | Equivalente |
+| — | *no se contempla en el plan* | — | 6 | Sistemas de Control Discreto | DEE | No aplica |
+| 7 | Principios de Sensores y Actuadores | DEE | 6 | Sensores y Actuadores | DEE | Equivalente |
+| 6 | Máquinas Eléctricas | DEE | 6 | Máquinas Eléctricas | DEE | Equivalente |
+| 7 | Automatización Industrial | DEE | 6 | Máquinas Eléctricas | DEE | Equivalente |
+| 8 | Instrumentación y Control Industrial | DEE | 6 | Instrumentación y Control Industrial | DEE | Equivalente |
+| 6 | Electrónica III | DEE | 6 | Convertidores de Potencia | DEE | No equivalente |
+| 5 | Electrónica Aplicada | DEE | 6 | Convertidores de Potencia | DEE | No equivalente |
+| 7 | Biología II | DCB | 6 | Anatomía y Fisiología Aplicada a la Ingeniería | DEE | Equivalente |
+| 8 | Protocolos de Comunicación II | DEE | 6 | Protocolos de Comunicación | DEE | Equivalente |
+| 8 | Modulación II | DEE | 6 | Análisis de Señales | DEE | Equivalente |
+| — | *no se contempla en el plan* | — | 6 | Mecánica de Materiales | DCB | No aplica |
+| — | *no se contempla en el plan* | — | 7 | Resistencia de Materiales | DCB | No aplica |
+| 10 | Ingeniería de Materiales | DEE | 8 | Métodos de Manufactura Industrial | DEE | Equivalente |
+| 7 | Sistemas Digitales I | DEE | 7 | Sistemas Digitales | DEE | Equivalente |
+| 7 | Microcontroladores | DEE | 7 | Sistemas Digitales | DEE | Equivalente |
+| 9 | Arquitectura de Microcomputadoras | DEE | — | *sustituida* | — | Reconocida como electiva |
+| 8 | Neumática e Hidráulica Industrial | DEE | 7 | Neumática | DEE | Equivalente |
+| 7 | Controladores Programables I | DEE | 7 | Controladores Programables | DEE | Equivalente |
+| 7 | Control Automático I | DEE | 7 | Controladores Programables | DEE | Equivalente |
+| 9 | Instalaciones Eléctricas II | DEE | 7 | Sistemas Eléctricos | DEE | Equivalente |
+| 9 | Control Avanzado | DEE | 7 | Redes y Protocolos de Comunicación | DEE | Equivalente |
+| — | *no se contempla en el plan* | — | 7 | Previsión y Seguridad en el Trabajo | DG | No aplica |
+| 5 | Física VI | DCB | 7 | Mecánica Clásica | DCB | Equivalente |
+| 9 | Comunicaciones Ópticas | DEE | 7 | Comunicaciones Ópticas | DEE | Equivalente |
+| — | *no se contempla en el plan* | — | 7 | Computación en la Nube | DEI | No aplica |
+| — | *no se contempla en el plan* | — | 7 | Comunicaciones Móviles | DEE | No aplica |
+| 8 | Redes de Datos I | DEE | 7 | Redes de Datos | DEE | Equivalente |
+| 8 | Bioseguridad | DCB | 7 | Bioseguridad | DEE | Equivalente |
+| 7 | Reología | DCB | 7 | Biomecánica de Fluidos | DCB | Equivalente |
+| 8 | Química Clínica y Técnicas de Laboratorio | DEE | 7 | Instrumentación de Laboratorios Clínicos | DEE | Equivalente |
+| 7 | Electrónica Médica I | DEE | 7 | Instrumentación Biomédica | DEE | Equivalente |
+| 7 | Mecánica | DEE | 7 | Fundamentos de Biomateriales | DCB | No equivalente |
+| 9 | Derecho | DG | 8 | Derecho | DG | Equivalente |
+| 8 | Sistemas Digitales II | DEE | 8 | Sistemas Embebidos | DEE | Equivalente |
+| 8 | Sistemas de Potencia I | DEE | 8 | Electricidad de Potencia | DEE | Equivalente |
+| 10 | Planeamiento y Control de la Producción | DG | 8 | Planeamiento y Control de la Producción | DG | Equivalente |
+| 8 | Controladores Programables II | DEE | 8 | Controladores Programables Avanzados | DEE | Equivalente |
+| 8 | Control Automático II | DEE | 8 | Controladores Programables Avanzados | DEE | Equivalente |
+| 9 | Sistema de Manufactura Flexible | DEE | — | *sustituida* | — | Reconocida como electiva |
+| 8 | Máquinas a Control Numérico Computarizado | DEE | 8 | Procesos de Manufactura | DEE | Equivalente (las dos juntas) |
+| 8 | Manufactura con Máquinas Convencionales | DEE | 8 | Procesos de Manufactura | DEE | Equivalente (las dos juntas) |
+| 7 | Elementos de Máquinas | DEE | 8 | Elementos de Máquina | DEE | Equivalente |
+| — | *no se contempla en el plan* | — | 8 | Procesamiento Digital de Señales e Imágenes Biomédicas | DEE | No aplica |
+| 8 | Electrónica Médica II | DEE | 8 | Equipamientos de Diagnóstico y Monitoreo | DEE | Equivalente |
+| 9 | Diagnóstico por Imágenes | DEE | 8 | Equipamientos de Diagnóstico por Imágenes | DEE | Equivalente |
+| — | *no se contempla en el plan* | — | 8 | Ingeniería Hospitalaria | DEE | No aplica |
+| — | *no se contempla en el plan* | — | 8 | Redes Inalámbricas | DEE | No aplica |
+| 9 | Comunicaciones por Satélite | DEE | (vacío) | Sistemas de Radioenlaces | DEE | Equivalente |
+| — | *no se contempla en el plan* | — | 8 | Centros de Datos | DEI | No aplica |
+| 9 | Redes de Datos II | DEE | 9 | Redes WAN | DEE | Equivalente |
+| — | *no se contempla en el plan* | — | 9 | Organización y Servicios Industriales | DEE | No aplica |
+| 9 | Sistemas Informáticos para Automatización y Control Industrial | DEE | 9 | Sistemas de Supervisión y Control | DEE | Equivalente |
+| 7 | Diseño de Elementos de Máquinas | DEE | — | *sustituida* | — | Reconocida como electiva |
+| 7 | Métodos de los Elementos Finitos | DEE | — | *sustituida* | — | Reconocida como electiva |
+| 8 | Diseño y Manufactura Asistido por Computadora | DEE | 9 | Diseño y Manufactura Asistida por Computador | DEE | Equivalente |
+| 8 | Robótica | DEE | 9 | Robótica | DEE | Equivalente |
+| 8 | Sistemas de TX y RX de Televisión | DEE | 9 | Procesamiento y Distribución de Audio y Video | DEE | Equivalente |
+| 9 | Organización Hospitalaria | DEE | 9 | Ingeniería Clínica | DEE | Equivalente |
+| 9 | Electrónica Médica III | DEE | 9 | Equipamientos de Terapia y Rehabilitación | DEE | Equivalente |
+| — | *no se contempla en el plan* | — | 9 | Informática Médica | DEE | No equivalente |
+| 1 | Desarrollo del Emprendedorismo | DG | — | Liderazgo y Emprendedorismo | DG | Equivalente como optativa |
+| 10 | Economía y Finanzas | DG | — | Gestión de Proyecto | DG | Equivalente como optativa |
+| 10 | Administración y Recursos Humanos | DG | — | Gestión Empresarial | DG | Equivalente como optativa |
+| 10 | Evaluación de Proyectos | DG | 10 | Emprendimientos en TI | DG | Equivalente |
+| 1 | Informática Aplicada | DEI | — | Informática Aplicada (optativa) | DEI | Equivalente como optativa |
+| 6 | Metodología de la Investigación | DG | — | Metodología de la Investigación Científica (optativa) | DG | Equivalente como optativa |
+| 9 | Inteligencia Artificial | DEE | — | Inteligencia Artificial (electiva) | DEI | Equivalente como electiva |
+| 10 | Sistemas de Mejoramiento Ambiental | DCB | — | Sistemas de Mejoramiento Ambiental (electiva) | DCB | Equivalente como electiva |
+| 7 | Sistemas Operativos para Microcomputadoras | DEE | — | *sustituida* | — | Reconocida como electiva |
+| 8 | Proyectos de Sistemas Mecatrónicos I | DEE | — | *sustituida* | — | Reconocida como electiva |
+| 9 | Proyectos de Sistemas Mecatrónicos II | DEE | — | *sustituida* | — | Reconocida como electiva |
+
+### 2) Requisitos de titulación
+
+| Plan 2008 | Oferta 2008 | Plan 2026 | Oferta 2026 | Observación |
+|---|---|---|---|---|
+| Pasantía Curricular | Requisito de titulación / 240 h reloj | Pasantía Profesional Supervisada | Requisito de titulación / 305 h reloj | Se reconocen las horas acreditadas en el plan 2008 en HTI. Acreditación de 5 h en HTD. |
+| Proyecto de Trabajo de Grado | Anteproyecto de Trabajo de Grado, énfasis CI / requisito de titulación | Trabajo de Grado | Anteproyecto de Trabajo de Grado / asignatura | Equivalente |
+| Proyecto de Trabajo de Grado | Anteproyecto de Trabajo de Grado, énfasis TI / requisito de titulación | Trabajo de Grado | Anteproyecto de Trabajo de Grado / asignatura | Equivalente |
+| Proyecto de Trabajo de Grado | Anteproyecto de Trabajo de Grado, énfasis EM / requisito de titulación | Trabajo de Grado | Anteproyecto de Trabajo de Grado / asignatura | Equivalente |
+| Proyecto de Trabajo de Grado | Proyecto de Sistemas Mecatrónicos II, énfasis MEC / requisito de titulación | Trabajo de Grado | Anteproyecto de Trabajo de Grado / asignatura | Equivalente |
+| Proyecto de Trabajo de Grado | Proyecto / requisito de titulación | Trabajo de Grado | Trabajo de Grado / requisito de titulación | No aplica |
+| Extensión Universitaria | Requisito de titulación / 90 h reloj | Extensión Universitaria | Requisito de titulación / 35 h reloj | Se reconocen las horas acreditadas en el plan 2008 en HTI, según normativa vigente. Acreditación de 5 h en HTD. |
+
+Ojo: acá el **Anteproyecto** figura como **asignatura** del plan 2026 y el **Trabajo de Grado** como **requisito de titulación**. En el sitio, el Trabajo de Grado de los planes 2026 es una materia (decisión del usuario, igual en todas las carreras).
+
+### 3) Asignaturas del plan 2008 que no se reconocen después
+
+No se pueden usar para otros reconocimientos, equivalencias ni como electivas/optativas, porque ya se fusionaron por correlatividad: Cálculo I (DCB), Idioma I (DG), Dibujo Técnico (DEE), Algoritmo (DEI), Cálculo V (DCB), Sistemas de Control I, Modelado de Sistemas Físicos, Protocolos de Comunicación I, Modulación I, Instalaciones Eléctricas I, Microondas, Sistemas de TX y RX de Radio, Óptica (todas DEE).
