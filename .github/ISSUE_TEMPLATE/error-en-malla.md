@@ -13,4 +13,4 @@ labels: datos
 
 **Qué debería decir**:
 
-**Fuente** (malla, resolución, captura del SIA, etc.):
+**Fuente** (malla, resolución, captura, etc.):
