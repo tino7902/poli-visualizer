@@ -61,9 +61,9 @@ const PERIODS: AnnualPeriod[] = ['feb-jul', 'jul-dic']
 
 /**
  * ¿Rendir el final de una materia con firma ocupa un lugar del tope de materias por período?
- * Decisión provisoria de Tino (2026-12-17): sí, pero no está seguro. Si resulta que no, cambiar esto.
+ * Tino (2026-12-17): parece que no, pero no es información oficial. Si resulta que sí, cambiar esto.
  */
-export const SIGNED_COUNTS_TO_CAP = true
+export const SIGNED_COUNTS_TO_CAP = false
 
 /** Con datos para planificar, prerrequisitos cargados y ninguno dudoso (para no recomendar algo mal). */
 export function canPlan(plan: Plan): boolean {
