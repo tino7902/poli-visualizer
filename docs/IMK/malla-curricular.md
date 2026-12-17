@@ -104,13 +104,15 @@ Ningún documento marca materias anuales para IMK.
 ## Plan 2008 (vigente)
 
 - 68 asignaturas (cuenta Pasantías I y II y Taller de Tesis como asignaturas), 4.167 horas. Extensión: 90 h. Pasantía: 225 h.
-- **Sin créditos por materia** en ningún documento, aunque las electivas piden "% de los créditos".
+- **Créditos**: ningún documento oficial los publica. Se usa 1 crédito = 1 hora semanal, como en la planilla de alumnos `Creditos y Correlatividad (Nombre).xlsx` (Google Drive, dic. 2026), que da esos créditos para las 66 materias (las pasantías no suman) y un total de **321**. La planilla fija los umbrales en 60 % = **191** y 70 % = **224** créditos, que se usan tal cual aunque 60 % de 321 sería 192.
 - Trabajo final: Proyecto Final de Grado (según Reglamento General de Proyecto de Tesis de Grado de la FP-UNA), sin horas.
 - Prerrequisitos: columna "Plan 2008" de la Tabla 11 del proyecto académico 2026. `Cód.` y `h/sem` (horas semanales; las pasantías, horas totales) salen del plan original de 2006, que tiene las mismas materias en los mismos semestres.
 - Diferencias con el plan 2006: ahí Derecho pedía Administración II (en 2008, ninguno), Matemática Financiera pedía solo Física I, Electivas IV y V no tenían prerrequisito, y el Taller de Tesis tenía una nota (`**`) sin resolver.
 - Optativa mencionada: Metodología de la Investigación.
 
-| Cód. | Sem | Asignatura | Prerrequisitos (2008) | h/sem |
+Prerrequisitos en los que la planilla de alumnos difiere de la Tabla 11 (no se usan; la Tabla 11 es oficial): Estadística I (Cálculo I, Álgebra), Física I (Cálculo I), Matemática Financiera (ninguno), Física II (Física I), Gerencia de Ventas (Gestión de Marketing), Finanzas (Estadística II), Estados Financieros (vacío), Costos y Presupuestos (Contabilidad, Matemática Financiera), Taller Publicitario I (Marketing Estratégico, Investigación de Mercado), Gerencia de Producto (Marketing Estratégico, Investigación de Mercado), Estrategia de Precios (Conducta del Consumidor, Costos y Presupuestos), Comportamiento y Gestión de Clientes (Estrategia de Precios), Diseño e Implementación del Plan de Marketing (70 % de los créditos). La planilla también dice pasantía de 240 h.
+
+| Cód. | Sem | Asignatura | Prerrequisitos (2008) | h/sem = créd. |
 |---|---|---|---|---|
 | 1.1 | 1 | Geometría Analítica y Vectores | — | 6 |
 | 1.2 | 1 | Álgebra | — | 6 |
