@@ -7,7 +7,7 @@ labels: datos
 
 **Carrera, malla y énfasis** (ej.: IAE, plan 2012):
 
-**Qué documento es** (malla curricular, proyecto académico, resolución, captura del SIA…):
+**Qué documento es** (malla curricular, proyecto académico, resolución, captura…):
 
 **Dónde lo conseguiste** (link, secretaría, centro de estudiantes…):
 
