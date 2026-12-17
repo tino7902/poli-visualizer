@@ -38,6 +38,10 @@ export default function PlanView({ plan, approved, signed, signedAnswered, onSig
       !sections['feb-jul']?.[s.id] &&
       !sections['jul-dic']?.[s.id],
   ).length
+  // Secuencias que todavía no terminó (con nombres), para explicarlas.
+  const sequences = (plan.planner!.sequences ?? [])
+    .filter((seq) => seq.some((id) => !approved.has(id)))
+    .map((seq) => seq.map((id) => subjectById(plan, id)?.name ?? id))
 
   return (
     <div className="space-y-5">
@@ -83,6 +87,13 @@ export default function PlanView({ plan, approved, signed, signedAnswered, onSig
               {noTimes > 0 &&
                 ` ${noTimes === 1 ? 'Una materia todavía no tiene' : `${noTimes} materias todavía no tienen`} horario publicado: con ${noTimes === 1 ? 'esa' : 'esas'} no se revisan los choques.`}
             </p>
+            {sequences.length > 0 && (
+              <p className="text-sm text-mute">
+                {sched.brokeSequences
+                  ? `No se pudo poner seguidas ${sequences.map(listAnd).join('; ')}, como convendría.`
+                  : `Pone seguidas ${sequences.map(listAnd).join('; ')}: son un mismo proyecto con los mismos compañeros.`}
+              </p>
+            )}
           </>
         )}
         {sched.stuck.length > 0 && (
@@ -302,6 +313,11 @@ function SignedPicker({
       </div>
     </section>
   )
+}
+
+function listAnd(items: string[]): string {
+  if (items.length <= 1) return items.join('')
+  return `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`
 }
 
 function listJoin(items: string[]): string {

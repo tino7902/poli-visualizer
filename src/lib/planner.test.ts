@@ -75,6 +75,17 @@ function expectValid(plan: Plan, approved: ReadonlySet<string>, sched: Schedule,
     }
   }
   for (const s of plan.subjects) if (!sched.stuck.includes(s.id)) expect(done.has(s.id), s.id).toBe(true)
+  // Secuencias: la siguiente va en el período siguiente.
+  if (!sched.brokeSequences) {
+    const when = new Map(sched.terms.flatMap((t, k) => t.subjects.map((id) => [id, k] as const)))
+    for (const seq of opts.sequences ?? plan.planner?.sequences ?? []) {
+      for (let k = 0; k + 1 < seq.length; k++) {
+        const [a, b] = [seq[k], seq[k + 1]]
+        if (!when.has(a) || signed.has(a) || signed.has(b)) continue
+        expect(when.get(b), `${b} tiene que ir justo después de ${a}`).toBe(when.get(a)! + 1)
+      }
+    }
+  }
 }
 
 describe('nextTerm', () => {
@@ -230,6 +241,45 @@ describe('planSchedule', () => {
     ])
   })
 
+  it('cursa seguidas las materias de una secuencia', () => {
+    // Sin secuencia, b se adelanta y c queda para el final; con secuencia, a → c seguidas.
+    const plan = toy([subj('a'), subj('b'), subj('c', { prereqs: ['a'] }), subj('d')], 2, {
+      planner: { maxPerTerm: 2, sequences: [['a', 'c']] },
+    })
+    const s = planSchedule(plan, new Set(), FEB)
+    expectValid(plan, new Set(), s)
+    expect(s.brokeSequences).toBeUndefined()
+  })
+
+  it('no empieza una secuencia si la siguiente no va a poder ir en el período siguiente', () => {
+    // c pide a y b; b recién se puede en el 2.º período: a tiene que esperar a ir junto con b.
+    const plan = toy([subj('x'), subj('b', { prereqs: ['x'] }), subj('a'), subj('c', { prereqs: ['a', 'b'] })], 3, {
+      planner: { maxPerTerm: 3, sequences: [['a', 'c']] },
+    })
+    const s = planSchedule(plan, new Set(), FEB)
+    expectValid(plan, new Set(), s)
+    expect(s.terms.map((t) => t.subjects)).toEqual([['x'], ['b', 'a'], ['c']])
+  })
+
+  it('una materia con firma no encadena', () => {
+    const plan = toy([subj('a'), subj('c', { prereqs: ['a'] }), subj('z', { annual: 'jul-dic' })], 1, {
+      planner: { maxPerTerm: 1, sequences: [['a', 'c']] },
+    })
+    const opts = { signed: new Set(['a']) }
+    expectValid(plan, new Set(), planSchedule(plan, new Set(), FEB, opts), opts)
+  })
+
+  it('si la secuencia no se puede respetar, planifica sin ella', () => {
+    // c (de la secuencia) es anual del mismo período que a: nunca puede ir justo después.
+    const plan = toy([subj('a', { annual: 'feb-jul' }), subj('c', { prereqs: ['a'], annual: 'feb-jul' })], 1, {
+      planner: { maxPerTerm: 1, sequences: [['a', 'c']] },
+    })
+    const s = planSchedule(plan, new Set(), FEB)
+    expect(s.brokeSequences).toBe(true)
+    expect(s.stuck).toEqual([])
+    expect(s.terms.map((t) => t.subjects)).toEqual([['a'], [], ['c']])
+  })
+
   it('no pone más electivas que opciones en el período', () => {
     const plan = toy([subj('e1', { kind: 'electiva' }), subj('e2', { kind: 'electiva' })], 6, {
       planner: { maxPerTerm: 6, options: { electiva: [{ name: 'Solo feb', annual: 'feb-jul' }, { name: 'Siempre' }] } },
@@ -283,6 +333,19 @@ describe('planes reales', () => {
     const opts = { sections: planSections(plan2008) }
     const s = planSchedule(plan2008, approved, JUL, opts)
     expectValid(plan2008, approved, s, opts)
+  })
+
+  it('iin-2008: Ingeniería de Software I, II y III van seguidas desde cualquier punto', () => {
+    expect(plan2008.planner?.sequences).toEqual([['6.3', '7.4', '8.4']])
+    const opts = { sections: planSections(plan2008) }
+    for (const upTo of [0, 2, 4, 5, 6, 7]) {
+      const approved = new Set(plan2008.subjects.filter((s) => s.semester <= upTo).map((s) => s.id))
+      for (const start of [FEB, JUL]) {
+        const s = planSchedule(plan2008, approved, start, opts)
+        expect(s.brokeSequences, `hasta ${upTo}º`).toBeUndefined()
+        expectValid(plan2008, approved, s, opts)
+      }
+    }
   })
 
   it('iin-2008: las electivas tienen opciones en los dos períodos', () => {

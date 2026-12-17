@@ -12,6 +12,8 @@ import { assignSections, type Section, type Sections } from './timetable'
 // - si hay horarios (`opts.sections`), tiene que haber una sección de cada materia sin que se pisen;
 // - las materias con firma (`opts.signed`) solo se rinden: van en cualquier período, no chocan con
 //   nada y cuentan para el tope si `SIGNED_COUNTS_TO_CAP`;
+// - las materias de una secuencia (`plan.planner.sequences`) van en períodos seguidos: si se cursa una,
+//   la siguiente va sí o sí en el período siguiente (si no se puede, se planifica sin secuencias);
 // - se supone que se aprueba todo lo que se cursa.
 //
 // Es calendarizar con precedencias y capacidad, que en general es NP-duro. Con ~60 materias alcanza
@@ -36,6 +38,8 @@ export type Schedule = {
   optimal: boolean
   /** Materias que nunca quedan habilitadas (p. ej., créditos mínimos imposibles). */
   stuck: string[]
+  /** No se pudieron respetar las secuencias y se planificó sin ellas. */
+  brokeSequences?: boolean
 }
 
 export type PlanOpts = {
@@ -47,6 +51,8 @@ export type PlanOpts = {
   signed?: ReadonlySet<string>
   /** Por defecto, `SIGNED_COUNTS_TO_CAP`. */
   signedCountsToCap?: boolean
+  /** Por defecto, las de `plan.planner.sequences`. */
+  sequences?: string[][]
   /** Secciones con horario de cada materia, por período. Las materias que no están no chocan. */
   sections?: Partial<Record<AnnualPeriod, Sections>>
 }
@@ -122,6 +128,8 @@ type Ctx = {
   free: boolean[]
   /** secs[i][p]: secciones con horario, o undefined si no hay datos (o tiene firma). */
   secs: [Section[] | undefined, Section[] | undefined][]
+  /** Secuencias: la que va en el período siguiente si se cursa esta, o -1. */
+  next: number[]
   /** ¿Se pueden cursar juntas sin que se pisen? Por período y conjunto. */
   timeCache: Map<string, boolean>
 }
@@ -207,12 +215,27 @@ function buildCtx(plan: Plan, cap: number, opts: PlanOpts): Ctx {
     descendants,
     signed,
     free: signed.map((x) => x && !(opts.signedCountsToCap ?? SIGNED_COUNTS_TO_CAP)),
+    next: chainNext(ids, signed, opts.sequences ?? plan.planner?.sequences ?? []),
     secs,
     timeCache: new Map(),
   }
 }
 
-type State = { done: boolean[]; earned: number; period: number }
+/** Con firma no hay proyecto que seguir: esas no encadenan. */
+function chainNext(ids: string[], signed: boolean[], sequences: string[][]): number[] {
+  const next = ids.map(() => -1)
+  for (const seq of sequences) {
+    const idx = seq.map((id) => ids.indexOf(id))
+    for (let k = 0; k + 1 < idx.length; k++) {
+      const [a, b] = [idx[k], idx[k + 1]]
+      if (a >= 0 && b >= 0 && !signed[a] && !signed[b]) next[a] = b
+    }
+  }
+  return next
+}
+
+/** `forced`: las que sí o sí van en este período porque se cursó la anterior de su secuencia. */
+type State = { done: boolean[]; earned: number; period: number; forced: number[] }
 
 function candidates(ctx: Ctx, st: State): number[] {
   const out: number[] = []
@@ -220,11 +243,14 @@ function candidates(ctx: Ctx, st: State): number[] {
     if (st.done[i] || !ctx.offered[i][st.period] || st.earned < ctx.minCr[i]) continue
     if (ctx.pre[i].every((p) => st.done[p])) out.push(i)
   }
-  // Prioridad: camino crítico, anuales que se pierden, las que más habilitan, más créditos.
+  // Prioridad: las obligadas por una secuencia, camino crítico, anuales que se pierden, las que más
+  // habilitan, más créditos.
   const p = st.period
   const onlyNow = (i: number) => (ctx.offered[i][1 - p] ? 0 : 1)
+  const forced = (i: number) => (st.forced.includes(i) ? 1 : 0)
   return out.sort(
     (a, b) =>
+      forced(b) - forced(a) ||
       ctx.tail[b][p] - ctx.tail[a][p] ||
       onlyNow(b) - onlyNow(a) ||
       ctx.descendants[b] - ctx.descendants[a] ||
@@ -260,16 +286,34 @@ function fitsTimes(ctx: Ctx, pick: number[], period: number): boolean {
   return ok
 }
 
-/** ¿Se puede cursar todo `pick` en el período? Tope, tipos y horarios. */
-function fits(ctx: Ctx, pick: number[], period: number): boolean {
+/**
+ * Si se cursa una materia de una secuencia, la siguiente tiene que poder ir en el período siguiente: se
+ * dicta en esa paridad y el resto de sus prerrequisitos ya están o se cursan ahora.
+ */
+function fitsChains(ctx: Ctx, st: State, pick: number[]): boolean {
+  for (const i of pick) {
+    const j = ctx.next[i]
+    if (j < 0 || st.done[j]) continue
+    if (!ctx.offered[j][1 - st.period]) return false
+    if (!ctx.pre[j].every((q) => q === i || st.done[q] || pick.includes(q))) return false
+  }
+  return true
+}
+
+/** ¿Se puede cursar todo `pick` en el período? Tope, tipos, horarios y secuencias. */
+function fits(ctx: Ctx, st: State, pick: number[]): boolean {
+  const period = st.period
   return (
-    pick.filter((i) => !ctx.free[i]).length <= ctx.cap && fitsKinds(ctx, pick, period) && fitsTimes(ctx, pick, period)
+    pick.filter((i) => !ctx.free[i]).length <= ctx.cap &&
+    fitsKinds(ctx, pick, period) &&
+    fitsTimes(ctx, pick, period) &&
+    fitsChains(ctx, st, pick)
   )
 }
 
-function greedyPick(ctx: Ctx, cands: number[], period: number): number[] {
+function greedyPick(ctx: Ctx, st: State, cands: number[]): number[] {
   const pick: number[] = []
-  for (const i of cands) if (fits(ctx, [...pick, i], period)) pick.push(i)
+  for (const i of cands) if (fits(ctx, st, [...pick, i])) pick.push(i)
   return pick
 }
 
@@ -280,7 +324,8 @@ function apply(ctx: Ctx, st: State, pick: number[]): State {
     done[i] = true
     earned += ctx.credits[i]
   }
-  return { done, earned, period: 1 - st.period }
+  const forced = pick.map((i) => ctx.next[i]).filter((j) => j >= 0 && !done[j])
+  return { done, earned, period: 1 - st.period, forced }
 }
 
 /** Cota inferior de períodos que faltan: cadena más larga (con la paridad de las anuales) y volumen. */
@@ -304,21 +349,36 @@ function lowerBound(ctx: Ctx, st: State, left: number): number {
  * Los conjuntos que se pueden cursar juntos y a los que no se les puede sumar ninguna otra: cursar más
  * nunca empeora, así que no hace falta probar los demás. Los más grandes salen primero.
  */
-function* maximalPicks(ctx: Ctx, cands: number[], period: number, n = 0, acc: number[] = []): Generator<number[]> {
-  if (n === cands.length) {
-    if (cands.every((c) => acc.includes(c) || !fits(ctx, [...acc, c], period))) yield acc.slice()
-    return
+function* maximalPicks(ctx: Ctx, st: State, cands: number[]): Generator<number[]> {
+  // Las obligadas por una secuencia van siempre.
+  const forced = cands.filter((c) => st.forced.includes(c))
+  if (!fits(ctx, st, forced)) return
+  const rest = cands.filter((c) => !forced.includes(c))
+  function* go(n: number, acc: number[]): Generator<number[]> {
+    if (n === rest.length) {
+      if (rest.every((c) => acc.includes(c) || !fits(ctx, st, [...acc, c]))) yield acc.slice()
+      return
+    }
+    const c = rest[n]
+    if (fits(ctx, st, [...acc, c])) {
+      acc.push(c)
+      yield* go(n + 1, acc)
+      acc.pop()
+    }
+    yield* go(n + 1, acc)
   }
-  const c = cands[n]
-  if (fits(ctx, [...acc, c], period)) {
-    acc.push(c)
-    yield* maximalPicks(ctx, cands, period, n + 1, acc)
-    acc.pop()
-  }
-  yield* maximalPicks(ctx, cands, period, n + 1, acc)
+  yield* go(0, forced)
 }
 
 export function planSchedule(plan: Plan, approved: ReadonlySet<string>, start: Term, opts: PlanOpts = {}): Schedule {
+  const first = planOnce(plan, approved, start, opts)
+  if (!first.stuck.length) return first
+  // Las secuencias son "en lo posible": si con ellas queda algo sin ubicar, sin ellas.
+  const loose = planOnce(plan, approved, start, { ...opts, sequences: [] })
+  return loose.stuck.length < first.stuck.length ? { ...loose, brokeSequences: true } : first
+}
+
+function planOnce(plan: Plan, approved: ReadonlySet<string>, start: Term, opts: PlanOpts): Schedule {
   const cap = opts.maxPerTerm ?? plan.planner?.maxPerTerm ?? 6
   const ctx = buildCtx(plan, cap, opts)
   const done = ctx.ids.map((id) => approved.has(id))
@@ -326,6 +386,7 @@ export function planSchedule(plan: Plan, approved: ReadonlySet<string>, start: T
     done,
     earned: done.reduce((n, d, i) => n + (d ? ctx.credits[i] : 0), 0),
     period: PERIODS.indexOf(start.period),
+    forced: [],
   }
 
   // 1. Armado voraz.
@@ -333,7 +394,7 @@ export function planSchedule(plan: Plan, approved: ReadonlySet<string>, start: T
   let st = initial
   let idle = 0
   while (st.done.some((d) => !d) && idle < 2) {
-    const pick = greedyPick(ctx, candidates(ctx, st), st.period)
+    const pick = greedyPick(ctx, st, candidates(ctx, st))
     idle = pick.length ? 0 : idle + 1
     greedy.push(pick)
     st = apply(ctx, st, pick)
@@ -366,7 +427,7 @@ export function planSchedule(plan: Plan, approved: ReadonlySet<string>, start: T
         aborted = true
         return
       }
-      const key = s.period + s.done.map((d) => (d ? '1' : '0')).join('')
+      const key = s.period + s.done.map((d) => (d ? '1' : '0')).join('') + s.forced.join(',')
       const prev = seen.get(key)
       if (prev !== undefined && prev <= path.length) return
       seen.set(key, path.length)
@@ -378,7 +439,7 @@ export function planSchedule(plan: Plan, approved: ReadonlySet<string>, start: T
         path.pop()
         return
       }
-      for (const pick of maximalPicks(ctx, cands, s.period)) {
+      for (const pick of maximalPicks(ctx, s, cands)) {
         if (Date.now() > deadline) {
           aborted = true
           return
