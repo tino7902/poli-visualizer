@@ -18,6 +18,12 @@ export function useProgress() {
   const career = plan ? careerOf(plan) : null
   const approved = useMemo(() => new Set(planId ? (saved.approved[planId] ?? []) : []), [saved, planId])
   const graduation = useMemo(() => new Set(planId ? (saved.graduation[planId] ?? []) : []), [saved, planId])
+  /** Con firma y todavía no aprobadas (al aprobar el final dejan de contar). */
+  const signed = useMemo(
+    () => new Set((planId ? (saved.signed[planId] ?? []) : []).filter((id) => !approved.has(id))),
+    [saved, planId, approved],
+  )
+  const signedAnswered = !!planId && saved.signed[planId] !== undefined
 
   const setPlan = useCallback((id: string | null) => setSaved((s) => ({ ...s, plan: id })), [])
 
@@ -75,13 +81,26 @@ export function useProgress() {
     [planId],
   )
 
+  const setSigned = useCallback(
+    (ids: Iterable<string>) => {
+      if (!planId) return
+      setSaved((s) => ({ ...s, signed: { ...s.signed, [planId]: [...ids] } }))
+    },
+    [planId],
+  )
+
   const reset = useCallback(() => {
     if (!planId) return
-    setSaved((s) => ({
-      ...s,
-      approved: { ...s.approved, [planId]: [] },
-      graduation: { ...s.graduation, [planId]: [] },
-    }))
+    setSaved((s) => {
+      const signed = { ...s.signed }
+      delete signed[planId]
+      return {
+        ...s,
+        approved: { ...s.approved, [planId]: [] },
+        graduation: { ...s.graduation, [planId]: [] },
+        signed,
+      }
+    })
   }, [planId])
 
   const savedCount = useCallback((id: string) => saved.approved[id]?.length ?? 0, [saved])
@@ -91,6 +110,9 @@ export function useProgress() {
     career,
     approved,
     graduation,
+    signed,
+    signedAnswered,
+    setSigned,
     flash,
     setPlan,
     toggleSubject,

@@ -159,6 +159,9 @@ export const plan2008: Plan = {
   },
   planner: {
     maxPerTerm: 8,
+    // Ingeniería de Software I, II y III son un mismo proyecto grupal: se empieza en la I y se termina en
+    // la III con los mismos compañeros, así que conviene cursarlas seguidas (Tino, 2026-12-17).
+    sequences: [['6.3', '7.4', '8.4']],
     // "Electivas y optativas por período" de docs/IIN/malla-curricular.md. Faltan Big Data, Cloud Computing
     // y Algoritmos Paralelos, que aparecen en las equivalencias sin período.
     options: {

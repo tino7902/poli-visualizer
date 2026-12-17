@@ -76,6 +76,11 @@ export type PlannerConfig = {
   maxPerTerm: number
   /** Materias con las que se llenan las electivas y optativas, si se conocen. */
   options?: Partial<Record<'electiva' | 'optativa', ElectiveOption[]>>
+  /**
+   * Materias que conviene cursar en períodos seguidos (ids, en orden), p. ej. porque son un mismo
+   * proyecto grupal. El planificador las pone seguidas si puede.
+   */
+  sequences?: string[][]
 }
 
 /** Temas de las frases que solo tienen sentido si el plan los tiene. */

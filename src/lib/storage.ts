@@ -7,6 +7,11 @@ export type Saved = {
   approved: Record<string, string[]>
   /** Por plan: ids de los requisitos de graduación cumplidos. */
   graduation: Record<string, string[]>
+  /**
+   * Por plan: materias con firma (derecho a examen final). Que el plan esté, aunque sea con la lista
+   * vacía, quiere decir que ya contestó la pregunta del modo plan.
+   */
+  signed: Record<string, string[]>
 }
 
 const KEY = 'poli-visualizer:v1'
@@ -14,7 +19,7 @@ const KEY = 'poli-visualizer:v1'
 /** Antes de sumar las demás carreras, los planes de Informática se llamaban así. */
 const LEGACY_IDS: Record<string, string> = { '2008': 'iin-2008', '2026': 'iin-2026' }
 
-export const emptySaved = (): Saved => ({ plan: null, approved: {}, graduation: {} })
+export const emptySaved = (): Saved => ({ plan: null, approved: {}, graduation: {}, signed: {} })
 
 const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string')
 const asRecord = (v: unknown): Record<string, unknown> =>
@@ -34,17 +39,19 @@ export function parseSaved(raw: string | null, plans: Record<string, Plan>): Sav
   if (typeof data !== 'object' || data === null) return out
   const d = data as Record<string, unknown>
   if (typeof d.plan === 'string' && plans[planIdOf(d.plan)]) out.plan = planIdOf(d.plan)
-  const keep = (field: 'approved' | 'graduation', valid: (plan: Plan) => Set<string>) => {
+  const keep = (field: 'approved' | 'graduation' | 'signed', valid: (plan: Plan) => Set<string>, empty = false) => {
     for (const [key, list] of Object.entries(asRecord(d[field]))) {
       const plan = plans[planIdOf(key)]
       if (!plan || !isStringArray(list)) continue
       const ok = valid(plan)
       const kept = list.filter((x) => ok.has(x))
-      if (kept.length) out[field][plan.id] = kept
+      if (kept.length || empty) out[field][plan.id] = kept
     }
   }
-  keep('approved', (p) => new Set(p.subjects.map((s) => s.id)))
+  const subjectIds = (p: Plan) => new Set(p.subjects.map((s) => s.id))
+  keep('approved', subjectIds)
   keep('graduation', (p) => new Set(p.graduation.map((g) => g.id)))
+  keep('signed', subjectIds, true)
   return out
 }
 

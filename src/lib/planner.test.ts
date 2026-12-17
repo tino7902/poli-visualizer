@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { plans } from '../data/careers'
 import { plan2008 } from '../data/careers/iin-2008'
 import { plan2026 } from '../data/careers/iin-2026'
-import type { Plan, Subject } from '../data/types'
+import { planSections } from '../data/schedules'
+import type { AnnualPeriod, Plan, Subject } from '../data/types'
 import {
   canPlan,
   followingTerm,
@@ -10,9 +11,12 @@ import {
   offeredIn,
   optionsFor,
   planSchedule,
+  type PlanOpts,
+  SIGNED_COUNTS_TO_CAP,
   type Schedule,
   type Term,
 } from './planner'
+import { assignSections, overlaps, type Section, type Sections } from './timetable'
 
 const FEB: Term = { period: 'feb-jul', year: 2027 }
 const JUL: Term = { period: 'jul-dic', year: 2026 }
@@ -36,19 +40,34 @@ function toy(subjects: Subject[], maxPerTerm = 2, extra: Partial<Plan> = {}): Pl
   }
 }
 
+/** Una sección de una hora el lunes a la hora `h`. */
+const at = (name: string, ...hours: number[]): Section => ({
+  name,
+  turno: name[0],
+  slots: hours.map((h) => ({ day: 0, start: h * 60, end: h * 60 + 60 })),
+})
+
 /** Revisa que el cronograma cumpla todas las reglas. */
-function expectValid(plan: Plan, approved: ReadonlySet<string>, sched: Schedule) {
+function expectValid(plan: Plan, approved: ReadonlySet<string>, sched: Schedule, opts: PlanOpts = {}) {
   const cap = plan.planner!.maxPerTerm
+  const signed = opts.signed ?? new Set()
+  const free = (id: string) => signed.has(id) && !(opts.signedCountsToCap ?? SIGNED_COUNTS_TO_CAP)
   const done = new Set(approved)
   let earned = plan.subjects.reduce((n, s) => n + (done.has(s.id) ? (s.credits ?? 0) : 0), 0)
-  for (const { term, subjects } of sched.terms) {
-    expect(subjects.length).toBeLessThanOrEqual(cap)
+  for (const { term, subjects, sections } of sched.terms) {
+    expect(subjects.filter((id) => !free(id)).length).toBeLessThanOrEqual(cap)
     for (const id of subjects) {
       const s = plan.subjects.find((x) => x.id === id)!
       expect(done.has(id)).toBe(false)
       for (const p of s.prereqs) expect(done.has(p), `${id} pide ${p} antes de ${term.period}`).toBe(true)
-      expect(offeredIn(plan, s, term.period), `${id} no se dicta en ${term.period}`).toBe(true)
+      if (!signed.has(id)) expect(offeredIn(plan, s, term.period), `${id} no se dicta en ${term.period}`).toBe(true)
       expect(earned).toBeGreaterThanOrEqual(s.minCredits ?? 0)
+    }
+    // Horarios: cada materia con secciones tiene una asignada y no se pisan.
+    const timed = subjects.filter((id) => !signed.has(id) && opts.sections?.[term.period]?.[id])
+    expect(Object.keys(sections).sort()).toEqual([...timed].sort())
+    for (const [a, b] of timed.flatMap((a, i) => timed.slice(i + 1).map((b) => [a, b]))) {
+      expect(overlaps(sections[a].slots, sections[b].slots), `${a} y ${b} se pisan en ${term.period}`).toBe(false)
     }
     for (const id of subjects) {
       done.add(id)
@@ -56,6 +75,17 @@ function expectValid(plan: Plan, approved: ReadonlySet<string>, sched: Schedule)
     }
   }
   for (const s of plan.subjects) if (!sched.stuck.includes(s.id)) expect(done.has(s.id), s.id).toBe(true)
+  // Secuencias: la siguiente va en el período siguiente.
+  if (!sched.brokeSequences) {
+    const when = new Map(sched.terms.flatMap((t, k) => t.subjects.map((id) => [id, k] as const)))
+    for (const seq of opts.sequences ?? plan.planner?.sequences ?? []) {
+      for (let k = 0; k + 1 < seq.length; k++) {
+        const [a, b] = [seq[k], seq[k + 1]]
+        if (!when.has(a) || signed.has(a) || signed.has(b)) continue
+        expect(when.get(b), `${b} tiene que ir justo después de ${a}`).toBe(when.get(a)! + 1)
+      }
+    }
+  }
 }
 
 describe('nextTerm', () => {
@@ -160,6 +190,96 @@ describe('planSchedule', () => {
     expect(planSchedule(plan, new Set(['a']), FEB)).toMatchObject({ terms: [], remaining: 0, optimal: true })
   })
 
+  it('no junta materias que se pisan en todas sus secciones', () => {
+    const plan = toy([subj('a'), subj('b')], 2)
+    const sections = { 'feb-jul': { a: [at('TQ', 14)], b: [at('TR', 14)] } }
+    const s = planSchedule(plan, new Set(), FEB, { sections })
+    expectValid(plan, new Set(), s, { sections })
+    expect(s.terms.map((t) => t.subjects)).toEqual([['a'], ['b']])
+  })
+
+  it('las junta si hay otra sección que no se pisa, y la dice', () => {
+    const plan = toy([subj('a'), subj('b')], 2)
+    const sections = { 'feb-jul': { a: [at('TQ', 14), at('MI', 8)], b: [at('TR', 14)] } }
+    const s = planSchedule(plan, new Set(), FEB, { sections })
+    expect(s.terms).toHaveLength(1)
+    expect(s.terms[0].sections.a.name).toBe('MI')
+    expect(s.terms[0].sections.b.name).toBe('TR')
+  })
+
+  it('el horario de un período no afecta al otro', () => {
+    const plan = toy([subj('a'), subj('b')], 2)
+    const sections = { 'jul-dic': { a: [at('TQ', 14)], b: [at('TR', 14)] } }
+    expect(planSchedule(plan, new Set(), FEB, { sections }).terms).toHaveLength(1)
+  })
+
+  it('las materias con firma no chocan, y cuentan para el tope', () => {
+    const plan = toy([subj('a'), subj('b'), subj('c', { prereqs: ['a'] })], 2)
+    const sections = { 'feb-jul': { a: [at('TQ', 14)], b: [at('TR', 14)] } }
+    const opts = { sections, signed: new Set(['a']), signedCountsToCap: true }
+    const s = planSchedule(plan, new Set(), FEB, opts)
+    expectValid(plan, new Set(), s, opts)
+    expect(s.terms[0].subjects).toEqual(['a', 'b'])
+    expect(planSchedule(plan, new Set(), FEB, { ...opts, maxPerTerm: 1 }).terms[0].subjects).toEqual(['a'])
+  })
+
+  it('si se configura, las materias con firma no cuentan para el tope', () => {
+    const plan = toy([subj('a'), subj('b'), subj('c', { prereqs: ['a'] })], 1)
+    const sections = { 'feb-jul': { a: [at('TQ', 14)], b: [at('TR', 14)] } }
+    const opts = { sections, signed: new Set(['a']), signedCountsToCap: false }
+    const s = planSchedule(plan, new Set(), FEB, opts)
+    expectValid(plan, new Set(), s, opts)
+    expect(s.terms[0].subjects).toEqual(['a', 'b'])
+    expect(s.terms[0].sections).toEqual({ b: sections['feb-jul'].b[0] })
+    expect(s.remaining).toBe(3)
+  })
+
+  it('el final de una anual con firma se rinde en cualquier período', () => {
+    const plan = toy([subj('a', { annual: 'jul-dic' })], 1)
+    expect(planSchedule(plan, new Set(), FEB, { signed: new Set(['a']) }).terms).toEqual([
+      { term: FEB, subjects: ['a'], sections: {} },
+    ])
+  })
+
+  it('cursa seguidas las materias de una secuencia', () => {
+    // Sin secuencia, b se adelanta y c queda para el final; con secuencia, a → c seguidas.
+    const plan = toy([subj('a'), subj('b'), subj('c', { prereqs: ['a'] }), subj('d')], 2, {
+      planner: { maxPerTerm: 2, sequences: [['a', 'c']] },
+    })
+    const s = planSchedule(plan, new Set(), FEB)
+    expectValid(plan, new Set(), s)
+    expect(s.brokeSequences).toBeUndefined()
+  })
+
+  it('no empieza una secuencia si la siguiente no va a poder ir en el período siguiente', () => {
+    // c pide a y b; b recién se puede en el 2.º período: a tiene que esperar a ir junto con b.
+    const plan = toy([subj('x'), subj('b', { prereqs: ['x'] }), subj('a'), subj('c', { prereqs: ['a', 'b'] })], 3, {
+      planner: { maxPerTerm: 3, sequences: [['a', 'c']] },
+    })
+    const s = planSchedule(plan, new Set(), FEB)
+    expectValid(plan, new Set(), s)
+    expect(s.terms.map((t) => t.subjects)).toEqual([['x'], ['b', 'a'], ['c']])
+  })
+
+  it('una materia con firma no encadena', () => {
+    const plan = toy([subj('a'), subj('c', { prereqs: ['a'] }), subj('z', { annual: 'jul-dic' })], 1, {
+      planner: { maxPerTerm: 1, sequences: [['a', 'c']] },
+    })
+    const opts = { signed: new Set(['a']) }
+    expectValid(plan, new Set(), planSchedule(plan, new Set(), FEB, opts), opts)
+  })
+
+  it('si la secuencia no se puede respetar, planifica sin ella', () => {
+    // c (de la secuencia) es anual del mismo período que a: nunca puede ir justo después.
+    const plan = toy([subj('a', { annual: 'feb-jul' }), subj('c', { prereqs: ['a'], annual: 'feb-jul' })], 1, {
+      planner: { maxPerTerm: 1, sequences: [['a', 'c']] },
+    })
+    const s = planSchedule(plan, new Set(), FEB)
+    expect(s.brokeSequences).toBe(true)
+    expect(s.stuck).toEqual([])
+    expect(s.terms.map((t) => t.subjects)).toEqual([['a'], [], ['c']])
+  })
+
   it('no pone más electivas que opciones en el período', () => {
     const plan = toy([subj('e1', { kind: 'electiva' }), subj('e2', { kind: 'electiva' })], 6, {
       planner: { maxPerTerm: 6, options: { electiva: [{ name: 'Solo feb', annual: 'feb-jul' }, { name: 'Siempre' }] } },
@@ -192,6 +312,42 @@ describe('planes reales', () => {
     expectValid(plan2008, approved, s)
   })
 
+  it.each([plan2008, plan2026])('$id: con horarios, válido y sin choques', (plan) => {
+    const opts = { sections: planSections(plan) }
+    for (const start of [FEB, JUL]) {
+      const s = planSchedule(plan, new Set(), start, opts)
+      expectValid(plan, new Set(), s, opts)
+      expect(s.stuck).toEqual([])
+    }
+    const mid = new Set(plan.subjects.filter((s) => s.semester <= 3).map((s) => s.id))
+    expectValid(plan, mid, planSchedule(plan, mid, JUL, opts), opts)
+  })
+
+  it('iin-2008: los horarios cambian el plan de alguien atrasado', () => {
+    // Le falta AED I (1.º) y tiene todo 2.º y 3.º: AED I choca con materias de 3.º y 4.º.
+    const approved = new Set(
+      plan2008.subjects
+        .filter((s) => s.semester <= 3 && s.id !== '1.3' && s.id !== '2.4' && s.id !== '3.4')
+        .map((s) => s.id),
+    )
+    const opts = { sections: planSections(plan2008) }
+    const s = planSchedule(plan2008, approved, JUL, opts)
+    expectValid(plan2008, approved, s, opts)
+  })
+
+  it('iin-2008: Ingeniería de Software I, II y III van seguidas desde cualquier punto', () => {
+    expect(plan2008.planner?.sequences).toEqual([['6.3', '7.4', '8.4']])
+    const opts = { sections: planSections(plan2008) }
+    for (const upTo of [0, 2, 4, 5, 6, 7]) {
+      const approved = new Set(plan2008.subjects.filter((s) => s.semester <= upTo).map((s) => s.id))
+      for (const start of [FEB, JUL]) {
+        const s = planSchedule(plan2008, approved, start, opts)
+        expect(s.brokeSequences, `hasta ${upTo}º`).toBeUndefined()
+        expectValid(plan2008, approved, s, opts)
+      }
+    }
+  })
+
   it('iin-2008: las electivas tienen opciones en los dos períodos', () => {
     const e = plan2008.subjects.find((s) => s.id === '7.2')!
     expect(optionsFor(plan2008, e, 'feb-jul')).toHaveLength(7)
@@ -203,7 +359,7 @@ describe('planes reales', () => {
 
 describe('óptimo contra fuerza bruta', () => {
   /** Mínimo de períodos probando todos los subconjuntos en cada período (planes chicos). */
-  function bruteForce(plan: Plan, start: Term): number {
+  function bruteForce(plan: Plan, start: Term, sections: Partial<Record<AnnualPeriod, Sections>> = {}): number {
     const n = plan.subjects.length
     const idx = new Map(plan.subjects.map((s, i) => [s.id, i]))
     const full = (1 << n) - 1
@@ -227,6 +383,9 @@ describe('óptimo contra fuerza bruta', () => {
         for (let sub = 0; sub < 1 << cand.length; sub++) {
           const pick = cand.filter((_, k) => sub & (1 << k))
           if (pick.length > plan.planner!.maxPerTerm) continue
+          const secs = sections[term.period] ?? {}
+          const timed = pick.map((i) => secs[plan.subjects[i].id]).filter((x): x is Section[] => !!x)
+          if (!assignSections(timed)) continue
           next.add(pick.reduce((m, i) => m | (1 << i), mask))
         }
       }
@@ -256,6 +415,38 @@ describe('óptimo contra fuerza bruta', () => {
       expectValid(plan, new Set(), s)
       expect(s.optimal).toBe(true)
       expect(s.terms.length, JSON.stringify(subjects)).toBe(bruteForce(plan, start))
+    }
+  })
+
+  it('coincide en 200 planes al azar con horarios', () => {
+    let seed = 11
+    const rand = () => (seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31
+    for (let k = 0; k < 200; k++) {
+      const n = 4 + Math.floor(rand() * 4)
+      const subjects = Array.from({ length: n }, (_, i) =>
+        subj(`s${i}`, {
+          prereqs: Array.from({ length: i }, (_, j) => `s${j}`).filter(() => rand() < 0.25),
+          annual: rand() < 0.15 ? (rand() < 0.5 ? 'feb-jul' : 'jul-dic') : undefined,
+        }),
+      )
+      // Una o dos secciones de una hora entre las 8 y las 11: choca seguido.
+      const random = (): Sections =>
+        Object.fromEntries(
+          subjects
+            .filter(() => rand() < 0.8)
+            .map((s) => [
+              s.id,
+              Array.from({ length: 1 + Math.floor(rand() * 2) }, (_, j) => at(`S${j}`, 8 + Math.floor(rand() * 4))),
+            ]),
+        )
+      const sections = { 'feb-jul': random(), 'jul-dic': random() }
+      const plan = toy(subjects, 1 + Math.floor(rand() * 3))
+      const start = rand() < 0.5 ? FEB : JUL
+      const s = planSchedule(plan, new Set(), start, { sections })
+      if (s.stuck.length) continue
+      expectValid(plan, new Set(), s, { sections })
+      expect(s.optimal).toBe(true)
+      expect(s.terms.length, JSON.stringify({ subjects, sections })).toBe(bruteForce(plan, start, sections))
     }
   })
 })
