@@ -46,7 +46,7 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 - [x] recién empiezo pero analítica ya está por acabar conmigo `necesita: analítica`
 - [ ] todavía no aprobé analítica y ya me cuestiono todo `necesita: analítica`
 - [ ] ya me senté en los ojitos, eso cuenta como cursar
-- [x] aprobé el CPI, lo demás es detalle
+- [x] aprobé el CPA, lo demás es detalle
 - [x] ñembo {ing} nomás todavía
 
 ### IIN, LCIK
@@ -196,7 +196,7 @@ Siglas: IIN Informática · IEK Electrónica · IEL Eléctrica · IEN Energía �
 - [x] mi familia ya me dice "{ing}" y no la corrijo
 - [x] a esta altura la tesis es más mito que proyecto `necesita: tesis`
 - [x] el final de la carrera es como el horizonte: se aleja cuando avanzo
-- [x] les doy consejos a los del CPI como si supiera algo
+- [x] les doy consejos a los del CPA como si supiera algo
 
 ### IIN, LCIK
 
