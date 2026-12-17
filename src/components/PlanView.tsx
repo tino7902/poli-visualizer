@@ -87,6 +87,11 @@ export default function PlanView({ plan, approved, signed, signedAnswered, onSig
               {noTimes > 0 &&
                 ` ${noTimes === 1 ? 'Una materia todavía no tiene' : `${noTimes} materias todavía no tienen`} horario publicado: con ${noTimes === 1 ? 'esa' : 'esas'} no se revisan los choques.`}
             </p>
+            <p role="note" className="rounded-xl border border-line bg-panel/70 px-4 py-3 text-sm text-mute">
+              <span className="font-semibold text-paper">Es un plan orientativo.</span> Depende de los horarios reales
+              de los próximos semestres, que pueden cambiar: revisalo con la oferta de cada período antes de
+              inscribirte.
+            </p>
             {sequences.length > 0 && (
               <p className="text-sm text-mute">
                 {sched.brokeSequences
