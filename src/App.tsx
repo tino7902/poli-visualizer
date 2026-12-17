@@ -3,7 +3,6 @@ import BottomBar from './components/BottomBar'
 import Collaborate from './components/Collaborate'
 import Grid from './components/Grid'
 import PlanPicker from './components/PlanPicker'
-import PlanView from './components/PlanView'
 import Result from './components/Result'
 import SubjectDetail from './components/SubjectDetail'
 import ThemeToggle from './components/ThemeToggle'
@@ -15,6 +14,8 @@ import { useTheme } from './useTheme'
 
 // React Flow pesa: se descarga solo al abrir la vista grafo.
 const GraphView = lazy(() => import('./components/GraphView'))
+// Los horarios de clases también: solo los usa la vista plan.
+const PlanView = lazy(() => import('./components/PlanView'))
 
 export default function App() {
   const p = useProgress()
@@ -117,7 +118,20 @@ export default function App() {
             </button>
           </>
         ) : shownView === 'plan' ? (
-          <PlanView plan={plan} approved={p.approved} />
+          <Suspense
+            fallback={
+              <div className="grid h-[40dvh] place-items-center font-mono text-sm text-mute">cargando plan…</div>
+            }
+          >
+            <PlanView
+              key={plan.id}
+              plan={plan}
+              approved={p.approved}
+              signed={p.signed}
+              signedAnswered={p.signedAnswered}
+              onSignedChange={p.setSigned}
+            />
+          </Suspense>
         ) : (
           <div className="relative">
             <Suspense

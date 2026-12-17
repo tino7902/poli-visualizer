@@ -36,4 +36,9 @@ describe('parseSaved', () => {
   it('ignora un plan desconocido', () => {
     expect(parseSaved(JSON.stringify({ plan: '1999' }), plans).plan).toBeNull()
   })
+
+  it('guarda las firmas, y la lista vacía cuenta como respuesta', () => {
+    const raw = JSON.stringify({ signed: { 'iin-2008': ['1.3', 'nope'], 'iin-2026': [], 'no-existe': ['x'] } })
+    expect(parseSaved(raw, plans).signed).toEqual({ 'iin-2008': ['1.3'], 'iin-2026': [] })
+  })
 })
