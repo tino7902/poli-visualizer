@@ -110,7 +110,9 @@ Ningún documento marca materias anuales para IMK.
 - Diferencias con el plan 2006: ahí Derecho pedía Administración II (en 2008, ninguno), Matemática Financiera pedía solo Física I, Electivas IV y V no tenían prerrequisito, y el Taller de Tesis tenía una nota (`**`) sin resolver.
 - Optativa mencionada: Metodología de la Investigación.
 
-Prerrequisitos en los que la planilla de alumnos difiere de la Tabla 11 (no se usan; la Tabla 11 es oficial): Estadística I (Cálculo I, Álgebra), Física I (Cálculo I), Matemática Financiera (ninguno), Física II (Física I), Gerencia de Ventas (Gestión de Marketing), Finanzas (Estadística II), Estados Financieros (vacío), Costos y Presupuestos (Contabilidad, Matemática Financiera), Taller Publicitario I (Marketing Estratégico, Investigación de Mercado), Gerencia de Producto (Marketing Estratégico, Investigación de Mercado), Estrategia de Precios (Conducta del Consumidor, Costos y Presupuestos), Comportamiento y Gestión de Clientes (Estrategia de Precios), Diseño e Implementación del Plan de Marketing (70 % de los créditos). La planilla también dice pasantía de 240 h.
+- **Cálculo II no es prerrequisito** de Matemática Financiera ni de Física II, aunque la Tabla 11 lo pone: lo corrigió Tino (dic. 2026) por un comentario de alumnos de IMK, no por un documento oficial. Coincide con la planilla de alumnos.
+
+Prerrequisitos en los que la planilla de alumnos difiere de la Tabla 11 (no se usan; la Tabla 11 es oficial): Estadística I (Cálculo I, Álgebra), Física I (Cálculo I), Matemática Financiera (ninguno), Gerencia de Ventas (Gestión de Marketing), Finanzas (Estadística II), Estados Financieros (vacío), Costos y Presupuestos (Contabilidad, Matemática Financiera), Taller Publicitario I (Marketing Estratégico, Investigación de Mercado), Gerencia de Producto (Marketing Estratégico, Investigación de Mercado), Estrategia de Precios (Conducta del Consumidor, Costos y Presupuestos), Comportamiento y Gestión de Clientes (Estrategia de Precios), Diseño e Implementación del Plan de Marketing (70 % de los créditos). La planilla también dice pasantía de 240 h.
 
 | Cód. | Sem | Asignatura | Prerrequisitos (2008) | h/sem = créd. |
 |---|---|---|---|---|
@@ -130,10 +132,10 @@ Prerrequisitos en los que la planilla de alumnos difiere de la Tabla 11 (no se u
 | 2.7 | 2 | Cálculo II | Cálculo I | 6 |
 | 3.1 | 3 | Gestión de Marketing | Liderazgo | 5 |
 | 3.2 | 3 | Estadística II | Estadística I | 5 |
-| 3.3 | 3 | Matemática Financiera | Física I, Cálculo II (la tabla dice "Física y Cálculo II") | 6 |
+| 3.3 | 3 | Matemática Financiera | Física I (la tabla dice "Física y Cálculo II"; ver la nota de Cálculo II) | 6 |
 | 3.4 | 3 | Ecología y Desarrollo Sustentable | Formación Integral | 3 |
 | 3.5 | 3 | Comportamiento Organizacional | Sociología de la Empresa, Formación Integral | 5 |
-| 3.6 | 3 | Física II | Física I, Cálculo II | 6 |
+| 3.6 | 3 | Física II | Física I (ver la nota de Cálculo II) | 6 |
 | 3.7 | 3 | Inglés III | Inglés II | 4 |
 | 4.1 | 4 | Gerencia de Ventas | Gestión de Marketing, Álgebra | 5 |
 | 4.2 | 4 | Finanzas | Estadística II, Física II | 6 |
