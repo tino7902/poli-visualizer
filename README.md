@@ -46,7 +46,7 @@ Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el g
 | IEL · Ing. Eléctrica | 2026 | — | ✅ | ✅ | ✅ | Proyecto académico oficial |
 | | 2008 | — | ✅ | ✅ | ❌ | Proyecto académico 2026 (tabla comparativa) |
 | IMK · Ing. en Marketing | 2026 | — | ✅ | ✅ | ✅ | Proyecto académico oficial |
-| | 2008 | — | ✅ | ✅ | ⚠️ = horas semanales (planilla de alumnos) | Proyecto académico 2026 + plan 2006 |
+| | 2008 | — | ✅ | ⚠️ 10 corregidos con fuentes de alumnos | ⚠️ = horas semanales (planilla de alumnos) | Proyecto académico 2026 + plan 2006 + fuentes de alumnos |
 | ISP · Ing. en Sistemas de Producción | 2026 | — | ✅ | ✅ | ✅ | Proyecto académico oficial |
 | | 2009 | — | ✅ | ✅ | ❌ | Proyecto académico 2026 (tabla comparativa) |
 | LCIK · Lic. en Ciencias Informáticas | 2026 | — | ✅ | ✅ | ✅ | Proyecto académico oficial |
@@ -69,6 +69,7 @@ Si tenés alguno (PDF, foto o captura), abrí un issue con la plantilla **"Aport
 - **ICM**: cuántas electivas hay que cursar y en qué semestres.
 - **LCI**: cuántas optativas y electivas hay que cursar (la web dice 53 materias pero lista 56).
 - **LCIK**: la malla original del **plan 2009**.
+- **IMK 2008**: confirmar los prerrequisitos de Comportamiento Organizacional, Estados Financieros, Taller Publicitario I y Diseño e Implementación del Plan de Marketing (ver `docs/IMK/malla-curricular.md`).
 - **Créditos por materia** de los planes viejos que no los publican: **IEL 2008, IMK 2008 (hoy: horas semanales), ISP 2009, IEK 2009, LCIK 2009**.
 
 ## Datos de las mallas

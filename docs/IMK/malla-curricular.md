@@ -106,13 +106,26 @@ Ningún documento marca materias anuales para IMK.
 - 68 asignaturas (cuenta Pasantías I y II y Taller de Tesis como asignaturas), 4.167 horas. Extensión: 90 h. Pasantía: 225 h.
 - **Créditos**: ningún documento oficial los publica. Se usa 1 crédito = 1 hora semanal, como en la planilla de alumnos `Creditos y Correlatividad (Nombre).xlsx` (Google Drive, dic. 2026), que da esos créditos para las 66 materias (las pasantías no suman) y un total de **321**. La planilla fija los umbrales en 60 % = **191** y 70 % = **224** créditos, que se usan tal cual aunque 60 % de 321 sería 192.
 - Trabajo final: Proyecto Final de Grado (según Reglamento General de Proyecto de Tesis de Grado de la FP-UNA), sin horas.
-- Prerrequisitos: columna "Plan 2008" de la Tabla 11 del proyecto académico 2026. `Cód.` y `h/sem` (horas semanales; las pasantías, horas totales) salen del plan original de 2006, que tiene las mismas materias en los mismos semestres.
+- Prerrequisitos: columna "Plan 2008" de la Tabla 11 del proyecto académico 2026, salvo los que se corrigieron con fuentes de alumnos (ver más abajo). `Cód.` y `h/sem` (horas semanales; las pasantías, horas totales) salen del plan original de 2006, que tiene las mismas materias en los mismos semestres.
 - Diferencias con el plan 2006: ahí Derecho pedía Administración II (en 2008, ninguno), Matemática Financiera pedía solo Física I, Electivas IV y V no tenían prerrequisito, y el Taller de Tesis tenía una nota (`**`) sin resolver.
 - Optativa mencionada: Metodología de la Investigación.
 
-- **Cálculo II no es prerrequisito** de Matemática Financiera ni de Física II, aunque la Tabla 11 lo pone: lo corrigió Tino (dic. 2026) por un comentario de alumnos de IMK, no por un documento oficial. Coincide con la planilla de alumnos.
+### Prerrequisitos no oficiales (dic. 2026)
 
-Prerrequisitos en los que la planilla de alumnos difiere de la Tabla 11 (no se usan; la Tabla 11 es oficial): Estadística I (Cálculo I, Álgebra), Física I (Cálculo I), Matemática Financiera (ninguno), Gerencia de Ventas (Gestión de Marketing), Finanzas (Estadística II), Estados Financieros (vacío), Costos y Presupuestos (Contabilidad, Matemática Financiera), Taller Publicitario I (Marketing Estratégico, Investigación de Mercado), Gerencia de Producto (Marketing Estratégico, Investigación de Mercado), Estrategia de Precios (Conducta del Consumidor, Costos y Presupuestos), Comportamiento y Gestión de Clientes (Estrategia de Precios), Diseño e Implementación del Plan de Marketing (70 % de los créditos). La planilla también dice pasantía de 240 h.
+Hay dos fuentes de alumnas, independientes y no oficiales: la planilla `Creditos y Correlatividad (Nombre).xlsx` (Google Drive, 2026) y el diagrama `Correlatividad imk.pdf` (hecho por @lucila.rodriguez54, 2023; flechas leídas a ojo; no muestra requisitos por % de créditos). **Decisión de Tino**: donde las dos coinciden y difieren de la Tabla 11, se usan las de alumnos; donde no coinciden, queda la Tabla 11 hasta que alguien lo confirme. Antes, Tino ya había sacado Cálculo II de Matemática Financiera y de Física II por un comentario de alumnos.
+
+Cambiadas (Excel = PDF; entre paréntesis, la Tabla 11): Estadística I (+ Geometría Analítica), Física I (+ Álgebra, Geometría Analítica), Matemática Financiera (Física I), Gerencia de Ventas (+ Álgebra), Finanzas (+ Física II), Costos y Presupuestos (Contabilidad, Física II), Gerencia de Producto (Investigación de Mercado, Psicología Publicitaria), Estrategia de Precios (Conducta del Consumidor, Gerencia de Producto), Comportamiento y Gestión de Clientes (+ Administración II).
+
+**Falta confirmar** (se deja la Tabla 11):
+
+| Materia | Tabla 11 (se usa) | Planilla | Diagrama |
+|---|---|---|---|
+| Comportamiento Organizacional | Sociología de la Empresa, Formación Integral | igual | solo Sociología de la Empresa |
+| Estados Financieros | Matemática Financiera | ninguno | Matemática Financiera |
+| Taller Publicitario I | Marketing Estratégico | Marketing Estratégico, Investigación de Mercado | Gestión de Marketing, Investigación de Mercado |
+| Diseño e Implementación del Plan de Marketing | Administración II, Gestión de Distribución y Logística, Estrategia de Precios | 70 % de los créditos (224) | ninguno |
+
+La planilla también dice pasantía de 240 h (acá, 225 h).
 
 | Cód. | Sem | Asignatura | Prerrequisitos (2008) | h/sem = créd. |
 |---|---|---|---|---|
@@ -124,24 +137,24 @@ Prerrequisitos en los que la planilla de alumnos difiere de la Tabla 11 (no se u
 | 1.6 | 1 | Cultura de Valores | — | 3 |
 | 1.7 | 1 | Inglés I | — | 4 |
 | 2.1 | 2 | Liderazgo | Cultura de Valores | 3 |
-| 2.2 | 2 | Estadística I | Cálculo I, Álgebra, Geometría Analítica y Vectores | 5 |
+| 2.2 | 2 | Estadística I | Cálculo I, Álgebra (alumnos) | 5 |
 | 2.3 | 2 | Contabilidad | Álgebra | 5 |
-| 2.4 | 2 | Física I | Cálculo I, Álgebra, Geometría Analítica y Vectores | 6 |
+| 2.4 | 2 | Física I | Cálculo I (alumnos) | 6 |
 | 2.5 | 2 | Formación Integral | Cultura de Valores | 3 |
 | 2.6 | 2 | Inglés II | Inglés I | 4 |
 | 2.7 | 2 | Cálculo II | Cálculo I | 6 |
 | 3.1 | 3 | Gestión de Marketing | Liderazgo | 5 |
 | 3.2 | 3 | Estadística II | Estadística I | 5 |
-| 3.3 | 3 | Matemática Financiera | Física I (la tabla dice "Física y Cálculo II"; ver la nota de Cálculo II) | 6 |
+| 3.3 | 3 | Matemática Financiera | — (alumnos) | 6 |
 | 3.4 | 3 | Ecología y Desarrollo Sustentable | Formación Integral | 3 |
 | 3.5 | 3 | Comportamiento Organizacional | Sociología de la Empresa, Formación Integral | 5 |
-| 3.6 | 3 | Física II | Física I (ver la nota de Cálculo II) | 6 |
+| 3.6 | 3 | Física II | Física I (alumnos) | 6 |
 | 3.7 | 3 | Inglés III | Inglés II | 4 |
-| 4.1 | 4 | Gerencia de Ventas | Gestión de Marketing, Álgebra | 5 |
-| 4.2 | 4 | Finanzas | Estadística II, Física II | 6 |
+| 4.1 | 4 | Gerencia de Ventas | Gestión de Marketing (alumnos) | 5 |
+| 4.2 | 4 | Finanzas | Estadística II (alumnos) | 6 |
 | 4.3 | 4 | Estados Financieros | Matemática Financiera | 6 |
 | 4.4 | 4 | Informática II | Informática I | 5 |
-| 4.5 | 4 | Costos y Presupuestos | Contabilidad, Física II | 5 |
+| 4.5 | 4 | Costos y Presupuestos | Contabilidad, Matemática Financiera (alumnos) | 5 |
 | 4.6 | 4 | Desarrollo del Pensamiento | Comportamiento Organizacional | 3 |
 | 4.7 | 4 | Inglés IV | Inglés III | 4 |
 | 5.1 | 5 | Marketing Internacional | Gestión de Marketing, Inglés IV | 5 |
@@ -163,17 +176,17 @@ Prerrequisitos en los que la planilla de alumnos difiere de la Tabla 11 (no se u
 | 7.3 | 7 | Conducta del Consumidor | Psicología Publicitaria | 5 |
 | 7.4 | 7 | Diseño Gráfico II | Diseño Gráfico I | 6 |
 | 7.5 | 7 | Taller Publicitario II | Taller Publicitario I | 6 |
-| 7.6 | 7 | Gerencia de Producto | Investigación de Mercado, Psicología Publicitaria | 5 |
+| 7.6 | 7 | Gerencia de Producto | Investigación de Mercado, Marketing Estratégico (alumnos) | 5 |
 | 7.7 | 7 | Administración I | Política de Empresa | 5 |
 | 8.1 | 8 | Administración II | Administración I | 5 |
 | 8.2 | 8 | Gestión de Distribución y Logística | Gestión Estratégica de las Comunicaciones, Gerencia de Producto | 5 |
-| 8.3 | 8 | Estrategia de Precios (Pricing) | Conducta del Consumidor, Gerencia de Producto | 5 |
+| 8.3 | 8 | Estrategia de Precios (Pricing) | Conducta del Consumidor, Costos y Presupuestos (alumnos) | 5 |
 | 8.4 | 8 | Marketing Directo | Gestión Estratégica de las Comunicaciones | 5 |
 | 8.5 | 8 | Electiva I | aprobar el 60 % de los créditos | 4 |
 | 8.6 | 8 | Electiva II | aprobar el 60 % de los créditos | 4 |
 | 8.7 | 8 | Pasantías I | aprobar el 60 % de los créditos | 150 h |
 | 9.1 | 9 | Diseño e Implementación del Plan de Marketing | Administración II, Gestión de Distribución y Logística, Estrategia de Precios | 6 |
-| 9.2 | 9 | Comportamiento y Gestión de Clientes | Administración II, Estrategia de Precios | 5 |
+| 9.2 | 9 | Comportamiento y Gestión de Clientes | Estrategia de Precios (alumnos) | 5 |
 | 9.3 | 9 | Marketing por Internet | Marketing Directo | 5 |
 | 9.4 | 9 | Derecho | — | 5 |
 | 9.5 | 9 | Electiva III | aprobar el 70 % de los créditos | 4 |
