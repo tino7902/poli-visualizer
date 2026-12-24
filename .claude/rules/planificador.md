@@ -19,6 +19,8 @@ Arma qué cursar cada período para terminar las materias lo antes posible. El a
 - Las materias con firma (las marca el usuario al entrar, `saved.signed`) solo se rinden: no chocan y van en cualquier período. Que no cuenten para el tope **no está confirmado oficialmente**; se cambia en `SIGNED_COUNTS_TO_CAP`.
 - Las materias de `planner.sequences` van en períodos seguidos si se puede; si no, se planifica sin secuencias y la página lo dice. Ingeniería de Software I, II y III del 2008 son un mismo proyecto grupal.
 
+La búsqueda corre en el celular y se corta a los 250 ms: `fits` y lo que llama se ejecutan cientos de miles de veces. Si se agrega una poda, tiene que pasar el test que compara con fuerza bruta (`la búsqueda no se saltea el mejor plan`).
+
 ## Qué planes lo tienen
 
 Los que tienen `plan.planner` y ningún prerrequisito dudoso (`canPlan`): IIN, IEL 2008, ISP 2009, IMK 2008, IAE 2012 y LCIK 2026. Los demás no, por esto:

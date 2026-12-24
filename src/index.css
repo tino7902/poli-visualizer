@@ -32,6 +32,18 @@
   }
 }
 
+/* Hasta que llega el JS, la portada (src/shell.tsx) usa fuentes del sistema: si se bajaran las de la página
+   en ese momento, con internet lento le sacarían ancho de banda al JS y tardaría más en responder. */
+html.sin-js {
+  --font-display: ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
+/* El que ya eligió plan no ve la portada mientras carga. */
+html.con-plan #root {
+  display: none;
+}
+
 html {
   background: var(--color-ink);
   color: var(--color-paper);

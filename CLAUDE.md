@@ -45,6 +45,7 @@ Para encontrarlos, buscar en los `.md` los nombres de lo que cambió (archivos, 
 
 - `src/lib/progress.ts`: lógica pura. Toda regla de negocio va acá (o en `planner.ts`), con tests.
 - `src/useProgress.ts`: el estado que comparten las tres vistas (grilla, grafo y plan). Se guarda en `localStorage` con `src/lib/storage.ts`, que descarta los ids que no conoce: si cambia el id de un plan o de una materia, hay que migrarlo ahí (como `LEGACY_IDS`) o los usuarios pierden ese progreso.
+- `src/shell.tsx`: la portada ya dibujada que `npm run build` mete en `index.html`, para que se vea antes de que baje el JS. Con `npm run dev` no aparece: si tocás `PlanPicker` o `index.html`, probalo con `npm run build && npm run preview`.
 - `src/config.ts`: URLs y correo de contacto. `SITE_URL` va impresa en la imagen.
 - `docs/<SIGLA>/malla-curricular.md`: **fuente de verdad** de los datos de cada carrera. Usarla en lugar de releer los PDFs.
 

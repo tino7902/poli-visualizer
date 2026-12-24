@@ -147,40 +147,55 @@ export function sectionsFor(plan: Plan, rows: readonly TimetableRow[], otherYear
 }
 
 export function overlaps(a: readonly Slot[], b: readonly Slot[]): boolean {
-  return a.some((x) => b.some((y) => x.day === y.day && x.start < y.end && y.start < x.end))
+  // Con `for` y no con `some`: el planificador la llama millones de veces.
+  for (const x of a) for (const y of b) if (x.day === y.day && x.start < y.end && y.start < x.end) return true
+  return false
 }
 
 /**
- * Una sección por materia sin que se pisen, o null si no hay forma. `options[k]` son las secciones de
- * la materia k. Entre las combinaciones posibles prefiere las de menos turnos distintos.
+ * Una sección por materia sin que se pisen, probando primero las del turno `preferred`, o null si no hay
+ * forma. `options[k]` son las secciones de la materia k.
  */
-export function assignSections(options: readonly (readonly Section[])[]): Section[] | null {
-  if (!options.length) return []
+function assignPreferring(options: readonly (readonly Section[])[], preferred?: string): Section[] | null {
   // Las de menos secciones primero: se corta antes.
   const order = options.map((_, k) => k).sort((a, b) => options[a].length - options[b].length)
+  const sorted =
+    preferred === undefined
+      ? options
+      : options.map((o) => [...o].sort((a, b) => Number(b.turno === preferred) - Number(a.turno === preferred)))
+  const chosen: Section[] = new Array(options.length)
+  const go = (n: number): boolean => {
+    if (n === order.length) return true
+    for (const s of sorted[order[n]]) {
+      let free = true
+      for (let m = 0; m < n && free; m++) free = !overlaps(chosen[order[m]].slots, s.slots)
+      if (!free) continue
+      chosen[order[n]] = s
+      if (go(n + 1)) return true
+    }
+    return false
+  }
+  return go(0) ? chosen : null
+}
+
+/** ¿Hay una sección por materia sin que se pisen? Lo mismo que `assignSections`, pero sin elegir turnos. */
+export function canAssign(options: readonly (readonly Section[])[]): boolean {
+  return assignPreferring(options) !== null
+}
+
+/** Una sección por materia sin que se pisen, o null si no hay forma. Prefiere las de menos turnos distintos. */
+export function assignSections(options: readonly (readonly Section[])[]): Section[] | null {
+  if (!options.length) return []
   const turnos = [...new Set(options.flatMap((o) => o.map((s) => s.turno)))]
   let best: Section[] | null = null
   let bestTurnos = Infinity
   for (const preferred of turnos) {
-    const chosen: Section[] = []
-    const go = (n: number): boolean => {
-      if (n === order.length) return true
-      const opts = [...options[order[n]]].sort((a, b) => Number(b.turno === preferred) - Number(a.turno === preferred))
-      for (const s of opts) {
-        if (chosen.some((c) => overlaps(c.slots, s.slots))) continue
-        chosen.push(s)
-        if (go(n + 1)) return true
-        chosen.pop()
-      }
-      return false
-    }
-    if (!go(0)) return null // si no hay con un orden, no hay con ninguno
+    const chosen = assignPreferring(options, preferred)
+    if (!chosen) return null // si no hay con un orden, no hay con ninguno
     const count = new Set(chosen.map((s) => s.turno)).size
     if (count < bestTurnos) {
       bestTurnos = count
-      // `chosen` está en el orden de `order`: volver al de `options`.
-      best = new Array(options.length)
-      order.forEach((k, n) => (best![k] = chosen[n]))
+      best = chosen
     }
     if (bestTurnos === 1) break
   }

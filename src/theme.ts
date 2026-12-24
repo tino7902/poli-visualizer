@@ -48,11 +48,11 @@ export const PALETTES: Record<ThemeName, Palette> = {
   },
 }
 
-const KEY = 'poli-visualizer:theme'
+export const THEME_KEY = 'poli-visualizer:theme'
 
 export function initialTheme(): ThemeName {
   try {
-    const saved = localStorage.getItem(KEY)
+    const saved = localStorage.getItem(THEME_KEY)
     if (saved === 'dark' || saved === 'light') return saved
   } catch {
     // sin localStorage: usar la preferencia del sistema
@@ -62,7 +62,7 @@ export function initialTheme(): ThemeName {
 
 export function storeTheme(theme: ThemeName): void {
   try {
-    localStorage.setItem(KEY, theme)
+    localStorage.setItem(THEME_KEY, theme)
   } catch {
     // no pasa nada si no se puede guardar
   }

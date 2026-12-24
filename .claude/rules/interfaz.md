@@ -4,6 +4,8 @@ paths:
   - "src/App.tsx"
   - "src/index.css"
   - "src/theme.ts"
+  - "src/shell.tsx"
+  - "index.html"
   - "src/lib/renderImage.ts"
   - "src/lib/share.ts"
   - "src/data/frases*"
@@ -18,6 +20,12 @@ paths:
 - `src/theme.ts` es la única fuente de colores. `applyTheme` los vuelca como variables CSS que lee Tailwind (`@theme inline` en `index.css`); el grafo y la imagen reciben la `Palette` directamente. En los componentes, usar esos nombres y no hex sueltos.
 - La única excepción es `GROUP_COLORS` (`src/components/theme.ts`), con colores parecidos a los de las mallas originales.
 - El modo oscuro es casi negro con detalles en azul claro: el usuario rechazó un fondo azul marino.
+
+## Carga con internet lento
+
+- Las fuentes no se piden hasta que llega el JS (`html.sin-js` en `index.css`): si se piden antes, compiten con él y en 3G la página tarda 1,6 s más en responder.
+- `PlanPicker` se dibuja también al compilar, en Node: su primer render no puede usar `window` ni `localStorage`.
+- Lo pesado va con `lazy` dentro de `ViewBoundary`: si falla la descarga sin eso, la página queda en blanco.
 
 ## Imagen para IG (`renderImage.ts`)
 

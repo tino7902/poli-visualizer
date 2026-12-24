@@ -14,7 +14,7 @@ export type Saved = {
   signed: Record<string, string[]>
 }
 
-const KEY = 'poli-visualizer:v1'
+export const STORAGE_KEY = 'poli-visualizer:v1'
 
 /** Antes de sumar las demás carreras, los planes de Informática se llamaban así. */
 const LEGACY_IDS: Record<string, string> = { '2008': 'iin-2008', '2026': 'iin-2026' }
@@ -57,7 +57,7 @@ export function parseSaved(raw: string | null, plans: Record<string, Plan>): Sav
 
 export function loadSaved(plans: Record<string, Plan>): Saved {
   try {
-    return parseSaved(localStorage.getItem(KEY), plans)
+    return parseSaved(localStorage.getItem(STORAGE_KEY), plans)
   } catch {
     return emptySaved()
   }
@@ -65,7 +65,7 @@ export function loadSaved(plans: Record<string, Plan>): Saved {
 
 export function storeSaved(saved: Saved): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(saved))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved))
   } catch {
     // Modo privado o cuota llena: se pierde el guardado, la página sigue andando.
   }
