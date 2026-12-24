@@ -35,7 +35,7 @@ Un solo archivo de tests: `npx vitest run src/lib/progress.test.ts`. Un solo tes
 
 ## Estado de las carreras
 
-Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el grafo y el marcado automático; sin ellos la página igual calcula el % con la lista de materias. Las mallas con algún ⚠️ o ❌ muestran un aviso de "datos incompletos" en la página.
+Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el grafo y el marcado automático; sin ellos la página igual calcula el % con la lista de materias. Las mallas con algún ⚠️ o ❌ muestran un aviso de "datos incompletos" en la página, salvo IEL 2008 e IMK 2008.
 
 | Carrera | Malla | Énfasis / orientación | Materias | Prerrequisitos | Créditos | De dónde sale |
 |---|---|---|---|---|---|---|
