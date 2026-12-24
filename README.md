@@ -35,7 +35,7 @@ Un solo archivo de tests: `npx vitest run src/lib/progress.test.ts`. Un solo tes
 
 ## Estado de las carreras
 
-Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el grafo y el marcado automático; sin ellos la página igual calcula el % con la lista de materias. **Modo plan** arma qué cursar cada semestre: necesita prerrequisitos confiables y saber qué materias son anuales (de los planes 2026 de IEL, IMK e ISP todavía no se sabe, porque recién se dictó el primer semestre). Las mallas con algún ⚠️ o ❌ muestran un aviso de "datos incompletos" en la página.
+Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el grafo y el marcado automático; sin ellos la página igual calcula el % con la lista de materias. **Modo plan** arma qué cursar cada semestre: necesita prerrequisitos confiables y saber qué materias son anuales (de los planes 2026 de IEL, IMK e ISP todavía no se sabe, porque recién se dictó el primer semestre). LCIK 2009 no lo tiene porque casi todas sus materias se dictan de noche y chocan los sábados. Las mallas con algún ⚠️ o ❌ muestran un aviso de "datos incompletos" en la página.
 
 | Carrera | Malla | Énfasis / orientación | Materias | Prerrequisitos | Créditos | Modo plan | De dónde sale |
 |---|---|---|---|---|---|---|---|
@@ -50,7 +50,7 @@ Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el g
 | ISP · Ing. en Sistemas de Producción | 2026 | — | ✅ | ✅ | ✅ | — | Proyecto académico oficial |
 | | 2009 | — | ✅ | ✅ | ❌ | ✅ | Proyecto académico 2026 (tabla comparativa) |
 | LCIK · Lic. en Ciencias Informáticas | 2026 | — | ✅ | ✅ | ✅ | ✅ | Proyecto académico oficial |
-| | 2009 | Análisis de Sistemas, Programación | ⚠️ reconstruida | ✅ | ❌ | ✅ | Proyecto académico 2026 (tabla comparativa) |
+| | 2009 | Análisis de Sistemas, Programación | ⚠️ reconstruida | ✅ | ❌ | — | Proyecto académico 2026 (tabla comparativa) |
 | IAE · Ing. Aeronáutica | 2012 | — | ✅ | ⚠️ leídos de las flechas del diagrama | ❌ | ✅ | Web de la FP + malla gráfica |
 | ICM · Ing. en Ciencias de los Materiales | vigente | — | ⚠️ sin electivas | ❌ | ❌ | — | Lista de materias de la web de la FP |
 | IEN · Ing. en Energía | vigente | — | ✅ | ❌ | ❌ | — | Lista de materias de la web de la FP |

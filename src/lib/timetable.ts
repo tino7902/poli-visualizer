@@ -150,19 +150,6 @@ export function overlaps(a: readonly Slot[], b: readonly Slot[]): boolean {
   return a.some((x) => b.some((y) => x.day === y.day && x.start < y.end && y.start < x.end))
 }
 
-const SATURDAY = 5
-
-/**
- * ¿Se pisan dos secciones? Los sábados del turno noche no cuentan entre sí: en los horarios, todas las
- * materias de una misma sección de noche tienen el mismo bloque del sábado (07:30–11:30), así que se
- * turnan las fechas.
- */
-export function clash(a: Section, b: Section): boolean {
-  const bothNight = a.turno === 'N' && b.turno === 'N'
-  const slots = (s: Section) => (bothNight ? s.slots.filter((x) => x.day !== SATURDAY) : s.slots)
-  return overlaps(slots(a), slots(b))
-}
-
 /**
  * Una sección por materia sin que se pisen, o null si no hay forma. `options[k]` son las secciones de
  * la materia k. Entre las combinaciones posibles prefiere las de menos turnos distintos.
@@ -180,7 +167,7 @@ export function assignSections(options: readonly (readonly Section[])[]): Sectio
       if (n === order.length) return true
       const opts = [...options[order[n]]].sort((a, b) => Number(b.turno === preferred) - Number(a.turno === preferred))
       for (const s of opts) {
-        if (chosen.some((c) => clash(c, s))) continue
+        if (chosen.some((c) => overlaps(c.slots, s.slots))) continue
         chosen.push(s)
         if (go(n + 1)) return true
         chosen.pop()

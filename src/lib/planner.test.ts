@@ -16,7 +16,7 @@ import {
   type Schedule,
   type Term,
 } from './planner'
-import { assignSections, clash, type Section, type Sections } from './timetable'
+import { assignSections, overlaps, type Section, type Sections } from './timetable'
 
 const FEB: Term = { period: 'feb-jul', year: 2027 }
 const JUL: Term = { period: 'jul-dic', year: 2026 }
@@ -74,7 +74,7 @@ function expectValid(plan: Plan, approved: ReadonlySet<string>, sched: Schedule,
     const timed = subjects.filter((id) => !signed.has(id) && opts.sections?.[term.period]?.[id])
     expect(Object.keys(sections).sort()).toEqual([...timed].sort())
     for (const [a, b] of timed.flatMap((a, i) => timed.slice(i + 1).map((b) => [a, b]))) {
-      expect(clash(sections[a], sections[b]), `${a} y ${b} se pisan en ${term.period}`).toBe(false)
+      expect(overlaps(sections[a].slots, sections[b].slots), `${a} y ${b} se pisan en ${term.period}`).toBe(false)
     }
     for (const id of subjects) {
       done.add(id)
@@ -121,17 +121,7 @@ describe('canPlan', () => {
       Object.values(plans)
         .filter(canPlan)
         .map((p) => p.id),
-    ).toEqual([
-      'iin-2026',
-      'iin-2008',
-      'iae-2012',
-      'iel-2008',
-      'imk-2008',
-      'isp-2009',
-      'lcik-2026',
-      'lcik-2009-asi',
-      'lcik-2009-pc',
-    ])
+    ).toEqual(['iin-2026', 'iin-2008', 'iae-2012', 'iel-2008', 'imk-2008', 'isp-2009', 'lcik-2026'])
   })
   it('no planifica si hay prerrequisitos dudosos', () => {
     const plan = toy([subj('a'), subj('b', { prereqs: ['a'], uncertainPrereqs: ['a'] })])
@@ -358,8 +348,6 @@ describe('planes reales', () => {
     ['imk-2008', 8],
     ['isp-2009', 8],
     ['iae-2012', 8],
-    ['lcik-2009-asi', 8],
-    ['lcik-2009-pc', 8],
     ['lcik-2026', 6],
   ])('%s: tope %i', (id, cap) => {
     expect(plans[id].planner?.maxPerTerm).toBe(cap)
@@ -414,13 +402,6 @@ describe('planes reales', () => {
           expect(optionsFor(plan, s, p)?.length, `${s.name} en ${p}`).toBeGreaterThan(0)
     },
   )
-
-  it('LCIK 2009: desde cero entra en 10 períodos o menos (se cursa de noche)', () => {
-    for (const id of ['lcik-2009-asi', 'lcik-2009-pc']) {
-      const s = planSchedule(plans[id], new Set(), FEB, { sections: planSections(plans[id]) })
-      expect(s.terms.length, id).toBeLessThanOrEqual(10)
-    }
-  })
 
   it('lo que piden los `extra` existe en el plan', () => {
     for (const plan of Object.values(plans))

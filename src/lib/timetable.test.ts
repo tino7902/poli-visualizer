@@ -73,22 +73,13 @@ describe('assignSections', () => {
     expect(assignSections([a, b])).toBeNull()
   })
 
-  it('los sábados del turno noche no chocan entre sí: se turnan las fechas', () => {
-    const a = [sec('NA', [0, '19:00', '20:30'], [5, '07:30', '11:30'])]
-    const b = [sec('NA', [1, '19:00', '20:30'], [5, '07:30', '11:30'])]
-    expect(assignSections([a, b])).not.toBeNull()
-  })
-
-  it('un sábado del turno noche sí choca con una materia de otro turno', () => {
-    const a = [sec('NA', [0, '19:00', '20:30'], [5, '07:30', '11:30'])]
-    const b = [sec('MI', [5, '08:00', '10:00'])]
-    expect(assignSections([a, b])).toBeNull()
-  })
-
-  it('en la semana, dos materias de noche sí chocan', () => {
-    const a = [sec('NA', [0, '19:00', '20:30'], [5, '07:30', '11:30'])]
-    const b = [sec('NB', [0, '19:00', '20:30'], [5, '07:30', '11:30'])]
-    expect(assignSections([a, b])).toBeNull()
+  it('dos materias de noche con el mismo sábado chocan, aunque no se pisen en la semana', () => {
+    const conta = sec('NB', [1, '20:45', '22:15'], [5, '07:30', '11:30'])
+    const ebusiness = sec('NB', [0, '19:00', '20:30'], [5, '07:30', '11:30'])
+    expect(assignSections([[conta], [ebusiness]])).toBeNull()
+    // Con otra sección que no se pise, se pueden llevar juntas.
+    const contaMañana = sec('MI', [1, '09:15', '10:45'])
+    expect(assignSections([[conta, contaMañana], [ebusiness]])?.map((s) => s.name)).toEqual(['MI', 'NB'])
   })
 
   it('prefiere un solo turno si se puede', () => {
@@ -104,18 +95,6 @@ describe('formatSlots', () => {
     expect(formatSlots(sec('T', [0, '07:30', '09:45'], [5, '13:00', '15:00']).slots)).toBe(
       'lu 7:30–9:45, sá 13:00–15:00',
     )
-  })
-})
-
-describe('horarios del turno noche', () => {
-  it('LCIK 2009: las materias de una misma sección de 3.º no chocan', () => {
-    const plan = plans['lcik-2009-asi']
-    const secs = planSections(plan)['feb-jul']!
-    const na = plan.subjects
-      .filter((s) => s.semester === 3)
-      .flatMap((s) => (secs[s.id] ?? []).filter((x) => x.name === 'NA'))
-    expect(na.length).toBe(5)
-    na.forEach((a, i) => na.slice(i + 1).forEach((b) => expect(clash(a, b)).toBe(false)))
   })
 })
 
