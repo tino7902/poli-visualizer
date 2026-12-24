@@ -92,7 +92,7 @@ Si tenés alguno (PDF, foto o captura), abrí un issue con la plantilla **"Aport
 
 ## Deploy
 
-El sitio corre en **Cloudflare Workers** como sitio estático (la config está en [`wrangler.jsonc`](wrangler.jsonc)). Cada merge a `main` se publica en producción y cada PR recibe una URL de preview.
+El sitio corre en **Cloudflare Workers** como sitio estático (la config está en [`wrangler.jsonc`](wrangler.jsonc)). Cada merge a `main` se publica en producción y cada PR recibe una URL de preview. Si solo cambian documentos que la página no usa, Cloudflare no publica nada.
 
 Configuración inicial (se hace una sola vez):
 
@@ -103,6 +103,7 @@ Configuración inicial (se hace una sola vez):
    - Deploy command: `npx wrangler deploy`
    - Preview command: el que propone Cloudflare (`npx wrangler preview`; necesita el bloque `"previews": {}` que ya está en `wrangler.jsonc`)
    - Enable preview builds: activado
+   - Build watch paths → Exclude paths (en producción y en previews): `docs/I*`, `docs/L*`, `docs/superpowers/*`, `docs/horarios/README.md`, `imgs/*`, `.github/*`, `.claude/*`, `README.md`, `CLAUDE.md`, `LICENSE`. Así no se publica cuando solo cambian documentos que la página no usa. `docs/frases.md` y los CSV de `docs/horarios/` **no** van en la lista: la página los lee al compilar.
 3. **Deploy**.
 
 La URL queda `https://poli-visualizer.<subdominio>.workers.dev`, donde el subdominio es el de la cuenta de Cloudflare (se cambia en **Workers & Pages** → **Subdomain**). Esa URL va impresa en la imagen, así que conviene que sea corta. Si cambia, actualizar `SITE_URL` en `src/config.ts`.
