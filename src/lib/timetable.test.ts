@@ -7,16 +7,7 @@ import { careerOf, plans } from '../data/careers'
 import { plan2008 } from '../data/careers/iin-2008'
 import { plan2026 } from '../data/careers/iin-2026'
 import { planSections } from '../data/schedules'
-import {
-  assignSections,
-  clash,
-  formatSlots,
-  overlaps,
-  parseCsv,
-  parseTimetable,
-  sectionsFor,
-  type Section,
-} from './timetable'
+import { assignSections, formatSlots, overlaps, parseCsv, parseTimetable, sectionsFor, type Section } from './timetable'
 
 const sec = (name: string, ...slots: [number, string, string][]): Section => ({
   name,
