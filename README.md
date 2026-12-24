@@ -35,7 +35,7 @@ Un solo archivo de tests: `npx vitest run src/lib/progress.test.ts`. Un solo tes
 
 ## Estado de las carreras
 
-Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el grafo y el marcado automático; sin ellos la página igual calcula el % con la lista de materias. **Modo plan** arma qué cursar cada semestre: necesita prerrequisitos confiables y saber qué materias son anuales (de los planes 2026 de IEL, IMK e ISP todavía no se sabe, porque recién se dictó el primer semestre). LCIK 2009 no lo tiene porque casi todas sus materias se dictan de noche y chocan los sábados. Las mallas con algún ⚠️ o ❌ muestran un aviso de "datos incompletos" en la página.
+Qué tenemos de cada carrera, malla y énfasis. **Prerrequisitos** habilita el grafo y el marcado automático; sin ellos la página igual calcula el % con la lista de materias. **Modo plan** arma qué cursar cada semestre: necesita prerrequisitos confiables y saber qué materias son anuales (de los planes 2026 de IEL, IMK e ISP todavía no se sabe, porque recién se dictó el primer semestre). LCIK 2009 no lo tiene porque casi todas sus materias se dictan de noche y chocan los sábados. Las mallas con algún ⚠️ o ❌ muestran un aviso de "datos incompletos" en la página, salvo IEL 2008 e IMK 2008.
 
 | Carrera | Malla | Énfasis / orientación | Materias | Prerrequisitos | Créditos | Modo plan | De dónde sale |
 |---|---|---|---|---|---|---|---|
@@ -87,7 +87,7 @@ Si tenés alguno (PDF, foto o captura), abrí un issue con la plantilla **"Aport
 - Cada cambio va en una rama (`feat/...`, `fix/...`, `docs/...`) con un PR a `main`. La CI (lint + formato + tests + build) tiene que pasar, y los PRs se mergean con squash.
 - Commits y títulos de PR con [Conventional Commits](https://www.conventionalcommits.org/es/): `tipo(scope): descripción en español, en imperativo`.
   - Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `style`, `chore`, `ci`.
-  - Scopes: `datos`, `grilla`, `grafo`, `resultado`, `imagen`, `deploy`.
+  - Scopes: `datos`, `grilla`, `grafo`, `plan`, `resultado`, `imagen`, `deploy`.
   - Ejemplo: `feat(grafo): resaltar prerrequisitos y correlativas`.
 
 ## Deploy

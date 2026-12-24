@@ -369,7 +369,7 @@ describe('planes reales', () => {
   })
 
   it.each([plan2008, plan2026])('$id: con horarios, válido y sin choques', (plan) => {
-    const opts = { sections: planSections(plan) }
+    const opts = { sections: planSections(plan), budgetMs: 50 }
     for (const start of [FEB, JUL]) {
       const s = planSchedule(plan, new Set(), start, opts)
       expectValid(plan, new Set(), s, opts)
@@ -427,7 +427,7 @@ describe('planes reales', () => {
 
   it('iin-2008: Ingeniería de Software I, II y III van seguidas desde cualquier punto', () => {
     expect(plan2008.planner?.sequences).toEqual([['6.3', '7.4', '8.4']])
-    const opts = { sections: planSections(plan2008) }
+    const opts = { sections: planSections(plan2008), budgetMs: 50 }
     for (const upTo of [0, 2, 4, 5, 6, 7]) {
       const approved = new Set(plan2008.subjects.filter((s) => s.semester <= upTo).map((s) => s.id))
       for (const start of [FEB, JUL]) {
