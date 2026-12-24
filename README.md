@@ -87,7 +87,7 @@ Si tenés alguno (PDF, foto o captura), abrí un issue con la plantilla **"Aport
 - Cada cambio va en una rama (`feat/...`, `fix/...`, `docs/...`) con un PR a `main`. La CI (lint + formato + tests + build) tiene que pasar, y los PRs se mergean con squash.
 - Commits y títulos de PR con [Conventional Commits](https://www.conventionalcommits.org/es/): `tipo(scope): descripción en español, en imperativo`.
   - Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `style`, `chore`, `ci`.
-  - Scopes: `datos`, `grilla`, `grafo`, `resultado`, `imagen`, `deploy`.
+  - Scopes: `datos`, `grilla`, `grafo`, `plan`, `resultado`, `imagen`, `deploy`.
   - Ejemplo: `feat(grafo): resaltar prerrequisitos y correlativas`.
 
 ## Deploy
