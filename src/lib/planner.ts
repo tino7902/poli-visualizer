@@ -1,5 +1,5 @@
 import type { AnnualPeriod, ElectiveOption, Plan, Subject } from '../data/types'
-import { assignSections, type Section, type Sections } from './timetable'
+import { assignSections, canAssign, type Section, type Sections } from './timetable'
 
 // Planificador: arma, desde las materias aprobadas, qué cursar en cada período para terminar
 // todas las materias en la menor cantidad de períodos posible.
@@ -125,6 +125,8 @@ type Ctx = {
   topo: number[]
   /** tail[i][p]: períodos desde que se cursa i en paridad p hasta su correlativa más lejana, inclusive. */
   tail: [number, number][]
+  /** `tail` sin las que ya estaban aprobadas: se puede aprobar una sin tener lo que pide `extra`. */
+  pendingTail: [number, number][]
   descendants: number[]
   /** Con firma: solo se rinde el final. */
   signed: boolean[]
@@ -134,11 +136,11 @@ type Ctx = {
   secs: [Section[] | undefined, Section[] | undefined][]
   /** Secuencias: la que va en el período siguiente si se cursa esta, o -1. */
   next: number[]
-  /** ¿Se pueden cursar juntas sin que se pisen? Por período y conjunto. */
-  timeCache: Map<string, boolean>
+  /** ¿Se pueden cursar juntas sin que se pisen? Por período y conjunto (un bit por materia). */
+  timeCache: [Map<bigint, boolean>, Map<bigint, boolean>]
 }
 
-function buildCtx(plan: Plan, cap: number, opts: PlanOpts): Ctx {
+function buildCtx(plan: Plan, approved: ReadonlySet<string>, cap: number, opts: PlanOpts): Ctx {
   const subjects = plan.subjects
   const ids = subjects.map((s) => s.id)
   const index = new Map(ids.map((id, i) => [id, i]))
@@ -185,18 +187,23 @@ function buildCtx(plan: Plan, cap: number, opts: PlanOpts): Ctx {
         Section[] | undefined,
       ],
   )
-  const tail: [number, number][] = ids.map(() => [0, 0])
-  for (let k = topo.length - 1; k >= 0; k--) {
-    const i = topo[k]
-    for (const p of [0, 1]) {
-      let best = 0
-      for (const d of dependents[i]) {
-        const q = 1 - p
-        const wait = offered[d][q] ? 0 : offered[d][p] ? 1 : Infinity
-        if (wait !== Infinity) best = Math.max(best, wait + tail[d][(q + wait) % 2])
+  /** `tail` sin contar las correlativas de `skip`. */
+  const tails = (skip: boolean[]) => {
+    const tail: [number, number][] = ids.map(() => [0, 0])
+    for (let k = topo.length - 1; k >= 0; k--) {
+      const i = topo[k]
+      for (const p of [0, 1]) {
+        let best = 0
+        for (const d of dependents[i]) {
+          if (skip[d]) continue
+          const q = 1 - p
+          const wait = offered[d][q] ? 0 : offered[d][p] ? 1 : Infinity
+          if (wait !== Infinity) best = Math.max(best, wait + tail[d][(q + wait) % 2])
+        }
+        tail[i][p] = 1 + best
       }
-      tail[i][p] = 1 + best
     }
+    return tail
   }
   const descendants = ids.map((_, i) => {
     const seen = new Set<number>()
@@ -223,13 +230,14 @@ function buildCtx(plan: Plan, cap: number, opts: PlanOpts): Ctx {
     kindCap,
     cap,
     topo,
-    tail,
+    tail: tails(ids.map(() => false)),
+    pendingTail: tails(ids.map((id) => approved.has(id))),
     descendants,
     signed,
     free: signed.map((x) => x && !(opts.signedCountsToCap ?? SIGNED_COUNTS_TO_CAP)),
     next: chainNext(ids, signed, opts.sequences ?? plan.planner?.sequences ?? []),
     secs,
-    timeCache: new Map(),
+    timeCache: [new Map(), new Map()],
   }
 }
 
@@ -287,15 +295,17 @@ function withTimes(ctx: Ctx, pick: number[], period: number): number[] {
   return pick.filter((i) => ctx.secs[i][period]).sort((a, b) => a - b)
 }
 
-/** ¿Hay una sección de cada una sin que se pisen? */
-function fitsTimes(ctx: Ctx, pick: number[], period: number): boolean {
-  const timed = withTimes(ctx, pick, period)
-  if (timed.length < 2) return true
-  const key = period + ':' + timed.join(',')
-  let ok = ctx.timeCache.get(key)
+/** El bit de una materia en la clave de `timeCache`: 0 si no tiene horario, porque no choca con nada. */
+const timeBit = (ctx: Ctx, i: number, period: number) => (ctx.secs[i][period] ? 1n << BigInt(i) : 0n)
+const timeKey = (ctx: Ctx, pick: number[], period: number) => pick.reduce((key, i) => key | timeBit(ctx, i, period), 0n)
+
+/** ¿Hay una sección de cada una sin que se pisen? `key` es el `timeKey` de `pick`. */
+function fitsTimes(ctx: Ctx, pick: number[], period: number, key = timeKey(ctx, pick, period)): boolean {
+  const cache = ctx.timeCache[period]
+  let ok = cache.get(key)
   if (ok === undefined) {
-    ok = assignSections(timed.map((i) => ctx.secs[i][period]!)) !== null
-    ctx.timeCache.set(key, ok)
+    ok = canAssign(withTimes(ctx, pick, period).map((i) => ctx.secs[i][period]!))
+    cache.set(key, ok)
   }
   return ok
 }
@@ -360,28 +370,79 @@ function lowerBound(ctx: Ctx, st: State, left: number): number {
 }
 
 /**
- * Los conjuntos que se pueden cursar juntos y a los que no se les puede sumar ninguna otra: cursar más
+ * Llama a `visit` con los conjuntos que se pueden cursar juntos y a los que no se les puede sumar ninguna otra: cursar más
  * nunca empeora, así que no hace falta probar los demás. Los más grandes salen primero.
+ *
+ * `budget` son los períodos que puede usar el resto del plan, contando este, y `left` las materias que
+ * ocupan lugar en el tope: se saltean los conjuntos con los que seguro no alcanza. Si `visit` devuelve
+ * false, no se siguen buscando.
  */
-function* maximalPicks(ctx: Ctx, st: State, cands: number[]): Generator<number[]> {
+function maximalPicks(
+  ctx: Ctx,
+  st: State,
+  cands: number[],
+  budget: number,
+  left: number,
+  visit: (pick: number[]) => boolean,
+): void {
+  const p = st.period
+  /** Si se deja para la próxima vez que se dicta, su cadena de correlativas ya no entra en `budget`. */
+  const cantWait = (i: number) =>
+    ctx.offered[i][1 - p] ? 1 + ctx.pendingTail[i][1 - p] > budget : 2 + ctx.pendingTail[i][p] > budget
   // Las obligadas por una secuencia van siempre.
   const forced = cands.filter((c) => st.forced.includes(c))
+  /** Las que hay que cursar ahora para que el resto entre en los períodos que siguen. */
+  const min = left - ctx.cap * (budget - 1)
+  const counts = (i: number) => (ctx.free[i] ? 0 : 1)
   if (!fits(ctx, st, forced)) return
   const rest = cands.filter((c) => !forced.includes(c))
-  function* go(n: number, acc: number[]): Generator<number[]> {
-    if (n === rest.length) {
-      if (rest.every((c) => acc.includes(c) || !fits(ctx, st, [...acc, c]))) yield acc.slice()
-      return
-    }
+  /** Cuántas ocupan lugar en el tope desde la posición n. */
+  const restFrom = rest.map((_, n) => rest.slice(n).reduce((sum, i) => sum + counts(i), 0)).concat(0)
+  // No van en `forced`: una de una secuencia puede entrar recién cuando ya está otra que pide la siguiente.
+  const urgent = rest.map(cantWait)
+  const bits = rest.map((c) => timeBit(ctx, c, p))
+  const someFree = cands.some((c) => ctx.free[c])
+  const chained = cands.some((c) => ctx.next[c] >= 0)
+
+  // Se prueban cientos de miles de conjuntos, que crecen de a una materia: en vez de llamar a `fits` se
+  // arrastran la cantidad que ocupa lugar (`used`) y la clave de los horarios (`key`).
+  const acc = forced.slice()
+  const fitsToo = (n: number, used: number, key: bigint): boolean => {
     const c = rest[n]
-    if (fits(ctx, st, [...acc, c])) {
-      acc.push(c)
-      yield* go(n + 1, acc)
-      acc.pop()
-    }
-    yield* go(n + 1, acc)
+    if (used + counts(c) > ctx.cap) return false
+    acc.push(c)
+    const ok =
+      (ctx.kindOf[c] < 0 || fitsKinds(ctx, acc, p)) &&
+      (!bits[n] || fitsTimes(ctx, acc, p, key | bits[n])) &&
+      (!chained || fitsChains(ctx, st, acc))
+    acc.pop()
+    return ok
   }
-  yield* go(0, forced)
+  /** `skipped`: posiciones que se dejaron afuera; al final ninguna tiene que entrar. */
+  const skipped: number[] = []
+  /** Devuelve false si `visit` pidió cortar. */
+  const go = (n: number, used: number, key: bigint): boolean => {
+    if (used + restFrom[n] < min) return true
+    // Con el tope lleno ya no entra ninguna más.
+    if (used === ctx.cap && !someFree) return visit(acc.slice())
+    if (n === rest.length) return skipped.some((k) => fitsToo(k, used, key)) || visit(acc.slice())
+    if (fitsToo(n, used, key)) {
+      acc.push(rest[n])
+      const more = go(n + 1, used + counts(rest[n]), key | bits[n])
+      acc.pop()
+      if (!more) return false
+    }
+    if (urgent[n]) return true
+    skipped.push(n)
+    const more = go(n + 1, used, key)
+    skipped.pop()
+    return more
+  }
+  go(
+    0,
+    forced.reduce((sum, i) => sum + counts(i), 0),
+    timeKey(ctx, forced, p),
+  )
 }
 
 export function planSchedule(plan: Plan, approved: ReadonlySet<string>, start: Term, opts: PlanOpts = {}): Schedule {
@@ -394,7 +455,7 @@ export function planSchedule(plan: Plan, approved: ReadonlySet<string>, start: T
 
 function planOnce(plan: Plan, approved: ReadonlySet<string>, start: Term, opts: PlanOpts): Schedule {
   const cap = opts.maxPerTerm ?? plan.planner?.maxPerTerm ?? 6
-  const ctx = buildCtx(plan, cap, opts)
+  const ctx = buildCtx(plan, approved, cap, opts)
   const done = ctx.ids.map((id) => approved.has(id))
   const initial: State = {
     done,
@@ -453,16 +514,12 @@ function planOnce(plan: Plan, approved: ReadonlySet<string>, start: Term, opts: 
         path.pop()
         return
       }
-      for (const pick of maximalPicks(ctx, s, cands)) {
-        if (Date.now() > deadline) {
-          aborted = true
-          return
-        }
+      maximalPicks(ctx, s, cands, best.length - 1 - path.length, leftOf(s), (pick) => {
         path.push(pick)
         dfs(apply(ctx, s, pick))
         path.pop()
-        if (aborted) return
-      }
+        return !aborted
+      })
     }
     dfs(initial)
     optimal = !aborted || lowerBound(ctx, initial, leftOf(initial)) >= best.length

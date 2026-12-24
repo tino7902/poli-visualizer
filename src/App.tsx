@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import BottomBar from './components/BottomBar'
 import Collaborate from './components/Collaborate'
 import Grid from './components/Grid'
@@ -6,16 +6,19 @@ import PlanPicker from './components/PlanPicker'
 import Result from './components/Result'
 import SubjectDetail from './components/SubjectDetail'
 import ThemeToggle from './components/ThemeToggle'
+import ViewBoundary from './components/ViewBoundary'
 import ViewToggle, { type View } from './components/ViewToggle'
 import { hasPrereqs } from './data/careers'
 import { canPlan } from './lib/planner'
+import { whenIdle } from './prefetch'
 import { useProgress } from './useProgress'
 import { useTheme } from './useTheme'
 
-// React Flow pesa: se descarga solo al abrir la vista grafo.
-const GraphView = lazy(() => import('./components/GraphView'))
-// Los horarios de clases también: solo los usa la vista plan.
-const PlanView = lazy(() => import('./components/PlanView'))
+// Pesan (React Flow y los horarios de clases): van aparte y se bajan de fondo cuando ya se ve la grilla.
+const loadGraph = () => import('./components/GraphView')
+const loadPlan = () => import('./components/PlanView')
+const GraphView = lazy(loadGraph)
+const PlanView = lazy(loadPlan)
 
 export default function App() {
   const p = useProgress()
@@ -24,6 +27,17 @@ export default function App() {
   const [view, setView] = useState<View>('grid')
   const [selected, setSelected] = useState<string | null>(null)
   const [lastCareer, setLastCareer] = useState<string | null>(null)
+  const graph = !!p.plan && hasPrereqs(p.plan)
+  const planner = graph && canPlan(p.plan!)
+
+  useEffect(() => {
+    if (!graph) return
+    return whenIdle(() => {
+      // Si falla no pasa nada: se vuelve a pedir al abrir la vista.
+      if (planner) loadPlan().catch(() => {})
+      loadGraph().catch(() => {})
+    })
+  }, [graph, planner])
 
   if (!p.plan) {
     return (
@@ -38,9 +52,8 @@ export default function App() {
 
   const plan = p.plan
   const career = p.career!
-  const graph = hasPrereqs(plan)
   // Sin prerrequisitos no hay grafo: siempre la grilla. El plan, solo donde hay datos para armarlo.
-  const views: View[] = graph ? (canPlan(plan) ? ['grid', 'graph', 'plan'] : ['grid', 'graph']) : ['grid']
+  const views: View[] = graph ? (planner ? ['grid', 'graph', 'plan'] : ['grid', 'graph']) : ['grid']
   const shownView: View = views.includes(view) ? view : 'grid'
   const changePlan = () => {
     setSelected(null)
@@ -118,35 +131,39 @@ export default function App() {
             </button>
           </>
         ) : shownView === 'plan' ? (
-          <Suspense
-            fallback={
-              <div className="grid h-[40dvh] place-items-center font-mono text-sm text-mute">cargando plan…</div>
-            }
-          >
-            <PlanView
-              key={plan.id}
-              plan={plan}
-              approved={p.approved}
-              signed={p.signed}
-              signedAnswered={p.signedAnswered}
-              onSignedChange={p.setSigned}
-            />
-          </Suspense>
-        ) : (
-          <div className="relative">
+          <ViewBoundary key="plan">
             <Suspense
               fallback={
-                <div className="grid h-[60dvh] place-items-center font-mono text-sm text-mute">cargando grafo…</div>
+                <div className="grid h-[40dvh] place-items-center font-mono text-sm text-mute">cargando plan…</div>
               }
             >
-              <GraphView
+              <PlanView
+                key={plan.id}
                 plan={plan}
                 approved={p.approved}
-                selected={selected}
-                onSelect={setSelected}
-                palette={t.palette}
+                signed={p.signed}
+                signedAnswered={p.signedAnswered}
+                onSignedChange={p.setSigned}
               />
             </Suspense>
+          </ViewBoundary>
+        ) : (
+          <div className="relative">
+            <ViewBoundary key="graph">
+              <Suspense
+                fallback={
+                  <div className="grid h-[60dvh] place-items-center font-mono text-sm text-mute">cargando grafo…</div>
+                }
+              >
+                <GraphView
+                  plan={plan}
+                  approved={p.approved}
+                  selected={selected}
+                  onSelect={setSelected}
+                  palette={t.palette}
+                />
+              </Suspense>
+            </ViewBoundary>
             {selected && (
               <SubjectDetail
                 plan={plan}

@@ -106,6 +106,8 @@ Configuración inicial (se hace una sola vez):
    - Build watch paths → Exclude paths (en producción y en previews): `docs/I*`, `docs/L*`, `docs/superpowers/*`, `docs/horarios/README.md`, `imgs/*`, `.github/*`, `.claude/*`, `README.md`, `CLAUDE.md`, `LICENSE`. Así no se publica cuando solo cambian documentos que la página no usa. `docs/frases.md` y los CSV de `docs/horarios/` **no** van en la lista: la página los lee al compilar.
 3. **Deploy**.
 
+Las reglas de caché están en [`public/_headers`](public/_headers).
+
 La URL queda `https://poli-visualizer.<subdominio>.workers.dev`, donde el subdominio es el de la cuenta de Cloudflare (se cambia en **Workers & Pages** → **Subdomain**). Esa URL va impresa en la imagen, así que conviene que sea corta. Si cambia, actualizar `SITE_URL` en `src/config.ts`.
 
 ## Licencia

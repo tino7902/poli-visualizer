@@ -340,6 +340,60 @@ describe('planSchedule', () => {
   })
 })
 
+/** Fuerza bruta: períodos que hacen falta probando todos los conjuntos de cada período. */
+function fewestTerms(plan: Plan, approved: ReadonlySet<string>, start: Term, sections: PlanOpts['sections']): number {
+  const { subjects } = plan
+  const all = (1 << subjects.length) - 1
+  const bit = new Map(subjects.map((s, i) => [s.id, 1 << i]))
+  const mask = (ids: string[]) => ids.reduce((m, id) => m | bit.get(id)!, 0)
+  const pre = subjects.map((s) => mask([...s.prereqs, ...(plan.planner!.extra?.[s.id]?.prereqs ?? [])]))
+  let states = new Set([mask([...approved])])
+  let term = start
+  for (let n = 0; ; n++) {
+    if (states.has(all)) return n
+    const next = new Set<number>()
+    for (const done of states) {
+      const can = subjects.flatMap((s, i) =>
+        !(done & (1 << i)) && (pre[i] & done) === pre[i] && offeredIn(plan, s, term.period) ? [i] : [],
+      )
+      for (let k = 0; k < 1 << can.length; k++) {
+        const pick = can.filter((_, j) => k & (1 << j))
+        if (pick.length > plan.planner!.maxPerTerm) continue
+        const secs = pick.flatMap((i) => [sections?.[term.period]?.[subjects[i].id] ?? []].filter((o) => o.length))
+        if (assignSections(secs)) next.add(pick.reduce((m, i) => m | (1 << i), done))
+      }
+    }
+    states = next
+    term = followingTerm(term)
+  }
+}
+
+describe('la búsqueda no se saltea el mejor plan', () => {
+  // Planes al azar (siempre los mismos): con anuales, choques y materias aprobadas sin tener lo que pide `extra`.
+  let seed = 7
+  const rand = (n: number) => Math.floor(((seed = (seed * 48271) % 2147483647) / 2147483647) * n)
+
+  it('da lo mismo que probar todo', () => {
+    for (let round = 0; round < 400; round++) {
+      const ids = Array.from({ length: 9 }, (_, i) => `s${i}`)
+      const earlier = (i: number, chance: number) => ids.slice(0, i).filter(() => rand(100) < chance)
+      const subjects = ids.map((id, i) =>
+        subj(id, { prereqs: earlier(i, 15), annual: ([undefined, undefined, 'feb-jul', 'jul-dic'] as const)[rand(4)] }),
+      )
+      const extra = Object.fromEntries(ids.map((id, i) => [id, { prereqs: earlier(i, 8) }]))
+      const plan = toy(subjects, 3, { planner: { maxPerTerm: 3, extra } })
+      const approved = new Set<string>()
+      for (const s of subjects) if (rand(5) === 0 && s.prereqs.every((p) => approved.has(p))) approved.add(s.id)
+      const times = () => Object.fromEntries(ids.map((id) => [id, [at('M', rand(4)), at('T', rand(4))]]))
+      const sections = { 'feb-jul': times(), 'jul-dic': times() }
+      const s = planSchedule(plan, approved, FEB, { sections, budgetMs: 5000 })
+      expectValid(plan, approved, s, { sections })
+      expect(s.optimal).toBe(true)
+      expect(s.terms.length, `plan ${round}`).toBe(fewestTerms(plan, approved, FEB, sections))
+    }
+  })
+})
+
 describe('planes reales', () => {
   it.each([
     ['iin-2008', 8],
@@ -360,6 +414,13 @@ describe('planes reales', () => {
       expect(s.stuck).toEqual([])
       expect(s.terms.length).toBeLessThanOrEqual(10)
     }
+  })
+
+  it('iin-2008: desde cero y con horarios, llega a probar que es lo más rápido', () => {
+    // 5 s para que no dependa de la máquina: tarda ~0,1 s.
+    const s = planSchedule(plan2008, new Set(), JUL, { sections: planSections(plan2008), budgetMs: 5000 })
+    expect(s.optimal).toBe(true)
+    expect(s.terms.length).toBe(10)
   })
 
   it('iin-2008: a mitad de carrera sigue siendo válido', () => {

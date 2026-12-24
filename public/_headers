@@ -1,0 +1,5 @@
+# Los archivos de /assets/ llevan un hash en el nombre, así que no cambian: el navegador usa el que tiene
+# guardado sin esperar y lo revisa de fondo. No se usa `immutable` porque estas reglas también se aplican a
+# los archivos que no existen (responden index.html): uno pedido en medio de un deploy quedaría roto un año.
+/assets/*
+  Cache-Control: public, max-age=0, stale-while-revalidate=31536000
