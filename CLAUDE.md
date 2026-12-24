@@ -30,6 +30,17 @@ La CI corre `lint`, `format:check`, `test` y `build`.
 - El PR sigue `.github/pull_request_template.md`. Si toca la UI, probarlo también a ≈390 px de ancho.
 - Commits y títulos de PR: `tipo(scope): descripción en español, en imperativo`. Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `style`, `chore`, `ci`. Scopes: `datos`, `grilla`, `grafo`, `plan`, `resultado`, `imagen`, `deploy`.
 
+### Documentación
+
+Si un cambio agrega, saca o modifica una función, un comando, la estructura del código, los datos de una carrera o una regla de negocio, revisar antes de abrir el PR qué documentos quedaron viejos y corregirlos en el mismo PR. Un arreglo chico que no cambia nada de lo que dicen no lo necesita.
+
+- `README.md`: qué hace la página, comandos, estado de las carreras y deploy.
+- `CLAUDE.md` y `.claude/rules/`: cómo trabajar en el repo. Va solo lo que no se ve en el código; lo que sirve para una sola parte va en su regla.
+- `docs/`: `<SIGLA>/malla-curricular.md`, `horarios/README.md` y las instrucciones de `frases.md`.
+- `.github/`: plantillas de PR y de issues, si cambia el flujo de trabajo o lo que se pide.
+
+Para encontrarlos, buscar en los `.md` los nombres de lo que cambió (archivos, funciones, planes, comandos). En el PR, decir qué documentos se actualizaron o que no hizo falta.
+
 ## Dónde va cada cosa
 
 - `src/lib/progress.ts`: lógica pura. Toda regla de negocio va acá (o en `planner.ts`), con tests.
