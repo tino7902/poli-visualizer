@@ -68,6 +68,16 @@ export type ElectiveOption = {
   annual?: AnnualPeriod
 }
 
+/** Requisitos que no se pueden escribir como prerrequisitos de la malla. Se suman a los de la materia. */
+export type PlannerExtra = {
+  prereqs?: string[]
+  minCredits?: number
+  /** Pide todas las materias hasta este semestre, inclusive. */
+  allUpToSemester?: number
+  /** Cantidad mínima de materias obligatorias aprobadas. */
+  minRequired?: number
+}
+
 export type PlannerConfig = {
   /**
    * Tope de materias por período. Reglamento 2026, Art. 5 inc. b: hasta 6 en los planes aprobados
@@ -76,6 +86,12 @@ export type PlannerConfig = {
   maxPerTerm: number
   /** Materias con las que se llenan las electivas y optativas, si se conocen. */
   options?: Partial<Record<'electiva' | 'optativa', ElectiveOption[]>>
+  /** Opciones de una electiva en particular (por id), si cada una tiene su lista. Mandan sobre `options`. */
+  optionsById?: Record<string, ElectiveOption[]>
+  /** Condiciones para cursar una materia (por id) que solo mira el planificador. */
+  extra?: Record<string, PlannerExtra>
+  /** Aclaración sobre los datos que usó el plan; la muestra la vista "Plan". */
+  note?: string
   /**
    * Materias que conviene cursar en períodos seguidos (ids, en orden), p. ej. porque son un mismo
    * proyecto grupal. El planificador las pone seguidas si puede.

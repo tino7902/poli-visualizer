@@ -92,6 +92,7 @@ export default function PlanView({ plan, approved, signed, signedAnswered, onSig
               de los próximos semestres, que pueden cambiar: revisalo con la oferta de cada período antes de
               inscribirte.
             </p>
+            {plan.planner!.note && <p className="text-sm text-mute">{plan.planner!.note}</p>}
             {sequences.length > 0 && (
               <p className="text-sm text-mute">
                 {sched.brokeSequences

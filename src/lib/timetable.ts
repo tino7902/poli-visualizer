@@ -105,8 +105,19 @@ export function parseTimetable(csv: string): TimetableRow[] {
     }))
 }
 
-/** Clave para comparar nombres de la malla con los del Excel ("Estructura" = "Estructuras", "I" = "1"). */
-const matchKey = (name: string) => subjectKey(name).replace(/s\b/g, '')
+/** Materias que el Excel llama distinto que la malla. */
+const ALIASES: Record<string, string> = {
+  'normalizacion y control industrial': 'normalizacion y calidad industrial', // IEL 2008
+}
+
+/**
+ * Clave para comparar nombres de la malla con los del Excel: "Estructura" = "Estructuras", "I" = "1", sin
+ * lo que va entre paréntesis ("Cálculo IV (Cálculo Vectorial)") ni artículos ("Resistencia de los Materiales").
+ */
+function matchKey(name: string): string {
+  const key = subjectKey(name.replace(/\([^)]*\)/g, ' ')).replace(/\b(el|la|los|las) /g, '')
+  return (ALIASES[key] ?? key).replace(/s\b/g, '')
+}
 
 /**
  * Las secciones de cada materia del plan, buscadas por nombre en la hoja de su carrera. Una fila es de

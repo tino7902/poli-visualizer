@@ -55,10 +55,10 @@ export default function App() {
           <button
             type="button"
             onClick={changePlan}
-            className="flex items-center gap-2 rounded-lg px-1 py-1 hover:bg-paper/5"
+            className="flex min-w-0 items-center gap-2 rounded-lg px-1 py-1 hover:bg-paper/5"
             title="Cambiar de plan"
           >
-            <span className="grid size-8 place-items-center rounded-lg bg-accent font-display text-lg font-extrabold text-ink">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-accent font-display text-lg font-extrabold text-ink">
               %
             </span>
             <span className="min-w-0 text-left leading-tight">
@@ -66,7 +66,7 @@ export default function App() {
               <span className="block truncate font-mono text-[0.65rem] text-mute">{plan.name} · cambiar</span>
             </span>
           </button>
-          <div className="flex items-center gap-1 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             {views.length > 1 && <ViewToggle views={views} view={shownView} onChange={setView} />}
             <ThemeToggle theme={t.theme} onToggle={t.toggle} />
             <button

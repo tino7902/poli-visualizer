@@ -13,6 +13,10 @@ const plan2026 = buildPlan({
     { id: 'pasantia', name: 'Pasantía Profesional Supervisada', detail: '205 horas · con 100 créditos aprobados' },
     { id: 'extension', name: 'Extensión Universitaria', detail: '35 horas' },
   ],
+  planner: {
+    maxPerTerm: 6,
+    note: 'De este plan recién se dictó el primer semestre, así que supone que todas las materias se dictan en los dos períodos, como pasa con las obligatorias del plan 2009.',
+  },
   rows: [
     [1, 'Lógica y Matemática Discreta', { cr: 5 }],
     [1, 'Matemática Financiera y Fundamentos Contables', { cr: 5 }],
@@ -96,6 +100,8 @@ const plan2026 = buildPlan({
   ],
 })
 
+// Los planes 2009 no tienen modo plan: casi todas las obligatorias se dictan solo de noche, con el mismo bloque
+// el sábado (07:30–11:30). Contándolo como choque, terminar la carrera daría más de 20 semestres.
 const plan2009asi = buildPlan({
   id: 'lcik-2009-asi',
   career: 'LCIK',

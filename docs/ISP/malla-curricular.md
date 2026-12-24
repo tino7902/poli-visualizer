@@ -10,7 +10,16 @@ Sigla: **ISP**. Planes: **2009** (vigente, 8 niveles, por créditos con electiva
 | `ISP-Malla-curricular-grafico-2026.pdf` | Diagrama del plan 2026. |
 | `Malla-Curricular-ISP-Plan-2009.1-1.pdf` | Diagrama del plan 2009-1 (tiene texto extraíble). Coincide con la comparativa. |
 
-Ningún documento marca materias anuales para ISP.
+Ningún documento marca materias anuales para ISP. Las del plan 2009 se dedujeron de los horarios (ver abajo); las del 2026 todavía no se saben, porque recién se dictó el primer semestre.
+
+### Materias anuales del plan 2009
+
+Salen de los horarios 2025 y 2026 (`docs/horarios/`): es anual la que en un período tiene clases y en el otro solo figura para examen final.
+
+- **Solo jul–dic**: Investigación de Operaciones I, Estadística II, Informática II, Análisis Gerencial de Costos, Investigación de Operaciones III, Análisis Multivariado, Informática IV, Organización de la Producción, Desarrollo Gerencial, Investigación de Mercado, Logística, Gestión de Calidad, Control de Gestión.
+- **Solo feb–jul**: Estadística I, Informática I, Administración de Empresas, Física Experimental, Investigación de Operaciones II, Estadística III, Informática III, Gestión de Personas, Investigación de Operaciones IV, Modelos Matemáticos, Fuente de Datos, Informática V, Planificación y Control de la Producción, Proyectos, Gestión Ambiental.
+
+Créditos de las electivas V a IX en el modo plan: como no se conocen los de cada materia, se reparten en partes iguales (261 entre 50 obligatorias, 40 entre 9 electivas). Es una estimación.
 
 ---
 
