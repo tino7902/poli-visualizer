@@ -8,6 +8,7 @@ import { assignSections, type Section, type Sections } from './timetable'
 // - una materia entra en un período solo si sus prerrequisitos se aprobaron antes (no en paralelo);
 // - las anuales, solo en su período; una electiva u optativa, solo si hay opciones ese período;
 // - los créditos mínimos (`minCredits`) se cuentan con lo aprobado al empezar el período;
+// - además, lo que pida `plan.planner.extra` (p. ej., "todas las materias hasta el 7.º semestre");
 // - como mucho `plan.planner.maxPerTerm` materias por período;
 // - si hay horarios (`opts.sections`), tiene que haber una sección de cada materia sin que se pisen;
 // - las materias con firma (`opts.signed`) solo se rinden: van en cualquier período, no chocan con
@@ -92,7 +93,7 @@ export function followingTerm(t: Term): Term {
 /** Opciones para llenar una electiva u optativa (las de ese período, si se pasa). */
 export function optionsFor(plan: Plan, s: Subject, period?: AnnualPeriod): ElectiveOption[] | undefined {
   if (s.kind === 'obligatoria') return undefined
-  const list = plan.planner?.options?.[s.kind]
+  const list = plan.planner?.optionsById?.[s.id] ?? plan.planner?.options?.[s.kind]
   if (!list) return undefined
   return period ? list.filter((o) => !o.annual || o.annual === period) : list
 }
@@ -111,6 +112,9 @@ type Ctx = {
   pre: number[][]
   credits: number[]
   minCr: number[]
+  /** Obligatorias aprobadas que pide cada una (`extra.minRequired`). */
+  minReq: number[]
+  required: boolean[]
   /** offered[i][p]: p = 0 feb–jul, 1 jul–dic. */
   offered: [boolean, boolean][]
   /** Clase para el tope por tipo (-1 = sin tope) y tope de cada clase por período. */
@@ -138,7 +142,13 @@ function buildCtx(plan: Plan, cap: number, opts: PlanOpts): Ctx {
   const subjects = plan.subjects
   const ids = subjects.map((s) => s.id)
   const index = new Map(ids.map((id, i) => [id, i]))
-  const pre = subjects.map((s) => s.prereqs.map((p) => index.get(p)).filter((i): i is number => i !== undefined))
+  const extra = subjects.map((s) => plan.planner?.extra?.[s.id])
+  const pre = subjects.map((s, i) => {
+    const upTo = extra[i]?.allUpToSemester ?? 0
+    const all = subjects.filter((x) => x.semester <= upTo && x !== s).map((x) => x.id)
+    const wanted = new Set([...s.prereqs, ...(extra[i]?.prereqs ?? []), ...all])
+    return [...wanted].map((p) => index.get(p)).filter((k): k is number => k !== undefined)
+  })
   const dependents: number[][] = subjects.map(() => [])
   pre.forEach((ps, i) => ps.forEach((p) => dependents[p].push(i)))
 
@@ -205,7 +215,9 @@ function buildCtx(plan: Plan, cap: number, opts: PlanOpts): Ctx {
     ids,
     pre,
     credits: subjects.map((s) => s.credits ?? 0),
-    minCr: subjects.map((s) => s.minCredits ?? 0),
+    minCr: subjects.map((s, i) => Math.max(s.minCredits ?? 0, extra[i]?.minCredits ?? 0)),
+    minReq: extra.map((x) => x?.minRequired ?? 0),
+    required: subjects.map((s) => s.kind === 'obligatoria'),
     offered,
     kindOf,
     kindCap,
@@ -239,8 +251,10 @@ type State = { done: boolean[]; earned: number; period: number; forced: number[]
 
 function candidates(ctx: Ctx, st: State): number[] {
   const out: number[] = []
+  const required = st.done.filter((d, i) => d && ctx.required[i]).length
   for (let i = 0; i < ctx.ids.length; i++) {
-    if (st.done[i] || !ctx.offered[i][st.period] || st.earned < ctx.minCr[i]) continue
+    if (st.done[i] || !ctx.offered[i][st.period]) continue
+    if (st.earned < ctx.minCr[i] || required < ctx.minReq[i]) continue
     if (ctx.pre[i].every((p) => st.done[p])) out.push(i)
   }
   // Prioridad: las obligadas por una secuencia, camino crítico, anuales que se pierden, las que más

@@ -10,7 +10,16 @@ Sigla: **IEL**. En el plan 2008 la carrera se llama **Ingeniería en Electricida
 | `IEL-Malla-curricular-grafica.pdf` | Diagrama del plan 2026. |
 | `plan2008.jpg` | Diagrama del plan 2008 (62 asignaturas). Coincide con la tabla comparativa. |
 
-Ningún documento marca materias anuales para IEL.
+Ningún documento marca materias anuales para IEL. Las del plan 2008 se dedujeron de los horarios (ver abajo); las del 2026 todavía no se saben, porque recién se dictó el primer semestre.
+
+### Materias anuales del plan 2008
+
+Salen de los horarios 2025 y 2026 (`docs/horarios/`): es anual la que en un período tiene clases y en el otro solo figura para examen final.
+
+- **Solo jul–dic**: Electrónica de Potencia II, Sistemas Digitales I, Automatización Industrial, Subestaciones, Sistemas de Potencia II, Protección en Sistemas Eléctricos.
+- **Solo feb–jul**: Electrónica de Potencia I, Instrumentación Industrial, Instalación Eléctrica Industrial, Líneas de Transmisión, Sistemas de Potencia I, Sistemas Digitales II, Factibilidad de Sistemas Eléctricos, Medición de la Energía Eléctrica.
+
+Sistemas de Potencia I tuvo además una sección de sábado en jul–dic 2026; se la toma como anual de feb–jul porque fue una sola vez.
 
 ---
 

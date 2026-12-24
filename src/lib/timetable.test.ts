@@ -1,8 +1,22 @@
 import { describe, expect, it } from 'vitest'
+import feb25 from '../../docs/horarios/2025-1.csv?raw'
+import jul25 from '../../docs/horarios/2025-2.csv?raw'
+import feb26 from '../../docs/horarios/2026-1.csv?raw'
+import jul26 from '../../docs/horarios/2026-2.csv?raw'
+import { careerOf, plans } from '../data/careers'
 import { plan2008 } from '../data/careers/iin-2008'
 import { plan2026 } from '../data/careers/iin-2026'
 import { planSections } from '../data/schedules'
-import { assignSections, formatSlots, overlaps, parseCsv, parseTimetable, type Section } from './timetable'
+import {
+  assignSections,
+  clash,
+  formatSlots,
+  overlaps,
+  parseCsv,
+  parseTimetable,
+  sectionsFor,
+  type Section,
+} from './timetable'
 
 const sec = (name: string, ...slots: [number, string, string][]): Section => ({
   name,
@@ -59,6 +73,24 @@ describe('assignSections', () => {
     expect(assignSections([a, b])).toBeNull()
   })
 
+  it('los sábados del turno noche no chocan entre sí: se turnan las fechas', () => {
+    const a = [sec('NA', [0, '19:00', '20:30'], [5, '07:30', '11:30'])]
+    const b = [sec('NA', [1, '19:00', '20:30'], [5, '07:30', '11:30'])]
+    expect(assignSections([a, b])).not.toBeNull()
+  })
+
+  it('un sábado del turno noche sí choca con una materia de otro turno', () => {
+    const a = [sec('NA', [0, '19:00', '20:30'], [5, '07:30', '11:30'])]
+    const b = [sec('MI', [5, '08:00', '10:00'])]
+    expect(assignSections([a, b])).toBeNull()
+  })
+
+  it('en la semana, dos materias de noche sí chocan', () => {
+    const a = [sec('NA', [0, '19:00', '20:30'], [5, '07:30', '11:30'])]
+    const b = [sec('NB', [0, '19:00', '20:30'], [5, '07:30', '11:30'])]
+    expect(assignSections([a, b])).toBeNull()
+  })
+
   it('prefiere un solo turno si se puede', () => {
     const a = [sec('MI', [0, '08:00', '10:00']), sec('TQ', [0, '13:00', '15:00'])]
     const b = [sec('MJ', [1, '08:00', '10:00']), sec('TR', [1, '13:00', '15:00'])]
@@ -72,6 +104,18 @@ describe('formatSlots', () => {
     expect(formatSlots(sec('T', [0, '07:30', '09:45'], [5, '13:00', '15:00']).slots)).toBe(
       'lu 7:30–9:45, sá 13:00–15:00',
     )
+  })
+})
+
+describe('horarios del turno noche', () => {
+  it('LCIK 2009: las materias de una misma sección de 3.º no chocan', () => {
+    const plan = plans['lcik-2009-asi']
+    const secs = planSections(plan)['feb-jul']!
+    const na = plan.subjects
+      .filter((s) => s.semester === 3)
+      .flatMap((s) => (secs[s.id] ?? []).filter((x) => x.name === 'NA'))
+    expect(na.length).toBe(5)
+    na.forEach((a, i) => na.slice(i + 1).forEach((b) => expect(clash(a, b)).toBe(false)))
   })
 })
 
@@ -100,5 +144,51 @@ describe('horarios de Informática', () => {
     const secs = planSections(plan2026)['jul-dic'] ?? {}
     const first = plan2026.subjects.filter((s) => s.semester === 1)
     expect(first.filter((s) => secs[s.id]).length).toBe(first.length)
+  })
+})
+
+describe('sectionsFor', () => {
+  it('reconoce los nombres que el Excel escribe distinto', () => {
+    const row = (carrera: string, asignatura: string) =>
+      parseTimetable(
+        'carrera,plan,enfasis,semestre,asignatura,turno,seccion,lun,mar,mie,jue,vie,sab\n' +
+          `${carrera},,,,${asignatura},T,TQ,15:00-17:15,,,,,\n`,
+      )
+    const found = (id: string, asignatura: string) =>
+      Object.keys(sectionsFor(plans[id], row(plans[id].career, asignatura)))
+    expect(found('iel-2008', 'Cálculo VI (Transformadas de Laplace y Fourier)')).toEqual(['calculo-vi'])
+    expect(found('iel-2008', 'Normalización y Calidad Industrial')).toEqual(['normalizacion-y-control-industrial'])
+    expect(found('isp-2009', 'Física IV')).toEqual(['fisica-iv-calor'])
+    expect(found('iae-2012', 'Resistencia de Materiales')).toEqual(['resistencia-de-los-materiales'])
+    expect(found('imk-2008', 'Estrategia de Precios')).toEqual(['8.3'])
+  })
+})
+
+describe('materias anuales según los horarios 2025 y 2026', () => {
+  // Con clases en jul–dic solo en 2026 (una sección extra de sábado): no alcanza para contar con ella.
+  const ONE_OFF = ['iel-2008 Sistemas de Potencia I']
+  const files = { 'feb-jul': [feb25, feb26].map(parseTimetable), 'jul-dic': [jul25, jul26].map(parseTimetable) }
+
+  // Los planes 2026 recién tienen horario de 1.º: de esos todavía no se puede saber.
+  it.each(Object.values(plans).filter((p) => p.planner && p.year !== '2026'))('$id', (plan) => {
+    const others = careerOf(plan)
+      .plans.map((p) => p.year)
+      .filter((y) => y !== plan.year)
+    const taught = (p: 'feb-jul' | 'jul-dic') => files[p].map((rows) => sectionsFor(plan, rows, others))
+    const [feb, jul] = [taught('feb-jul'), taught('jul-dic')]
+    for (const s of plan.subjects) {
+      if (s.kind !== 'obligatoria') continue
+      const inFeb = feb.some((x) => x[s.id])
+      const inJul = jul.some((x) => x[s.id])
+      expect(inFeb || inJul, `${s.name}: sin horario`).toBe(true)
+      const expected = ONE_OFF.includes(`${plan.id} ${s.name}`)
+        ? 'feb-jul'
+        : inFeb && inJul
+          ? undefined
+          : inFeb
+            ? 'feb-jul'
+            : 'jul-dic'
+      expect(s.annual, s.name).toBe(expected)
+    }
   })
 })

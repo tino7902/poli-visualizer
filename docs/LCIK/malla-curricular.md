@@ -10,7 +10,7 @@ Sigla: **LCIK**. Es licenciatura (8 semestres), no ingeniería. Planes: **2009**
 | `LCIK-CO_CSU.pdf`, `LCIK-VR_CSU.pdf` (web) | Proyectos académicos de Coronel Oviedo y Villarrica. La Tabla 7 de CO es idéntica a la de SL; la de VR coincide en los semestres 1–6 (el resto no se revisó). |
 | `LCIk-Malla-curricular-2025.pdf` | Diagrama del plan 2026. |
 
-Ningún documento marca materias anuales para LCIK.
+Ningún documento marca materias anuales para LCIK. En los horarios 2025 y 2026 (`docs/horarios/`) todas las obligatorias del plan 2009 tienen clases en los dos períodos: ninguna es anual. Del 2026 recién se dictó el primer semestre; el modo plan supone que tampoco tiene anuales.
 
 ---
 

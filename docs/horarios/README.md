@@ -33,5 +33,7 @@ Observaciones de los datos:
   (p. ej. AED I) se dictan juntas, con el horario del plan nuevo.
 - Algunas filas tienen el plan mal ("2009" en Informática) o vacío: se toman como de cualquier plan
   de la carrera.
-- Las marcas `(*)` coinciden con las anuales que tenemos cargadas de Informática 2008, así que de
-  acá se pueden sacar las anuales de las demás carreras.
+- Las marcas `(*)` coinciden con las anuales que tenemos cargadas de Informática 2008. De acá salen las
+  anuales de IEL 2008, ISP 2009, IMK 2008 e IAE 2012 (`src/lib/timetable.test.ts` chequea que coincidan).
+- Todas las materias de una misma sección de noche tienen el mismo bloque los sábados (07:30–11:30), así
+  que se turnan las fechas: el modo plan no lo cuenta como choque entre materias de noche.

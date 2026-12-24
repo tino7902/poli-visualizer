@@ -8,9 +8,18 @@ Sigla: **IAE**.
 - `malla-curricular-2012.jpeg`: malla gráfica del **plan vigente (2012)**, en blanco y negro, con flechas de correlatividad (la que usa Cálculo I…VI). La consiguió el usuario el 2026-12-16.
 - `malla-curricular-nueva.jpeg`: malla del **plan nuevo** (sección "10. Malla curricular" de un proyecto académico, con sello de la UNA), 11 semestres. Según el usuario, **todavía no se implementó**. No sabemos el año del plan ni tenemos el resto del proyecto académico (créditos, prerrequisitos en tabla).
 
-**Faltan**: créditos, materias anuales y el detalle de los requisitos de graduación (revisado el 2026-12-16: la página tiene los títulos "Actividades de Extensión" y "Pasantías" vacíos). En la app: trabajo final (toda ingeniería de la FP lo tiene, según el usuario) y extensión. La extensión universitaria (3 actividades, según el reglamento de extensión) es igual en todas las carreras de la FP, aunque la página no la detalle.
+**Faltan**: créditos y el detalle de los requisitos de graduación (revisado el 2026-12-16: la página tiene los títulos "Actividades de Extensión" y "Pasantías" vacíos). En la app: trabajo final (toda ingeniería de la FP lo tiene, según el usuario) y extensión. La extensión universitaria (3 actividades, según el reglamento de extensión) es igual en todas las carreras de la FP, aunque la página no la detalle.
 
 ## Plan 2012 (vigente)
+
+### Materias anuales
+
+Salen de los horarios 2025 y 2026 (`docs/horarios/`): es anual la que en un período tiene clases y en el otro solo figura para examen final.
+
+- **Solo jul–dic**: Aeronáutica General, Dibujo Técnico Mecánico, Mecánica de Materiales, Inglés III, Diseño y Manufactura Asistido por Computadora, Electrónica Aplicada, Caracterización de Materiales, Termodinámica de Materiales I, Elementos de Máquinas, Estructura Aeronáutica I, Mecánica de Fluidos I, Inglés V, Aerodinámica II, Estructura Aeronáutica III, Motores I, Construcción Aeronáutica y Mecánica, Gestión de Mantenimiento y Reparación I.
+- **Solo feb–jul**: Ciencia y Tecnología del Medio Ambiente, Principio de Metrología Industrial, Resistencia de los Materiales, Inglés IV, Máquinas Eléctricas, Estructura Aeronáutica II, Mecánica de Fluidos II, Aerodinámica I, Termodinámica de Materiales II, Inglés VI, Estructura Aeronáutica IV, Motores II, Navegación y Control, Gestión de Aeropuerto y Vuelo, Gestión de Mantenimiento y Reparación II, Planeamiento y Control de Producción.
+
+### Materias
 
 La malla gráfica no rotula los semestres, pero sus 10 columnas coinciden con la lista de la web salvo por **Resistencia de los Materiales**: la web la pone en 3.º y la repite en 7.º; la malla la pone una sola vez, en la columna del 4.º (después de Mecánica de Materiales, que es de 3.º). Usamos la malla: 4.º semestre, una sola vez (62 materias, como dice la web).
 
@@ -41,7 +50,7 @@ Prerrequisitos leídos de las flechas de `malla-curricular-2012.jpeg`. Un punto 
 | 3 | Circuitos Eléctricos I | Cálculo II; Física II |
 | 3 | Introducción a la Ciencia de Materiales | Química; Física II |
 | 3 | Mecánica de Materiales | Álgebra Lineal; Física I |
-| 3 | Principios de Electrónica | Física II; Química (dudosa: la línea que sale de Química hacia arriba se lee mal) |
+| 3 | Principios de Electrónica | Física II; Química |
 | 3 | Programación | Algoritmo |
 | 3 | Inglés III | Inglés II |
 | 4 | Cálculo V | Cálculo IV |

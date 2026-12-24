@@ -1,4 +1,4 @@
-import type { AnnualPeriod, Plan, Subject, SubjectKind } from './types'
+import type { AnnualPeriod, ElectiveOption, Plan, Subject, SubjectKind } from './types'
 
 // Arma un plan a partir de filas legibles: [semestre, nombre, opciones].
 // Los prerrequisitos se escriben con el nombre de la materia, tal como figura en
@@ -92,4 +92,13 @@ export function buildPlan({ rows, groups = DEFAULT_GROUPS, ...def }: PlanDef): P
 /** Filas sin prerrequisitos a partir de una lista de materias por semestre. */
 export function listRows(semesters: string[][]): Row[] {
   return semesters.flatMap((names, i) => names.map((name): Row => [i + 1, name]))
+}
+
+/** Opciones de una electiva: las que se dictan en los dos períodos y las que solo en uno. */
+export function electiveOptions(o: { both?: string[]; feb?: string[]; jul?: string[] }): ElectiveOption[] {
+  return [
+    ...(o.both ?? []).map((name) => ({ name })),
+    ...(o.feb ?? []).map((name) => ({ name, annual: 'feb-jul' as const })),
+    ...(o.jul ?? []).map((name) => ({ name, annual: 'jul-dic' as const })),
+  ]
 }

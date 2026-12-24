@@ -1,4 +1,4 @@
-import { buildPlan } from '../build'
+import { buildPlan, electiveOptions } from '../build'
 import type { Career } from '../types'
 
 // Generado a partir de docs/LCIK/malla-curricular.md: si cambia el doc, cambiar acá también.
@@ -13,6 +13,10 @@ const plan2026 = buildPlan({
     { id: 'pasantia', name: 'Pasantía Profesional Supervisada', detail: '205 horas · con 100 créditos aprobados' },
     { id: 'extension', name: 'Extensión Universitaria', detail: '35 horas' },
   ],
+  planner: {
+    maxPerTerm: 6,
+    note: 'De este plan recién se dictó el primer semestre, así que supone que todas las materias se dictan en los dos períodos, como pasa con las obligatorias del plan 2009.',
+  },
   rows: [
     [1, 'Lógica y Matemática Discreta', { cr: 5 }],
     [1, 'Matemática Financiera y Fundamentos Contables', { cr: 5 }],
@@ -111,6 +115,42 @@ const plan2009asi = buildPlan({
     { id: 'pasantia', name: 'Pasantía supervisada', detail: '240 horas' },
     { id: 'extension', name: 'Extensión Universitaria', detail: '90 horas' },
   ],
+  planner: {
+    maxPerTerm: 8,
+    // De los horarios 2026 (docs/horarios/).
+    optionsById: {
+      'electiva-i': electiveOptions({
+        both: ['Marketing'],
+        feb: ['Gestión de Personas', 'Tecnologías Emergentes'],
+        jul: ['Tecnología Emergente en Telecomunicaciones y Redes'],
+      }),
+      'electiva-ii': electiveOptions({
+        both: ['Sistemas de Gestión de Recursos Empresariales (ERP)', 'Sistemas de Información Gerencial'],
+        feb: ['Tecnologías Emergentes'],
+        jul: ['Tecnología Emergente en Telecomunicaciones y Redes'],
+      }),
+      'electiva-iii': electiveOptions({
+        both: ['Arquitectura Web', 'Inteligencia Artificial'],
+        feb: ['Data Mining', 'Gestión de Proyectos', 'Tecnologías Emergentes'],
+        jul: [
+          'Data Science',
+          'Diseño de Aplicaciones Web y Mobile',
+          'Interacción Humano-Computador',
+          'Tecnología Emergente en Telecomunicaciones y Redes',
+        ],
+      }),
+      'electiva-iv': electiveOptions({
+        both: ['Sistemas de Gestión de Recursos Empresariales (ERP)', 'Sistemas de Información Gerencial'],
+        feb: ['Big Data', 'Tecnologías Emergentes'],
+        jul: [
+          'Data Science',
+          'Diseño de Aplicaciones Web y Mobile',
+          'Machine Learning',
+          'Tecnología Emergente en Telecomunicaciones y Redes',
+        ],
+      }),
+    },
+  },
   rows: [
     [1, 'Matemática I'],
     [1, 'Matemática II'],
@@ -174,6 +214,30 @@ const plan2009pc = buildPlan({
     { id: 'pasantia', name: 'Pasantía supervisada', detail: '240 horas' },
     { id: 'extension', name: 'Extensión Universitaria', detail: '90 horas' },
   ],
+  planner: {
+    maxPerTerm: 8,
+    // De los horarios 2026 (docs/horarios/).
+    optionsById: {
+      'electiva-i': electiveOptions({
+        both: ['Arquitectura Web', 'Inteligencia Artificial'],
+        feb: [
+          'Blockchain',
+          'Ciberseguridad',
+          'Data Mining',
+          'Procesamiento Digital de Imágenes',
+          'Programación Web Back-End',
+          'Tecnologías Emergentes',
+        ],
+        jul: [
+          'Diseño de Aplicaciones Web y Mobile',
+          'Interacción Humano-Computador',
+          'Machine Learning',
+          'Programación Web Front-End',
+          'Tecnología Emergente en Telecomunicaciones y Redes',
+        ],
+      }),
+    },
+  },
   rows: [
     [1, 'Matemática I'],
     [1, 'Matemática II'],

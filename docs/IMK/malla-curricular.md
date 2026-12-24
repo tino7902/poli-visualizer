@@ -14,7 +14,16 @@ Sigla: **IMK**. Planes: **2008** (vigente; creado en 2006) y **2026**. Se dicta 
 
 **Las tres sedes tienen el mismo plan 2026**: la tabla de asignaturas de CO y VR es idéntica palabra por palabra, y coincide con la de SL.
 
-Ningún documento marca materias anuales para IMK.
+Ningún documento marca materias anuales para IMK. Las del plan 2008 se dedujeron de los horarios (ver abajo); las del 2026 todavía no se saben, porque recién se dictó el primer semestre.
+
+### Materias anuales del plan 2008
+
+Salen de los horarios 2025 y 2026 (`docs/horarios/`): es anual la que en un período tiene clases y en el otro solo figura para examen final.
+
+- **Solo jul–dic**: Sociología de la Empresa, Cultura de Valores, Gestión de Marketing, Estadística II, Matemática Financiera, Ecología y Desarrollo Sustentable, Comportamiento Organizacional, Inglés III, Marketing Internacional, Investigación de Mercado, Macroeconomía, Política Económica, Emprendedorismo, Marketing Estratégico, Inglés V, Microeconomía, Gestión Estratégica de las Comunicaciones, Conducta del Consumidor, Diseño Gráfico II, Taller Publicitario II, Gerencia de Producto, Administración I, Diseño e Implementación del Plan de Marketing, Comportamiento y Gestión de Clientes, Marketing por Internet, Pasantías II.
+- **Solo feb–jul**: Liderazgo, Formación Integral, Inglés II, Gerencia de Ventas, Finanzas, Estados Financieros, Informática II, Costos y Presupuestos, Desarrollo del Pensamiento, Inglés IV, Política de Empresa, Psicología Publicitaria, Diseño Gráfico I, Taller Publicitario I, Trabajo en Equipo, Marketing en el Sector Público, Inglés VI, Administración II, Gestión de Distribución y Logística, Estrategia de Precios (Pricing), Marketing Directo, Pasantías I, Gestión de Agencias y Plan de Medios, Negociación Internacional, E-Business.
+
+En el modo plan, las materias con prerrequisitos sin confirmar se ponen recién cuando se cumplen todas las versiones (Tabla 11, planilla y diagrama).
 
 ---
 

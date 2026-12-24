@@ -16,7 +16,7 @@ import {
   type Schedule,
   type Term,
 } from './planner'
-import { assignSections, overlaps, type Section, type Sections } from './timetable'
+import { assignSections, clash, type Section, type Sections } from './timetable'
 
 const FEB: Term = { period: 'feb-jul', year: 2027 }
 const JUL: Term = { period: 'jul-dic', year: 2026 }
@@ -62,12 +62,19 @@ function expectValid(plan: Plan, approved: ReadonlySet<string>, sched: Schedule,
       for (const p of s.prereqs) expect(done.has(p), `${id} pide ${p} antes de ${term.period}`).toBe(true)
       if (!signed.has(id)) expect(offeredIn(plan, s, term.period), `${id} no se dicta en ${term.period}`).toBe(true)
       expect(earned).toBeGreaterThanOrEqual(s.minCredits ?? 0)
+      const extra = plan.planner!.extra?.[id]
+      for (const p of extra?.prereqs ?? []) expect(done.has(p), `${id} pide ${p}`).toBe(true)
+      expect(earned).toBeGreaterThanOrEqual(extra?.minCredits ?? 0)
+      const required = plan.subjects.filter((x) => x.kind === 'obligatoria' && done.has(x.id)).length
+      expect(required, id).toBeGreaterThanOrEqual(extra?.minRequired ?? 0)
+      for (const x of plan.subjects)
+        if (x.semester <= (extra?.allUpToSemester ?? 0)) expect(done.has(x.id), `${id} pide ${x.id}`).toBe(true)
     }
     // Horarios: cada materia con secciones tiene una asignada y no se pisan.
     const timed = subjects.filter((id) => !signed.has(id) && opts.sections?.[term.period]?.[id])
     expect(Object.keys(sections).sort()).toEqual([...timed].sort())
     for (const [a, b] of timed.flatMap((a, i) => timed.slice(i + 1).map((b) => [a, b]))) {
-      expect(overlaps(sections[a].slots, sections[b].slots), `${a} y ${b} se pisan en ${term.period}`).toBe(false)
+      expect(clash(sections[a], sections[b]), `${a} y ${b} se pisan en ${term.period}`).toBe(false)
     }
     for (const id of subjects) {
       done.add(id)
@@ -109,12 +116,22 @@ describe('nextTerm', () => {
 })
 
 describe('canPlan', () => {
-  it('solo Informática por ahora', () => {
+  it('los planes con prerrequisitos confiables y anuales conocidas', () => {
     expect(
       Object.values(plans)
         .filter(canPlan)
         .map((p) => p.id),
-    ).toEqual(['iin-2026', 'iin-2008'])
+    ).toEqual([
+      'iin-2026',
+      'iin-2008',
+      'iae-2012',
+      'iel-2008',
+      'imk-2008',
+      'isp-2009',
+      'lcik-2026',
+      'lcik-2009-asi',
+      'lcik-2009-pc',
+    ])
   })
   it('no planifica si hay prerrequisitos dudosos', () => {
     const plan = toy([subj('a'), subj('b', { prereqs: ['a'], uncertainPrereqs: ['a'] })])
@@ -280,6 +297,50 @@ describe('planSchedule', () => {
     expect(s.terms.map((t) => t.subjects)).toEqual([['a'], [], ['c']])
   })
 
+  it('extra.prereqs: suma prerrequisitos solo para el plan', () => {
+    const plan = toy([subj('a'), subj('b')], 6, { planner: { maxPerTerm: 6, extra: { b: { prereqs: ['a'] } } } })
+    expect(planSchedule(plan, new Set(), FEB).terms.map((t) => t.subjects)).toEqual([['a'], ['b']])
+  })
+
+  it('extra.minCredits: suma un mínimo de créditos solo para el plan', () => {
+    const plan = toy([subj('a', { credits: 5 }), subj('b')], 6, {
+      planner: { maxPerTerm: 6, extra: { b: { minCredits: 5 } } },
+    })
+    expect(planSchedule(plan, new Set(), FEB).terms.map((t) => t.subjects)).toEqual([['a'], ['b']])
+  })
+
+  it('extra.allUpToSemester: espera a todas las materias hasta ese semestre', () => {
+    const plan = toy(
+      [subj('a'), subj('b', { semester: 2, prereqs: ['a'] }), subj('c', { semester: 3 }), subj('t', { semester: 3 })],
+      6,
+      { planner: { maxPerTerm: 6, extra: { t: { allUpToSemester: 2 } } } },
+    )
+    expect(planSchedule(plan, new Set(), FEB).terms.map((t) => t.subjects)).toEqual([['a', 'c'], ['b'], ['t']])
+  })
+
+  it('extra.minRequired: cuenta solo las obligatorias aprobadas', () => {
+    const plan = toy(
+      [subj('a'), subj('b', { prereqs: ['a'] }), subj('e', { kind: 'electiva' }), subj('f', { kind: 'electiva' })],
+      6,
+      {
+        planner: { maxPerTerm: 6, extra: { f: { minRequired: 2 } } },
+      },
+    )
+    expect(planSchedule(plan, new Set(), FEB).terms.map((t) => t.subjects)).toEqual([['a', 'e'], ['b'], ['f']])
+  })
+
+  it('las opciones de una electiva en particular mandan sobre las de su tipo', () => {
+    const plan = toy([subj('e1', { kind: 'electiva' })], 6, {
+      planner: {
+        maxPerTerm: 6,
+        options: { electiva: [{ name: 'X' }] },
+        optionsById: { e1: [{ name: 'Y', annual: 'jul-dic' }] },
+      },
+    })
+    expect(optionsFor(plan, plan.subjects[0])?.map((o) => o.name)).toEqual(['Y'])
+    expect(planSchedule(plan, new Set(), FEB).terms.map((t) => t.subjects)).toEqual([[], ['e1']])
+  })
+
   it('no pone más electivas que opciones en el período', () => {
     const plan = toy([subj('e1', { kind: 'electiva' }), subj('e2', { kind: 'electiva' })], 6, {
       planner: { maxPerTerm: 6, options: { electiva: [{ name: 'Solo feb', annual: 'feb-jul' }, { name: 'Siempre' }] } },
@@ -293,6 +354,13 @@ describe('planes reales', () => {
   it.each([
     ['iin-2008', 8],
     ['iin-2026', 6],
+    ['iel-2008', 8],
+    ['imk-2008', 8],
+    ['isp-2009', 8],
+    ['iae-2012', 8],
+    ['lcik-2009-asi', 8],
+    ['lcik-2009-pc', 8],
+    ['lcik-2026', 6],
   ])('%s: tope %i', (id, cap) => {
     expect(plans[id].planner?.maxPerTerm).toBe(cap)
   })
@@ -321,6 +389,47 @@ describe('planes reales', () => {
     }
     const mid = new Set(plan.subjects.filter((s) => s.semester <= 3).map((s) => s.id))
     expectValid(plan, mid, planSchedule(plan, mid, JUL, opts), opts)
+  })
+
+  it.each(Object.values(plans).filter(canPlan))(
+    '$id: desde cualquier semestre, válido y sin materias sin ubicar',
+    (plan) => {
+      const opts = { sections: planSections(plan), budgetMs: 50 }
+      for (let upTo = 0; upTo < plan.semesters; upTo++) {
+        const approved = new Set(plan.subjects.filter((s) => s.semester <= upTo).map((s) => s.id))
+        for (const start of [FEB, JUL]) {
+          const s = planSchedule(plan, approved, start, opts)
+          expectValid(plan, approved, s, opts)
+          expect(s.stuck, `hasta ${upTo}.º`).toEqual([])
+        }
+      }
+    },
+  )
+
+  it.each(Object.values(plans).filter((p) => canPlan(p) && p.planner?.optionsById))(
+    '$id: cada electiva tiene opciones en los dos períodos',
+    (plan) => {
+      for (const s of plan.subjects.filter((s) => s.kind !== 'obligatoria'))
+        for (const p of ['feb-jul', 'jul-dic'] as const)
+          expect(optionsFor(plan, s, p)?.length, `${s.name} en ${p}`).toBeGreaterThan(0)
+    },
+  )
+
+  it('LCIK 2009: desde cero entra en 10 períodos o menos (se cursa de noche)', () => {
+    for (const id of ['lcik-2009-asi', 'lcik-2009-pc']) {
+      const s = planSchedule(plans[id], new Set(), FEB, { sections: planSections(plans[id]) })
+      expect(s.terms.length, id).toBeLessThanOrEqual(10)
+    }
+  })
+
+  it('lo que piden los `extra` existe en el plan', () => {
+    for (const plan of Object.values(plans))
+      for (const [id, x] of Object.entries(plan.planner?.extra ?? {}))
+        for (const k of [id, ...(x.prereqs ?? [])])
+          expect(
+            plan.subjects.some((s) => s.id === k),
+            `${plan.id} ${k}`,
+          ).toBe(true)
   })
 
   it('iin-2008: los horarios cambian el plan de alguien atrasado', () => {

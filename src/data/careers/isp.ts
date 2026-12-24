@@ -1,4 +1,4 @@
-import { buildPlan } from '../build'
+import { buildPlan, electiveOptions } from '../build'
 import type { Career } from '../types'
 
 // Generado a partir de docs/ISP/malla-curricular.md: si cambia el doc, cambiar acá también.
@@ -84,6 +84,13 @@ const plan2026 = buildPlan({
   ],
 })
 
+// Las opciones de cada electiva salen de los horarios 2026 (docs/horarios/).
+const ELECTIVA_1_A_4 = electiveOptions({
+  both: ['Idioma I', 'Informática Aplicada'],
+  feb: ['Idioma II', 'Metodología de Estudio', 'Portugués II', 'Sociología'],
+  jul: ['Portugués I', 'Sicología'],
+})
+
 const plan2009 = buildPlan({
   id: 'isp-2009',
   career: 'ISP',
@@ -91,7 +98,7 @@ const plan2009 = buildPlan({
   name: 'Plan 2009',
   semesters: 8,
   warning:
-    'Esta malla no publica créditos por materia: los requisitos de créditos de electivas y pasantías no se controlan.',
+    'Esta malla no publica créditos por materia: los requisitos de créditos de electivas y pasantías no se controlan en la grilla ni en el grafo.',
   graduation: [
     { id: 'pfg', name: 'Proyecto Final de Grado', detail: '261 créditos de obligatorias y 40 de electivas' },
     {
@@ -101,6 +108,50 @@ const plan2009 = buildPlan({
     },
     { id: 'extension', name: 'Extensión Universitaria', detail: '90 horas' },
   ],
+  planner: {
+    maxPerTerm: 8,
+    note: 'Las electivas V a IX piden créditos, pero la malla no publica cuántos da cada materia: el plan los estima repartiéndolos en partes iguales. Revisá si llegás antes de inscribirte.',
+    // Las 50 obligatorias suman 261 créditos (≈ 5,2 cada una) y las 9 electivas, 40 (≈ 4,4 cada una). Con eso,
+    // los 100/120/180/200 créditos de obligatorias son 20/23/35/39 materias, y los 15/20/25/30/35 de
+    // electivas, todas las electivas anteriores.
+    extra: {
+      'electiva-v': { minRequired: 20, prereqs: ['electiva-i', 'electiva-ii', 'electiva-iii', 'electiva-iv'] },
+      'electiva-vi': { minRequired: 23, prereqs: ['electiva-v'] },
+      'electiva-vii': { minRequired: 35, prereqs: ['electiva-vi'] },
+      'electiva-viii': { minRequired: 35, prereqs: ['electiva-vii'] },
+      'electiva-ix': { minRequired: 39, prereqs: ['electiva-viii'] },
+    },
+    optionsById: {
+      'electiva-i': ELECTIVA_1_A_4,
+      'electiva-ii': ELECTIVA_1_A_4,
+      'electiva-iii': ELECTIVA_1_A_4,
+      'electiva-iv': ELECTIVA_1_A_4,
+      'electiva-v': electiveOptions({
+        both: ['Introducción a la Ciencia de Materiales'],
+        feb: ['Política de Empresa', 'Transporte'],
+        jul: ['Administración Gubernamental', 'Comportamiento Organizacional'],
+      }),
+      'electiva-vi': electiveOptions({
+        both: ['Sistemas de Gestión de Recursos Empresariales (ERP)', 'Sistemas de Información Gerencial'],
+        jul: ['Instalaciones para Procesos de Fabricación'],
+      }),
+      'electiva-vii': electiveOptions({
+        both: ['Realidad Nacional'],
+        feb: ['Estrategia de Precios'],
+        jul: ['Gerencia de Producto'],
+      }),
+      'electiva-viii': electiveOptions({
+        both: ['E-Business'],
+        feb: ['Negociación Internacional', 'Procesamiento Digital de Imágenes'],
+        jul: ['Gerencia de Producto'],
+      }),
+      'electiva-ix': electiveOptions({
+        both: ['E-Business'],
+        feb: ['Negociación Internacional', 'Procesamiento Digital de Imágenes'],
+        jul: ['Gerencia de Producto', 'Ruteo de Vehículos'],
+      }),
+    },
+  },
   rows: [
     [1, 'Geometría Analítica'],
     [1, 'Matemática Discreta'],
@@ -111,47 +162,55 @@ const plan2009 = buildPlan({
     [2, 'Cálculo I', { pre: ['Geometría Analítica'] }],
     [2, 'Física I', { pre: ['Geometría Analítica'] }],
     [2, 'Álgebra Lineal', { pre: ['Geometría Analítica'] }],
-    [2, 'Estadística I', { pre: ['Matemática Discreta'] }],
-    [2, 'Informática I', { pre: ['Matemática Discreta'] }],
+    [2, 'Estadística I', { annual: 'feb-jul', pre: ['Matemática Discreta'] }],
+    [2, 'Informática I', { annual: 'feb-jul', pre: ['Matemática Discreta'] }],
     [2, 'Contabilidad', { pre: ['Matemática Discreta'] }],
-    [2, 'Administración de Empresas', { pre: ['Emprendedorismo'] }],
+    [2, 'Administración de Empresas', { annual: 'feb-jul', pre: ['Emprendedorismo'] }],
     [2, 'Electiva II', { note: 'Se cursa en cualquiera de los niveles 1 a 4.' }],
     [3, 'Cálculo II', { pre: ['Cálculo I'] }],
     [3, 'Física II', { pre: ['Física I'] }],
-    [3, 'Investigación de Operaciones I', { pre: ['Álgebra Lineal'] }],
-    [3, 'Estadística II', { pre: ['Estadística I'] }],
-    [3, 'Informática II', { pre: ['Informática I'] }],
-    [3, 'Análisis Gerencial de Costos', { pre: ['Contabilidad'] }],
+    [3, 'Investigación de Operaciones I', { annual: 'jul-dic', pre: ['Álgebra Lineal'] }],
+    [3, 'Estadística II', { annual: 'jul-dic', pre: ['Estadística I'] }],
+    [3, 'Informática II', { annual: 'jul-dic', pre: ['Informática I'] }],
+    [3, 'Análisis Gerencial de Costos', { annual: 'jul-dic', pre: ['Contabilidad'] }],
     [3, 'Organización, Sistemas y Métodos', { pre: ['Administración de Empresas'] }],
     [3, 'Electiva III', { note: 'Se cursa en cualquiera de los niveles 1 a 4.' }],
     [4, 'Cálculo III', { pre: ['Cálculo II'] }],
-    [4, 'Física Experimental', { pre: ['Física II'] }],
-    [4, 'Investigación de Operaciones II', { pre: ['Investigación de Operaciones I', 'Estadística I'] }],
-    [4, 'Estadística III', { pre: ['Estadística II'] }],
-    [4, 'Informática III', { pre: ['Informática II'] }],
+    [4, 'Física Experimental', { annual: 'feb-jul', pre: ['Física II'] }],
+    [
+      4,
+      'Investigación de Operaciones II',
+      { annual: 'feb-jul', pre: ['Investigación de Operaciones I', 'Estadística I'] },
+    ],
+    [4, 'Estadística III', { annual: 'feb-jul', pre: ['Estadística II'] }],
+    [4, 'Informática III', { annual: 'feb-jul', pre: ['Informática II'] }],
     [4, 'Economía I', { pre: ['Análisis Gerencial de Costos'] }],
     [4, 'Metodología de la Investigación', { pre: ['Organización, Sistemas y Métodos'] }],
-    [4, 'Gestión de Personas', { pre: ['Organización, Sistemas y Métodos'] }],
+    [4, 'Gestión de Personas', { annual: 'feb-jul', pre: ['Organización, Sistemas y Métodos'] }],
     [4, 'Electiva IV', { note: 'Se cursa en cualquiera de los niveles 1 a 4.' }],
     [5, 'Métodos Numéricos', { pre: ['Cálculo III'] }],
     [5, 'Física IV (Calor)', { pre: ['Física Experimental'] }],
-    [5, 'Investigación de Operaciones III', { pre: ['Investigación de Operaciones II'] }],
-    [5, 'Análisis Multivariado', { pre: ['Estadística III'] }],
-    [5, 'Informática IV', { pre: ['Informática III'] }],
+    [5, 'Investigación de Operaciones III', { annual: 'jul-dic', pre: ['Investigación de Operaciones II'] }],
+    [5, 'Análisis Multivariado', { annual: 'jul-dic', pre: ['Estadística III'] }],
+    [5, 'Informática IV', { annual: 'jul-dic', pre: ['Informática III'] }],
     [5, 'Economía II', { pre: ['Economía I'] }],
-    [5, 'Organización de la Producción', { pre: ['Gestión de Personas'] }],
-    [5, 'Desarrollo Gerencial', { pre: ['Gestión de Personas'] }],
+    [5, 'Organización de la Producción', { annual: 'jul-dic', pre: ['Gestión de Personas'] }],
+    [5, 'Desarrollo Gerencial', { annual: 'jul-dic', pre: ['Gestión de Personas'] }],
     [
       5,
       'Electiva V',
       { note: 'Se cursa en el nivel 4 o 5. Requisito: 100 créditos de obligatorias y 15 de electivas.' },
     ],
     [6, 'Mecánica de Fluidos', { pre: ['Física IV (Calor)'] }],
-    [6, 'Investigación de Operaciones IV', { pre: ['Investigación de Operaciones III'] }],
-    [6, 'Modelos Matemáticos', { pre: ['Investigación de Operaciones III', 'Estadística III', 'Informática IV'] }],
-    [6, 'Fuente de Datos', { pre: ['Análisis Multivariado', 'Metodología de la Investigación'] }],
-    [6, 'Informática V', { pre: ['Informática IV'] }],
-    [6, 'Planificación y Control de la Producción', { pre: ['Organización de la Producción'] }],
+    [6, 'Investigación de Operaciones IV', { annual: 'feb-jul', pre: ['Investigación de Operaciones III'] }],
+    [
+      6,
+      'Modelos Matemáticos',
+      { annual: 'feb-jul', pre: ['Investigación de Operaciones III', 'Estadística III', 'Informática IV'] },
+    ],
+    [6, 'Fuente de Datos', { annual: 'feb-jul', pre: ['Análisis Multivariado', 'Metodología de la Investigación'] }],
+    [6, 'Informática V', { annual: 'feb-jul', pre: ['Informática IV'] }],
+    [6, 'Planificación y Control de la Producción', { annual: 'feb-jul', pre: ['Organización de la Producción'] }],
     [6, 'Ingeniería Económica', { pre: ['Organización de la Producción'] }],
     [6, 'Planificación Estratégica', { pre: ['Desarrollo Gerencial'] }],
     [
@@ -159,17 +218,17 @@ const plan2009 = buildPlan({
       'Electiva VI',
       { note: 'Se cursa en el nivel 5 o 6. Requisito: 120 créditos de obligatorias y 20 de electivas.' },
     ],
-    [7, 'Investigación de Mercado', { pre: ['Fuente de Datos'] }],
-    [7, 'Logística', { pre: ['Planificación y Control de la Producción'] }],
-    [7, 'Gestión de Calidad', { pre: ['Planificación y Control de la Producción'] }],
-    [7, 'Proyectos', { pre: ['Ingeniería Económica'] }],
-    [7, 'Control de Gestión', { pre: ['Planificación Estratégica'] }],
+    [7, 'Investigación de Mercado', { annual: 'jul-dic', pre: ['Fuente de Datos'] }],
+    [7, 'Logística', { annual: 'jul-dic', pre: ['Planificación y Control de la Producción'] }],
+    [7, 'Gestión de Calidad', { annual: 'jul-dic', pre: ['Planificación y Control de la Producción'] }],
+    [7, 'Proyectos', { annual: 'feb-jul', pre: ['Ingeniería Económica'] }],
+    [7, 'Control de Gestión', { annual: 'jul-dic', pre: ['Planificación Estratégica'] }],
     [
       7,
       'Electiva VII',
       { note: 'Se cursa en el nivel 6 o 7. Requisito: 180 créditos de obligatorias y 25 de electivas.' },
     ],
-    [8, 'Gestión Ambiental', { pre: ['Gestión de Calidad'] }],
+    [8, 'Gestión Ambiental', { annual: 'feb-jul', pre: ['Gestión de Calidad'] }],
     [8, 'Legislación', { pre: ['Control de Gestión'] }],
     [
       8,
