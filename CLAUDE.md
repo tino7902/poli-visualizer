@@ -2,7 +2,7 @@
 
 Página para que los estudiantes de la FP-UNA (Paraguay) vean qué porcentaje de su carrera completaron y descarguen una imagen para Instagram ("soy X% ingeniero!" con una frase en broma).
 
-Sitio 100 % estático, sin backend: Vite + React + TypeScript + Tailwind v4, grafo con `@xyflow/react`, tests con Vitest. Cada merge a `main` se publica solo en Cloudflare Workers.
+Sitio 100 % estático, sin backend: Vite + React + TypeScript + Tailwind v4, grafo con `@xyflow/react`, tests con Vitest. Cada merge a `main` se publica solo en Cloudflare Workers, salvo que cambien nada más que documentos que la página no usa (la lista está en el README, en "Deploy").
 
 Las reglas de cada parte están en `.claude/rules/` y se cargan al abrir los archivos que les corresponden. Si vas a editar sin haber abierto antes el archivo (con `sed` o un script), leé primero la regla:
 

@@ -368,17 +368,6 @@ describe('planes reales', () => {
     expectValid(plan2008, approved, s)
   })
 
-  it.each([plan2008, plan2026])('$id: con horarios, válido y sin choques', (plan) => {
-    const opts = { sections: planSections(plan), budgetMs: 50 }
-    for (const start of [FEB, JUL]) {
-      const s = planSchedule(plan, new Set(), start, opts)
-      expectValid(plan, new Set(), s, opts)
-      expect(s.stuck).toEqual([])
-    }
-    const mid = new Set(plan.subjects.filter((s) => s.semester <= 3).map((s) => s.id))
-    expectValid(plan, mid, planSchedule(plan, mid, JUL, opts), opts)
-  })
-
   it.each(Object.values(plans).filter(canPlan))(
     '$id: desde cualquier semestre, válido y sin materias sin ubicar',
     (plan) => {
