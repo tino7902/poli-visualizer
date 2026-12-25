@@ -182,6 +182,7 @@ describe('planSchedule', () => {
     const plan = toy([subj('a', { credits: 5 }), subj('e', { minCredits: 99 })], 6)
     const s = planSchedule(plan, new Set(), FEB)
     expect(s.stuck).toEqual(['e'])
+    expect(s.optimal).toBe(false) // no se buscó uno más corto
     expect(s.terms.map((t) => t.subjects)).toEqual([['a']])
   })
 
@@ -256,6 +257,20 @@ describe('planSchedule', () => {
     const s = planSchedule(plan, new Set(), FEB)
     expectValid(plan, new Set(), s)
     expect(s.brokeSequences).toBeUndefined()
+  })
+
+  it('el orden en la malla no cambia cuántos períodos hacen falta para una secuencia', () => {
+    // c pide a y b: a (que empieza la secuencia) entra solo si va junto con b, esté antes o después.
+    const [x, a, b, c] = [subj('x'), subj('a'), subj('b', { prereqs: ['x'] }), subj('c', { prereqs: ['a', 'b'] })]
+    for (const subjects of [
+      [x, a, b, c],
+      [x, b, a, c],
+    ]) {
+      const plan = toy(subjects, 3, { planner: { maxPerTerm: 3, sequences: [['a', 'c']] } })
+      const s = planSchedule(plan, new Set(), FEB)
+      expectValid(plan, new Set(), s)
+      expect(s.terms).toHaveLength(3)
+    }
   })
 
   it('no empieza una secuencia si la siguiente no va a poder ir en el período siguiente', () => {

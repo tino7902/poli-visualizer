@@ -262,7 +262,7 @@ function candidates(ctx: Ctx, st: State): number[] {
   const p = st.period
   const onlyNow = (i: number) => (ctx.offered[i][1 - p] ? 0 : 1)
   const forced = (i: number) => (st.forced.includes(i) ? 1 : 0)
-  return out.sort(
+  out.sort(
     (a, b) =>
       forced(b) - forced(a) ||
       ctx.tail[b][p] - ctx.tail[a][p] ||
@@ -271,6 +271,23 @@ function candidates(ctx: Ctx, st: State): number[] {
       ctx.credits[b] - ctx.credits[a] ||
       a - b,
   )
+  return chainsLast(ctx, st, out)
+}
+
+/**
+ * Los conjuntos se arman de a una materia, y una de una secuencia entra solo si ya está todo lo demás que
+ * pide la siguiente (`fitsChains`): se la pone después de esas para que se puedan cursar juntas.
+ */
+function chainsLast(ctx: Ctx, st: State, cands: number[]): number[] {
+  const out = cands.slice()
+  for (const i of cands) {
+    const j = ctx.next[i]
+    if (j < 0 || st.done[j]) continue
+    const from = out.indexOf(i)
+    const to = Math.max(...ctx.pre[j].map((q) => out.indexOf(q)))
+    if (to > from) out.splice(to, 0, ...out.splice(from, 1))
+  }
+  return out
 }
 
 /** ¿Respeta los topes por tipo (no hay más electivas que opciones en el período)? */
@@ -421,7 +438,8 @@ function planOnce(plan: Plan, approved: ReadonlySet<string>, start: Term, opts: 
 
   // 2. Si no llega a la cota, búsqueda con poda para bajar períodos.
   let best = greedy
-  let optimal = true
+  // Si queda algo sin ubicar no se busca más, así que no se sabe.
+  let optimal = !stuck.length
   const target = (s: State) => s.done.every((d, i) => d || stuckSet.has(i))
   // Para la cota por volumen: lo que no ocupa lugar en el tope no cuenta.
   const leftOf = (s: State) => s.done.filter((d, i) => !d && !stuckSet.has(i) && !ctx.free[i]).length

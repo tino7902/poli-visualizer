@@ -5,7 +5,7 @@ import type { Career, Plan } from '../data/types'
 import type { Palette, ThemeName } from '../theme'
 import ThemeToggle from './ThemeToggle'
 import { stats as computeStats } from '../lib/progress'
-import { canvasToBlob, FORMAT_SIZE, renderImage, type Format } from '../lib/renderImage'
+import { canvasToBlob, FORMAT_SIZE, renderImage, type Format, type ImageInput } from '../lib/renderImage'
 import { canShareFiles, downloadBlob, shareImage } from '../lib/share'
 
 type Props = {
@@ -45,7 +45,7 @@ export default function Result({ plan, career, approved, graduation, palette, th
   const [title, setTitle] = useState(titles[0])
   const [phrase, setPhrase] = useState(() => pickPhrase(st.percent, titles[0], ctx))
   const [format, setFormat] = useState<Format>('story')
-  const [preview, setPreview] = useState<{ url: string; blob: Blob } | null>(null)
+  const [preview, setPreview] = useState<{ input: ImageInput; url: string; blob: Blob } | null>(null)
   const [busy, setBusy] = useState(false)
   const shareable = useMemo(() => canShareFiles(), [])
 
@@ -55,21 +55,28 @@ export default function Result({ plan, career, approved, graduation, palette, th
     setPhrase(pickPhrase(st.percent, t, ctx))
   }
 
+  const input = useMemo<ImageInput>(
+    () => ({ format, plan, career: career.short, approved, stats: st, title, phrase, palette }),
+    [format, plan, career, approved, st, title, phrase, palette],
+  )
+  // Mientras se dibuja la nueva se sigue viendo la anterior, pero no se puede descargar ni compartir.
+  const ready = preview?.input === input ? preview : null
+
   useEffect(() => {
     let cancelled = false
     let url = ''
-    renderImage({ format, plan, career: career.short, approved, stats: st, title, phrase, palette })
+    renderImage(input)
       .then(canvasToBlob)
       .then((blob) => {
         if (cancelled) return
         url = URL.createObjectURL(blob)
-        setPreview({ url, blob })
+        setPreview({ input, url, blob })
       })
     return () => {
       cancelled = true
       if (url) URL.revokeObjectURL(url)
     }
-  }, [format, plan, career, approved, st, title, phrase, palette])
+  }, [input])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -85,12 +92,12 @@ export default function Result({ plan, career, approved, graduation, palette, th
   const shareText = `soy ${st.percent}% ${title} 🎓`
 
   const onShare = async () => {
-    if (!preview) return
+    if (!ready) return
     setBusy(true)
     try {
-      await shareImage(preview.blob, filename, shareText)
+      await shareImage(ready.blob, filename, shareText)
     } catch {
-      downloadBlob(preview.blob, filename)
+      downloadBlob(ready.blob, filename)
     } finally {
       setBusy(false)
     }
@@ -191,7 +198,7 @@ export default function Result({ plan, career, approved, graduation, palette, th
             {shareable && (
               <button
                 type="button"
-                disabled={!preview || busy}
+                disabled={!ready || busy}
                 onClick={onShare}
                 className="flex-1 rounded-full bg-accent px-5 py-3 font-display font-extrabold text-ink transition active:scale-95 disabled:opacity-50"
               >
@@ -200,8 +207,8 @@ export default function Result({ plan, career, approved, graduation, palette, th
             )}
             <button
               type="button"
-              disabled={!preview}
-              onClick={() => preview && downloadBlob(preview.blob, filename)}
+              disabled={!ready}
+              onClick={() => ready && downloadBlob(ready.blob, filename)}
               className={`flex-1 rounded-full px-5 py-3 font-display font-extrabold transition active:scale-95 disabled:opacity-50 ${
                 shareable ? 'border border-line text-paper hover:border-paper' : 'bg-accent text-ink'
               }`}
