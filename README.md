@@ -9,7 +9,8 @@ Página para ver cuánto te falta de tu carrera de la **Facultad Politécnica (F
 1. Elegís tu carrera y, si tiene más de una, la malla (p. ej. **2008** o **2026**) y el énfasis.
 2. Marcás las materias aprobadas en la grilla por semestre. Al marcar una materia se marcan solos sus prerrequisitos, y tocando el título de un semestre se marca entero.
 3. Opcional: en la **vista grafo** ves qué materias tenés habilitadas y, al seleccionar una, se resaltan sus prerrequisitos y sus correlativas. Solo está en las mallas de las que tenemos las correlatividades (ver [estado de las carreras](#estado-de-las-carreras)).
-4. Apretás el botón y aparece tu porcentaje. Desde ahí descargás o compartís la imagen en formato story (1080×1920) o post (1080×1350).
+4. Opcional: en la **vista plan** ves qué te conviene cursar cada semestre para terminar lo antes posible, sin horarios que se pisen. Está en las mallas marcadas en la columna "Modo plan" de esa misma tabla.
+5. Apretás el botón y aparece tu porcentaje. Desde ahí descargás o compartís la imagen en formato story (1080×1920) o post (1080×1350).
 
 El porcentaje es **materias aprobadas / total de materias** del plan. Los requisitos extra para el título (pasantía, extensión y, en algunos planes viejos, el trabajo final) se muestran aparte y no cuentan para el %. En los planes 2026, el Trabajo de Grado (la tesis) cuenta como materia del último semestre.
 
@@ -103,7 +104,7 @@ Configuración inicial (se hace una sola vez):
    - Deploy command: `npx wrangler deploy`
    - Preview command: el que propone Cloudflare (`npx wrangler preview`; necesita el bloque `"previews": {}` que ya está en `wrangler.jsonc`)
    - Enable preview builds: activado
-   - Build watch paths → Exclude paths (en producción y en previews): `docs/I*`, `docs/L*`, `docs/superpowers/*`, `docs/horarios/README.md`, `imgs/*`, `.github/*`, `.claude/*`, `README.md`, `CLAUDE.md`, `LICENSE`. Así no se publica cuando solo cambian documentos que la página no usa. `docs/frases.md` y los CSV de `docs/horarios/` **no** van en la lista: la página los lee al compilar.
+   - Build watch paths → Exclude paths (en producción y en previews): `docs/I*`, `docs/L*`, `docs/horarios/README.md`, `imgs/*`, `.github/*`, `.claude/*`, `README.md`, `CLAUDE.md`, `LICENSE`. Así no se publica cuando solo cambian documentos que la página no usa. `docs/frases.md` y los CSV de `docs/horarios/` **no** van en la lista: la página los lee al compilar.
 3. **Deploy**.
 
 La URL queda `https://poli-visualizer.<subdominio>.workers.dev`, donde el subdominio es el de la cuenta de Cloudflare (se cambia en **Workers & Pages** → **Subdomain**). Esa URL va impresa en la imagen, así que conviene que sea corta. Si cambia, actualizar `SITE_URL` en `src/config.ts`.

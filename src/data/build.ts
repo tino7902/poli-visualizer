@@ -1,3 +1,4 @@
+import { plain } from '../lib/text'
 import type { AnnualPeriod, ElectiveOption, Plan, Subject, SubjectKind } from './types'
 
 // Arma un plan a partir de filas legibles: [semestre, nombre, opciones].
@@ -37,10 +38,7 @@ export const DEFAULT_GROUPS: Record<string, string> = {
 const GRAD_RE = /^(Anteproyecto|Trabajo de Grado|Trabajo Final de Grado|Proyecto de Trabajo de Grado|Taller de Tesis)/
 
 export function slug(name: string): string {
-  return name
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
+  return plain(name)
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 }

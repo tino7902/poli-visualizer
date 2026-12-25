@@ -1,3 +1,4 @@
+import { plain } from '../lib/text'
 import type { Topic } from './types'
 
 /**
@@ -14,13 +15,6 @@ export type Range = { min: number; max: number; phrases: Phrase[] }
 
 /** Cómo se escribe cada tema en el .md (sin tildes ni mayúsculas). */
 const TOPIC_NAMES: Record<string, Topic> = { calculo: 'calculo', tesis: 'tesis', analitica: 'analitica' }
-
-const plain = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
 
 const RANGE_RE = /^##\s+(\d+)\s*(?:[–-]\s*(\d+))?\s*%\s*$/
 const ITEM_RE = /^- \[([ xX])\]\s+(.+)$/

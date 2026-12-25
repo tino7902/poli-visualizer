@@ -81,7 +81,7 @@ export default function PlanView({ plan, approved, signed, signedAnswered, onSig
                 ? `Es lo más rápido posible con hasta ${cap} materias por semestre.`
                 : `Con hasta ${cap} materias por semestre. Puede haber un plan con un semestre menos.`}{' '}
               Supone que aprobás todo lo que cursás y que lo que marcaste llega hasta el último semestre que cursaste.
-              {notIncluded.length > 0 && ` No incluye ${listJoin(notIncluded)}.`}
+              {notIncluded.length > 0 && ` No incluye ${list(notIncluded, 'ni')}.`}
             </p>
             <p className="text-sm text-mute">
               Junta solo materias con secciones que no se pisan, según los horarios del {TIMETABLE_SOURCE['feb-jul']} y
@@ -98,8 +98,8 @@ export default function PlanView({ plan, approved, signed, signedAnswered, onSig
             {sequences.length > 0 && (
               <p className="text-sm text-mute">
                 {sched.brokeSequences
-                  ? `No se pudo poner seguidas ${sequences.map(listAnd).join('; ')}, como convendría.`
-                  : `Pone seguidas ${sequences.map(listAnd).join('; ')}: son un mismo proyecto con los mismos compañeros.`}
+                  ? `No se pudo poner seguidas ${sequences.map((x) => list(x, 'y')).join('; ')}, como convendría.`
+                  : `Pone seguidas ${sequences.map((x) => list(x, 'y')).join('; ')}: son un mismo proyecto con los mismos compañeros.`}
               </p>
             )}
           </>
@@ -153,24 +153,22 @@ type RowProps = { plan: Plan; subject: Subject; term: Term; signed: boolean; sec
 function Row({ plan, subject: s, term, signed, section }: RowProps) {
   const options = optionsFor(plan, s, term.period)
   const body = (
-    <>
-      <span className="min-w-0 flex-1">
-        <span className="block text-[0.85rem] leading-tight font-semibold">{s.name}</span>
-        <span className="mt-0.5 flex flex-wrap items-center gap-1.5 font-mono text-[0.65rem] text-mute">
-          {!!plan.showCodes && <span>{s.id}</span>}
-          <span>{ORDINALS[s.semester]} sem</span>
-          {s.credits !== undefined && <span>· {s.credits} cr</span>}
-          {s.annual && <span className="rounded bg-paper/5 px-1">anual {ANNUAL_LABEL[s.annual]}</span>}
-          {options && <span className="text-accent">· {options.length} opciones</span>}
-          {signed && <span className="rounded bg-accent/15 px-1 text-accent">solo el final</span>}
-        </span>
-        {section && (
-          <span className="mt-0.5 block font-mono text-[0.65rem] text-mute" title="Una sección posible (puede cambiar)">
-            {section.name} · {formatSlots(section.slots)}
-          </span>
-        )}
+    <span className="min-w-0 flex-1">
+      <span className="block text-[0.85rem] leading-tight font-semibold">{s.name}</span>
+      <span className="mt-0.5 flex flex-wrap items-center gap-1.5 font-mono text-[0.65rem] text-mute">
+        {!!plan.showCodes && <span>{s.id}</span>}
+        <span>{ORDINALS[s.semester]} sem</span>
+        {s.credits !== undefined && <span>· {s.credits} cr</span>}
+        {s.annual && <span className="rounded bg-paper/5 px-1">anual {ANNUAL_LABEL[s.annual]}</span>}
+        {options && <span className="text-accent">· {options.length} opciones</span>}
+        {signed && <span className="rounded bg-accent/15 px-1 text-accent">solo el final</span>}
       </span>
-    </>
+      {section && (
+        <span className="mt-0.5 block font-mono text-[0.65rem] text-mute" title="Una sección posible (puede cambiar)">
+          {section.name} · {formatSlots(section.slots)}
+        </span>
+      )}
+    </span>
   )
   const base = 'flex gap-2 rounded-lg border border-l-[3px] border-line bg-ink/40 px-2.5 py-1.5'
   const color = { borderLeftColor: GROUP_COLORS[s.group] }
@@ -323,12 +321,5 @@ function SignedPicker({
   )
 }
 
-function listAnd(items: string[]): string {
-  if (items.length <= 1) return items.join('')
-  return `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`
-}
-
-function listJoin(items: string[]): string {
-  if (items.length <= 1) return items.join('')
-  return `${items.slice(0, -1).join(', ')} ni ${items[items.length - 1]}`
-}
+const list = (items: string[], last: 'y' | 'ni') =>
+  items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} ${last} ${items.at(-1)}`

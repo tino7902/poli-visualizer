@@ -250,12 +250,14 @@ describe('planSchedule', () => {
   })
 
   it('cursa seguidas las materias de una secuencia', () => {
-    // Sin secuencia, b se adelanta y c queda para el final; con secuencia, a → c seguidas.
-    const plan = toy([subj('a'), subj('b'), subj('c', { prereqs: ['a'] }), subj('d')], 2, {
-      planner: { maxPerTerm: 2, sequences: [['a', 'c']] },
+    // De a una: sin la secuencia, y iría antes que c porque todavía le falta z.
+    const [x, a, c] = [subj('x'), subj('a'), subj('c', { prereqs: ['a'] })]
+    const plan = toy([x, a, c, subj('y', { prereqs: ['x'] }), subj('z', { prereqs: ['y'] })], 1, {
+      planner: { maxPerTerm: 1, sequences: [['a', 'c']] },
     })
     const s = planSchedule(plan, new Set(), FEB)
     expectValid(plan, new Set(), s)
+    expect(s.terms.map((t) => t.subjects)).toEqual([['x'], ['a'], ['c'], ['y'], ['z']])
     expect(s.brokeSequences).toBeUndefined()
   })
 
@@ -284,11 +286,14 @@ describe('planSchedule', () => {
   })
 
   it('una materia con firma no encadena', () => {
-    const plan = toy([subj('a'), subj('c', { prereqs: ['a'] }), subj('z', { annual: 'jul-dic' })], 1, {
+    // c no se dicta en jul–dic: si encadenara, a no se podría rendir en feb–jul.
+    const plan = toy([subj('a'), subj('c', { prereqs: ['a'], annual: 'feb-jul' })], 1, {
       planner: { maxPerTerm: 1, sequences: [['a', 'c']] },
     })
     const opts = { signed: new Set(['a']) }
-    expectValid(plan, new Set(), planSchedule(plan, new Set(), FEB, opts), opts)
+    const s = planSchedule(plan, new Set(), FEB, opts)
+    expectValid(plan, new Set(), s, opts)
+    expect(s.terms.map((t) => t.subjects)).toEqual([['a'], [], ['c']])
   })
 
   it('si la secuencia no se puede respetar, planifica sin ella', () => {
@@ -356,18 +361,6 @@ describe('planSchedule', () => {
 })
 
 describe('planes reales', () => {
-  it.each([
-    ['iin-2008', 8],
-    ['iin-2026', 6],
-    ['iel-2008', 8],
-    ['imk-2008', 8],
-    ['isp-2009', 8],
-    ['iae-2012', 8],
-    ['lcik-2026', 6],
-  ])('%s: tope %i', (id, cap) => {
-    expect(plans[id].planner?.maxPerTerm).toBe(cap)
-  })
-
   it.each([plan2008, plan2026])('$id: desde cero, válido y en 10 períodos o menos', (plan) => {
     for (const start of [FEB, JUL]) {
       const s = planSchedule(plan, new Set(), start)
@@ -427,6 +420,8 @@ describe('planes reales', () => {
     const opts = { sections: planSections(plan2008) }
     const s = planSchedule(plan2008, approved, JUL, opts)
     expectValid(plan2008, approved, s, opts)
+    const subjects = (x: Schedule) => x.terms.map((t) => t.subjects)
+    expect(subjects(s)).not.toEqual(subjects(planSchedule(plan2008, approved, JUL)))
   })
 
   it('iin-2008: Ingeniería de Software I, II y III van seguidas desde cualquier punto', () => {

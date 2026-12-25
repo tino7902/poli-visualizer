@@ -1,9 +1,8 @@
 import bank from '../../docs/frases.md?raw'
 import { careers } from './careers'
 import { parsePhraseBank, type Phrase, type Range } from './phraseBank'
+import { plain } from '../lib/text'
 import type { Career, Degree, Plan, Topic } from './types'
-
-export type { Topic }
 
 /** Palabras que se pueden usar en "soy X% ___", según la carrera. */
 export const TITLES: Record<Degree, readonly string[]> = {
@@ -17,12 +16,6 @@ const TOPICS: Record<Topic, RegExp> = {
   tesis: /tesis|trabajo (final )?de grado|trabajo final|proyecto final/,
   analitica: /geometria analitica|fundamentos de (la )?matematica/,
 }
-
-const plain = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
 
 const ROMAN: Record<string, string> = {
   i: '1',

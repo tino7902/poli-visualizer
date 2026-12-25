@@ -30,7 +30,6 @@ const DISPLAY = '"Bricolage Grotesque Variable", system-ui, sans-serif'
 const MONO = '"JetBrains Mono Variable", ui-monospace, monospace'
 
 async function loadFonts() {
-  if (typeof document === 'undefined' || !document.fonts) return
   await Promise.all([
     document.fonts.load(`800 100px ${DISPLAY}`),
     document.fonts.load(`500 100px ${DISPLAY}`),
@@ -51,11 +50,6 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): st
   }
   if (line) lines.push(line)
   return lines
-}
-
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath()
-  ctx.roundRect(x, y, w, h, r)
 }
 
 /** Dibuja la imagen para IG y devuelve el canvas. */
@@ -144,7 +138,8 @@ export async function renderImage(input: ImageInput): Promise<HTMLCanvasElement>
     list.forEach((s, r) => {
       const x = pad + c * (cellW + gap)
       const y = gridY + r * (cellH + gap)
-      roundRect(ctx, x, y, cellW, cellH, 6)
+      ctx.beginPath()
+      ctx.roundRect(x, y, cellW, cellH, 6)
       if (approved.has(s.id)) {
         ctx.fillStyle = C.accent
         ctx.fill()
