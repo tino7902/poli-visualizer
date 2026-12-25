@@ -179,18 +179,7 @@ function Chip({
           </span>
         )}
       </span>
-      {on && (
-        <svg className="absolute top-1.5 right-1.5 size-3.5" viewBox="0 0 16 16" aria-hidden>
-          <path
-            d="M3 8.5 6.5 12 13 4.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      )}
+      {on && <Tick className="absolute top-1.5 right-1.5 size-3.5" />}
     </button>
   )
 }
@@ -208,18 +197,15 @@ function Check({ on, mixed = false, className = '' }: { on: boolean; mixed?: boo
       } ${className}`}
       aria-hidden
     >
-      {(on || mixed) && (
-        <svg className="size-3.5" viewBox="0 0 16 16">
-          <path
-            d={on ? 'M3 8.5 6.5 12 13 4.5' : 'M4 8h8'}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      )}
+      {(on || mixed) && <Tick d={on ? undefined : 'M4 8h8'} className="size-3.5" />}
     </span>
+  )
+}
+
+function Tick({ d = 'M3 8.5 6.5 12 13 4.5', className }: { d?: string; className: string }) {
+  return (
+    <svg className={className} viewBox="0 0 16 16" aria-hidden>
+      <path d={d} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }

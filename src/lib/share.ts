@@ -1,6 +1,6 @@
 /** ¿El navegador puede compartir archivos? (en general: mobile). */
 export function canShareFiles(): boolean {
-  if (typeof navigator === 'undefined' || !navigator.canShare) return false
+  if (!navigator.canShare) return false
   try {
     return navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] })
   } catch {
@@ -8,15 +8,13 @@ export function canShareFiles(): boolean {
   }
 }
 
-/** Abre el menú nativo de compartir. Devuelve false si el usuario canceló. */
-export async function shareImage(blob: Blob, filename: string, text: string): Promise<boolean> {
+/** Abre el menú nativo de compartir. Que el usuario cancele no es un error. */
+export async function shareImage(blob: Blob, filename: string, text: string): Promise<void> {
   const file = new File([blob], filename, { type: 'image/png' })
   try {
     await navigator.share({ files: [file], text })
-    return true
   } catch (e) {
-    if (e instanceof DOMException && e.name === 'AbortError') return false
-    throw e
+    if (!(e instanceof DOMException && e.name === 'AbortError')) throw e
   }
 }
 

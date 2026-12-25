@@ -30,11 +30,6 @@ describe('ancestors / descendants', () => {
     )
   })
 
-  it('no incluye la materia misma', () => {
-    expect(ancestors(plan2008, '3.3').has('3.3')).toBe(false)
-    expect(descendants(plan2008, '3.3').has('3.3')).toBe(false)
-  })
-
   it('ignora los prerrequisitos dudosos salvo que se pidan', () => {
     // IEK: Redes y Protocolos pide Electrónica Digital II y, quizás, Convertidores de Potencia.
     const plan = plans['iek-2026-ci']

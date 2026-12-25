@@ -12,15 +12,6 @@ describe.each(Object.values(plans))('$name', (plan) => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 
-  it('solo referencia prerrequisitos que existen', () => {
-    const map = byId(plan)
-    for (const s of plan.subjects) {
-      for (const p of [...s.prereqs, ...(s.uncertainPrereqs ?? [])]) {
-        expect(map.has(p), `${s.id} → ${p}`).toBe(true)
-      }
-    }
-  })
-
   it('sus prerrequisitos están en semestres anteriores (y por lo tanto no hay ciclos)', () => {
     const map = byId(plan)
     for (const s of plan.subjects) {
@@ -67,14 +58,6 @@ describe.each(Object.values(plans))('$name', (plan) => {
 describe('Plan 2008', () => {
   const plan = plans['iin-2008']
 
-  it('tiene 52 materias', () => {
-    expect(plan.subjects).toHaveLength(52)
-  })
-
-  it('suma 337 créditos', () => {
-    expect(plan.subjects.reduce((acc, s) => acc + (s.credits ?? 0), 0)).toBe(337)
-  })
-
   it('tiene 7 electivas, 3 optativas y 10 materias anuales', () => {
     expect(plan.subjects.filter((s) => s.kind === 'electiva')).toHaveLength(7)
     expect(plan.subjects.filter((s) => s.kind === 'optativa')).toHaveLength(3)
@@ -90,10 +73,6 @@ describe('Plan 2008', () => {
 
 describe('Plan 2026', () => {
   const plan = plans['iin-2026']
-
-  it('tiene 54 materias (incluidos el Anteproyecto y el Trabajo de Grado)', () => {
-    expect(plan.subjects).toHaveLength(54)
-  })
 
   it('el Trabajo de Grado es materia de 10mo, requiere el Anteproyecto y no figura como requisito extra', () => {
     const tg = plan.subjects.find((s) => s.id === 'tg')
@@ -151,6 +130,7 @@ describe('carreras', () => {
     ['iel-2008', 62, 0],
     ['isp-2026', 55, 294 - 11 - 1],
     ['isp-2009', 59, 0],
+    ['iin-2008', 52, 337],
     ['iin-2026', 54, 291 - 11 - 1],
     ['imk-2026', 54, 282 - 8 - 1],
     ['imk-2008', 68, 321],

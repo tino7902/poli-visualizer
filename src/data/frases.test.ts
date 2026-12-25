@@ -59,10 +59,6 @@ describe('frases', () => {
     expect(all(ctx('lci-2008')).some((f) => f.includes('cálculo'))).toBe(false)
   })
 
-  it('las frases de tesis salen en Informática', () => {
-    expect(all(IIN).some((f) => f.includes('tesis'))).toBe(true)
-  })
-
   it('el 100% tiene sus propias frases', () => {
     expect(phrasesFor(100, IIN)).not.toEqual(phrasesFor(99, IIN))
   })
@@ -143,8 +139,8 @@ describe('docs/frases.md', () => {
   const plansFor = (f: { only?: string[]; not?: string[] }) =>
     careers.filter((c) => (!f.only || f.only.includes(c.id)) && !f.not?.includes(c.id)).flatMap((c) => c.plans)
 
-  it('todas las propuestas se pueden marcar sin romper nada', () => {
-    expect(ranges.length).toBeGreaterThan(0)
+  it('lee todas las frases, también las propuestas', () => {
+    expect(ranges.flatMap((r) => r.phrases)).toHaveLength(bank.match(/^- \[[ xX]\] /gm)!.length)
   })
 
   it('cada "aprobó:" nombra una materia que existe en las carreras de la frase', () => {

@@ -48,6 +48,10 @@ export default function App() {
     p.setPlan(null)
   }
 
+  const confirmReset = () => {
+    if (window.confirm('¿Desmarcar todo en este plan?')) p.reset()
+  }
+
   return (
     <div className="min-h-dvh pb-28">
       <header className="sticky top-0 z-20 border-b border-line bg-ink/85 backdrop-blur-md">
@@ -71,9 +75,7 @@ export default function App() {
             <ThemeToggle theme={t.theme} onToggle={t.toggle} />
             <button
               type="button"
-              onClick={() => {
-                if (window.confirm('¿Desmarcar todo en este plan?')) p.reset()
-              }}
+              onClick={confirmReset}
               className="hidden rounded-lg px-3 py-2 font-mono text-xs text-mute hover:bg-paper/5 hover:text-paper sm:block"
             >
               reiniciar
@@ -109,9 +111,7 @@ export default function App() {
             />
             <button
               type="button"
-              onClick={() => {
-                if (window.confirm('¿Desmarcar todo en este plan?')) p.reset()
-              }}
+              onClick={confirmReset}
               className="mt-6 font-mono text-xs text-mute underline-offset-4 hover:underline sm:hidden"
             >
               reiniciar este plan

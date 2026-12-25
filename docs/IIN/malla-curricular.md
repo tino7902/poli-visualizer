@@ -7,7 +7,7 @@ Datos extraídos de los PDFs de esta carpeta:
 | `malla-curricular-2008-detallado.pdf` | Plan 2008: diagrama con códigos, prerrequisitos, materias anuales (*), créditos, tabla oficial de asignaturas, electivas/optativas por período, requisitos de extensión y pasantía. **Fuente principal para el plan 2008.** |
 | `malla-curricular-2008.pdf` | Escaneo de la malla oficial 2008 (versión vieja, con otra distribución de materias y "Proyecto Final de Tesis"). Solo como referencia histórica, **no se usa**. |
 | `malla-curricular-2026.pdf` | Diagrama del plan 2026 (sin créditos; dice que los prerrequisitos están "detallados en el proyecto académico"). |
-| `IIN_CSU.pdf` (web, no está en la carpeta) | Proyecto académico 2026: prerrequisitos oficiales y créditos del plan 2026. **Fuente principal para el plan 2026.** |
+| `IIN_CSU.pdf` | Proyecto académico 2026: prerrequisitos oficiales y créditos del plan 2026. **Fuente principal para el plan 2026.** |
 | `tabla-de-equivalencias.pdf` | Resolución 26/14/10-00 (Acta 1249/29/06/2026): equivalencias 2008 → 2026. |
 
 ## Glosario
