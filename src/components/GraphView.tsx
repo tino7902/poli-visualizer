@@ -13,7 +13,7 @@ import {
   type NodeProps,
 } from '@xyflow/react'
 import '@xyflow/react/style.css'
-import { memo, useEffect, useMemo } from 'react'
+import { memo, useEffect, useMemo, type KeyboardEvent } from 'react'
 import type { Plan, Subject } from '../data/types'
 import type { Palette } from '../theme'
 import { ancestors, descendants, enabled as computeEnabled, prereqsOf, subjectById, unlocks } from '../lib/progress'
@@ -148,6 +148,7 @@ export default function GraphView({ plan, approved, selected, onSelect, palette 
         showCode: !!plan.showCodes,
       },
       ariaLabel: s.name,
+      ariaRole: 'button',
     }))
     return [...headers, ...subjects]
   }, [plan, approved, enabledSet, relation, selected])
@@ -207,14 +208,26 @@ export default function GraphView({ plan, approved, selected, onSelect, palette 
     return { padding: 0.06, nodes: [{ id: 'h1' }, { id: 'h3' }, ...plan.subjects.filter((s) => s.semester <= 3)] }
   }, [plan])
 
+  const toggle = (id: string) => onSelect(id === selected ? null : id)
+  // Con `elementsSelectable={false}`, React Flow no atiende el teclado en las materias.
+  const onKeyDown = (e: KeyboardEvent) => {
+    const { id } = (e.target as HTMLElement).dataset
+    if ((e.key !== 'Enter' && e.key !== ' ') || !id || !subjectById(plan, id)) return
+    e.preventDefault()
+    toggle(id)
+  }
+
   return (
-    <div className="graph relative h-[calc(100dvh-10.5rem)] min-h-[420px] overflow-hidden rounded-2xl border border-line bg-ink/80">
+    <div
+      onKeyDown={onKeyDown}
+      className="graph relative h-[calc(100dvh-10.5rem)] min-h-[420px] overflow-hidden rounded-2xl border border-line bg-ink/80"
+    >
       <ReactFlow
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
-        onNodeClick={(_, n) => n.type === 'subject' && onSelect(n.id === selected ? null : n.id)}
+        onNodeClick={(_, n) => n.type === 'subject' && toggle(n.id)}
         onPaneClick={() => onSelect(null)}
         nodesDraggable={false}
         nodesConnectable={false}

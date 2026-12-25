@@ -46,6 +46,8 @@ export default function PlanView({ plan, approved, signed, signedAnswered, onSig
   return (
     <div className="space-y-5">
       <SignedPicker
+        // Al reiniciar deja de estar contestada: se monta de nuevo, con la pregunta abierta.
+        key={String(signedAnswered)}
         plan={plan}
         approved={approved}
         signed={signed}
